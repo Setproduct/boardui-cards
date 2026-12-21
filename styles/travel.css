@@ -1,0 +1,357 @@
+/* ---------------------------------------------------------------------------
+ * Travel & Transportation card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, stagger, stamp, check, draw, ticket,
+ * marquee) and the finance kit (odometer, hold). Travel is about things that
+ * move — planes, trains, boats, balloons — so most loops here carry a real
+ * physical idea: a boat bobs and lags its wave, a gondola swings past its
+ * rest point, a split-flap board flips each tile a beat after the last.
+ * Every block names the Disney principle it borrows. Everything sits under
+ * `.fx-page`, whose reduced-motion rule collapses to the final frame; the
+ * block at the bottom pins the starting states that would otherwise hide.
+ * ------------------------------------------------------------------------- */
+
+/* Timing — a note waits for the photo to land, then drops in late. */
+.tr-toast { opacity: 0; }
+[data-play] .tr-toast { animation: tr-toast 620ms var(--fx-spring) 1400ms both; }
+@keyframes tr-toast {
+  from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Squash & stretch — the scooter crouches, hops, and lands heavy. */
+.tr-scoot { transform-origin: 50% 85%; }
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .tr-scoot { animation: tr-scoot 760ms var(--fx-out); }
+}
+@keyframes tr-scoot {
+  0% { transform: none; }
+  18% { transform: scale(1.03, 0.96); }
+  45% { transform: translateY(-3%) scale(0.98, 1.03); }
+  72% { transform: translateY(0) scale(1.03, 0.97); }
+  100% { transform: none; }
+}
+
+/* Slow in / out — a hero photo breathes over twenty seconds. */
+.tr-drift { animation: tr-drift 22s var(--fx-in-out) infinite alternate; }
+@keyframes tr-drift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-2%, -1%, 0); }
+}
+
+/* Arcs — anything that travels a route follows an offset-path curve. */
+.tr-path { offset-rotate: auto; offset-distance: 0%; }
+[data-play] .tr-path { animation: tr-path var(--d, 5s) var(--fx-in-out) var(--delay, 400ms) infinite; }
+@keyframes tr-path {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  88% { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+/* Arcs, once — for a position that should stop where it is (live flight). */
+.tr-path-to { offset-rotate: auto; offset-distance: 0%; }
+[data-play] .tr-path-to { animation: tr-path-to 2200ms var(--fx-in-out) 300ms forwards; }
+@keyframes tr-path-to { to { offset-distance: var(--to, 60%); } }
+
+/* Dashes flow toward the arrival end (LHR) and loop, so the route reads as moving. */
+.tr-dash-flow { animation: tr-dash-flow 1.6s linear infinite; }
+@keyframes tr-dash-flow { to { stroke-dashoffset: -8; } }
+@media (prefers-reduced-motion: reduce) {
+  .tr-dash-flow { animation: none; }
+}
+
+/* Timing — split-flap tiles fall one after another, each overshooting a hair. */
+.tr-flap {
+  display: inline-grid;
+  place-items: center;
+  transform-origin: 50% 0;
+  perspective: 200px;
+  animation: tr-flap 420ms var(--fx-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes tr-flap {
+  0% { transform: rotateX(-92deg); filter: brightness(0.6); }
+  70% { transform: rotateX(8deg); filter: none; }
+  100% { transform: rotateX(0); }
+}
+
+/* Follow-through — the boat bobs, the bow lags the swell by a beat. */
+.tr-bob { transform-origin: 50% 100%; animation: tr-bob 3.4s var(--fx-in-out) infinite; }
+@keyframes tr-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2.5deg); }
+}
+.tr-wave { animation: tr-wave var(--d, 6s) linear infinite; }
+@keyframes tr-wave { to { transform: translateX(-50%); } }
+[dir="rtl"] .tr-wave { animation-direction: reverse; }
+
+/* Exaggeration — a gate change shakes hard once, then settles. */
+.tr-shake[data-replay] { animation: tr-shake 640ms var(--fx-out); }
+[data-play] .tr-shake { animation: tr-shake 640ms var(--fx-out) 900ms; }
+@keyframes tr-shake {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(-7px) rotate(-3deg) scale(1.08); }
+  35% { transform: translateX(6px) rotate(2deg) scale(1.08); }
+  55% { transform: translateX(-4px) rotate(-1deg); }
+  75% { transform: translateX(2px); }
+}
+.tr-old { background: linear-gradient(currentColor, currentColor) no-repeat left 55% / 0% 1.5px; }
+[data-play] .tr-old { animation: tr-strike 420ms var(--fx-out) 700ms forwards; }
+@keyframes tr-strike { to { background-size: 100% 1.5px; } }
+
+/* Secondary action — the belt runs under the bag, the bag rides on top. */
+.tr-belt {
+  background: repeating-linear-gradient(90deg, var(--color-background-tertiary-default) 0 10px, var(--color-background-secondary-default) 10px 20px);
+  background-size: 20px 100%;
+  animation: tr-belt 700ms linear infinite;
+}
+@keyframes tr-belt { to { background-position: 20px 0; } }
+.tr-bag { animation: tr-bag 4.2s var(--fx-in-out) infinite; }
+@keyframes tr-bag {
+  0% { transform: translateX(-120%); }
+  45%, 60% { transform: translateX(var(--stop, 120%)); }
+  100% { transform: translateX(calc(var(--stop, 120%) * 2.6)); }
+}
+[dir="rtl"] .tr-bag { animation-name: tr-bag-rtl; }
+@keyframes tr-bag-rtl {
+  0% { transform: translateX(120%); }
+  45%, 60% { transform: translateX(calc(var(--stop, 120%) * -1)); }
+  100% { transform: translateX(calc(var(--stop, 120%) * -2.6)); }
+}
+
+/* Arcs — maple leaves fall on a curve, swinging like a pendulum. */
+.tr-leaf {
+  position: absolute;
+  top: -8%;
+  inset-inline-start: var(--x);
+  animation: tr-leaf var(--d, 7s) linear infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+@keyframes tr-leaf {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  10% { opacity: 1; }
+  25% { transform: translate(22px, 25cqh) rotate(70deg); }
+  50% { transform: translate(-14px, 52cqh) rotate(-30deg); }
+  75% { transform: translate(18px, 80cqh) rotate(90deg); }
+  92% { opacity: 1; }
+  100% { transform: translate(0, 110cqh) rotate(20deg); opacity: 0; }
+}
+.tr-cq { container-type: size; }
+
+/* Slow in / out — balloons rise and sink on long eased breaths, off-beat. */
+.tr-balloon { animation: tr-balloon var(--d, 6s) var(--fx-in-out) infinite alternate; animation-delay: calc(var(--i, 0) * -1.7s); }
+@keyframes tr-balloon {
+  from { transform: translate(0, 6px) rotate(-2deg); }
+  to { transform: translate(var(--sway, 6px), -14px) rotate(2deg); }
+}
+
+/* Secondary action — stars twinkle out of phase over the main scene. */
+.tr-star { animation: tr-twinkle var(--d, 2.6s) ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.53s); }
+@keyframes tr-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Slow in / out — the aurora curtain sways and breathes. */
+.tr-aurora {
+  filter: blur(18px);
+  mix-blend-mode: screen;
+  animation: tr-aurora 9s var(--fx-in-out) infinite alternate;
+}
+@keyframes tr-aurora {
+  0% { transform: translateX(-6%) skewX(-8deg) scaleY(0.9); opacity: 0.55; }
+  100% { transform: translateX(6%) skewX(8deg) scaleY(1.1); opacity: 0.9; }
+}
+
+/* Exaggeration — speed lines streak past faster than any real train. */
+.tr-speed > i {
+  position: absolute;
+  inset-inline-end: -40%;
+  height: 2px;
+  width: var(--w, 30%);
+  top: var(--y);
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-text-white) 85%, transparent));
+  animation: tr-speed var(--d, 900ms) linear infinite;
+  animation-delay: calc(var(--i, 0) * -190ms);
+}
+@keyframes tr-speed {
+  from { transform: translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translateX(-380%); opacity: 0; }
+}
+[dir="rtl"] .tr-speed > i { animation-name: tr-speed-rtl; }
+@keyframes tr-speed-rtl {
+  from { transform: translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translateX(380%); opacity: 0; }
+}
+
+/* Follow-through — the gondola swings past rest and settles. Wind = bigger. */
+.tr-swing { transform-origin: 50% 0; animation: tr-swing var(--d, 3.2s) var(--fx-in-out) infinite alternate; }
+@keyframes tr-swing {
+  from { transform: rotate(calc(var(--amp, 4) * -1deg)); }
+  to { transform: rotate(calc(var(--amp, 4) * 1deg)); }
+}
+
+/* Timing — charge stripes run at a steady clock while the fill eases. */
+.tr-charge {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 8px, color-mix(in srgb, var(--color-text-white) 22%, transparent) 8px 16px);
+  background-size: 22.6px 100%;
+  animation: tr-belt 900ms linear infinite;
+}
+
+/* Squash & stretch — a hanging price tag drops in, stretches, then swings. */
+.tr-tag { transform-origin: 50% 0; }
+[data-play] .tr-tag { animation: tr-tag 1400ms var(--fx-out) 500ms both; }
+@keyframes tr-tag {
+  0% { transform: translateY(-60px) scale(0.9, 1.15); opacity: 0; }
+  30% { transform: translateY(0) scale(1.12, 0.86); opacity: 1; }
+  45% { transform: rotate(9deg) scale(0.96, 1.05); }
+  62% { transform: rotate(-6deg); }
+  78% { transform: rotate(3deg); }
+  100% { transform: rotate(0); opacity: 1; }
+}
+
+/* Follow-through — rings spread out over the pool on hover. */
+.tr-ripple > i {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in srgb, var(--color-text-white) 80%, transparent);
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .tr-ripple > i { animation: tr-ripple 1800ms var(--fx-out) infinite; animation-delay: calc(var(--i, 0) * 420ms); }
+}
+@keyframes tr-ripple {
+  from { transform: scale(0.2); opacity: 0.9; }
+  to { transform: scale(2.4); opacity: 0; }
+}
+
+/* Anticipation — the stub pulls back a hair before it tears and falls. */
+.tr-stub { transform-origin: 0 0; }
+.tr-stub[data-torn="true"] { animation: tr-tear 900ms var(--fx-out) forwards; }
+@keyframes tr-tear {
+  0% { transform: none; }
+  18% { transform: translateY(-4px) rotate(-1.5deg); }
+  45% { transform: translateY(6px) rotate(6deg); opacity: 1; }
+  100% { transform: translateY(70px) rotate(16deg); opacity: 0; }
+}
+[dir="rtl"] .tr-stub { transform-origin: 100% 0; }
+
+/* Timing — the QR scan line sweeps at a constant speed (clock time). */
+.tr-scan { animation: tr-scan 2.2s linear infinite; }
+@keyframes tr-scan {
+  0%, 100% { top: 4%; }
+  50% { top: 92%; }
+}
+
+/* Exaggeration — passport stamps slam down one by one, oversized first. */
+.tr-stamp { opacity: 0; }
+[data-play] .tr-stamp { animation: tr-stamp 560ms var(--fx-spring) both; animation-delay: calc(var(--i, 0) * 180ms + 300ms); }
+@keyframes tr-stamp {
+  0% { opacity: 0; transform: scale(2.2) rotate(calc(var(--r, 0deg) - 14deg)); }
+  60% { opacity: 1; transform: scale(0.92) rotate(var(--r, 0deg)); }
+  100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
+}
+
+/* Secondary action — neon signs flicker off-beat behind a still headline. */
+.tr-neon { animation: tr-neon 3.6s steps(1) infinite; animation-delay: calc(var(--i, 0) * -1.1s); }
+@keyframes tr-neon {
+  0%, 18%, 22%, 60%, 64%, 100% { opacity: 1; }
+  20%, 62% { opacity: 0.35; }
+}
+
+/* Secondary action — a wheel or rotor turns under the main action. */
+.tr-spin { animation: tr-spin var(--d, 1.2s) linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes tr-spin { to { transform: rotate(360deg); } }
+
+/* Slow in / out — a train dot glides between stations and waits at each. */
+.tr-train { animation: tr-train 8s var(--fx-in-out) infinite; }
+@keyframes tr-train {
+  0%, 8% { inset-inline-start: 0%; }
+  22%, 30% { inset-inline-start: 25%; }
+  44%, 52% { inset-inline-start: 50%; }
+  66%, 74% { inset-inline-start: 75%; }
+  92%, 100% { inset-inline-start: 100%; }
+}
+
+/* Squash & stretch — a selected thing takes the hit and springs back. */
+.tr-boing { animation: fx-boing 520ms var(--fx-out); }
+
+/* Anticipation — a bell winds back before it rings. */
+.tr-bell { transform-origin: 50% 8%; }
+.tr-bell[data-replay] { animation: tr-bell 900ms var(--fx-out); }
+@keyframes tr-bell {
+  0% { transform: rotate(0); }
+  12% { transform: rotate(10deg); }
+  30% { transform: rotate(-22deg); }
+  48% { transform: rotate(16deg); }
+  64% { transform: rotate(-9deg); }
+  80% { transform: rotate(4deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Arcs — the empty state's plane loops the loop and never lands. */
+.tr-loop { offset-path: path("M 20 60 C 60 60, 70 10, 100 10 S 140 60, 100 60 S 60 10, 100 10 S 170 60, 200 60"); offset-rotate: auto; animation: tr-loop 4.6s var(--fx-in-out) infinite; }
+@keyframes tr-loop {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Timing — skeleton shimmer at a steady pace, left to right. */
+.tr-skel {
+  background: linear-gradient(90deg, var(--color-background-secondary-default) 30%, var(--color-background-tertiary-default) 50%, var(--color-background-secondary-default) 70%) 0 0 / 300% 100%;
+  animation: tr-skel 1.6s linear infinite;
+}
+@keyframes tr-skel { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+
+/* Overlapping action — headline letters rise one after another on reveal. */
+.tr-letters > span { display: inline-block; opacity: 0; }
+[data-play] .tr-letters > span { animation: tr-letter 700ms var(--fx-spring) both; animation-delay: calc(var(--i, 0) * 55ms + 200ms); }
+@keyframes tr-letter {
+  from { opacity: 0; transform: translateY(0.6em) rotate(6deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Staging — the cross-fade between options settles from a slight zoom. */
+.tr-xfade { opacity: 0; transform: scale(1.05); transition: opacity 500ms var(--fx-out), transform 1200ms var(--fx-out); }
+.tr-xfade[data-active="true"] { opacity: 1; transform: none; }
+
+/* Squash & stretch — the selected seat drops into place. */
+.tr-seat[aria-pressed="true"] { animation: fx-boing 460ms var(--fx-out); }
+
+/* Follow-through — a pulsing live dot. */
+.tr-live { position: relative; }
+.tr-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: fx-ping 1.8s var(--fx-out) infinite;
+}
+
+/* Arcs — the hover card lifts a plane icon along a little hop. */
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .tr-hop { animation: tr-hop 900ms var(--fx-in-out); }
+}
+@keyframes tr-hop {
+  0% { transform: translate(0, 0) rotate(0); }
+  50% { transform: translate(40%, -10px) rotate(-8deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-drift, .tr-path, .tr-bob, .tr-wave, .tr-belt, .tr-bag, .tr-leaf, .tr-balloon,
+  .tr-star, .tr-aurora, .tr-speed > i, .tr-swing, .tr-charge, .tr-scan, .tr-neon,
+  .tr-spin, .tr-train, .tr-loop, .tr-skel, .tr-live::after { animation: none !important; }
+  .tr-stamp, .tr-letters > span, .tr-tag, .tr-toast { opacity: 1; }
+  .tr-path-to { offset-distance: var(--to, 60%); }
+  .tr-old { background-size: 100% 1.5px; }
+  .tr-leaf, .tr-speed { display: none; }
+  .tr-xfade { transition: none !important; }
+}

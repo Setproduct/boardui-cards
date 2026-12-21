@@ -1,0 +1,1863 @@
+/* ---------------------------------------------------------------------------
+ * Card guide — the scrollytelling page at /cards.
+ *
+ * Motion rules for this file (Disney's twelve, translated to UI):
+ *   - only transform, opacity and clip-path move;
+ *   - feedback ≤ 250ms, teaching demos ≤ 600ms, both × --motion-scale;
+ *   - ease-out to enter, ease-in-out to move on screen, never ease-in;
+ *   - hover lives behind (hover:hover) and (pointer:fine);
+ *   - reduced motion keeps opacity and shadow, drops movement.
+ * --------------------------------------------------------------------------- */
+
+.guide {
+  --g-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --g-ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+  --g-lift: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-scale: 1;
+  --g-fast: calc(160ms * var(--motion-scale));
+  --g-mid: calc(260ms * var(--motion-scale));
+  --g-slow: calc(480ms * var(--motion-scale));
+  --g-stage-top: calc(var(--gallery-topbar-h, 3.5rem) + 1.25rem);
+}
+
+.guide[data-slowmo="true"] {
+  --motion-scale: 4;
+}
+
+/* --- Layout -------------------------------------------------------------- */
+
+/* Below lg the shell's main is a flex child with no min-width, so the widest
+ * try-it box would size the page. The guide's demos clamp to the column. */
+.gallery-main:has(> .guide) {
+  flex: 1;
+  min-width: 0;
+}
+
+.guide {
+  overflow-x: clip;
+}
+
+.guide-wrap {
+  margin-inline: auto;
+  max-width: 76rem;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .guide-wrap {
+    padding-inline: 1.5rem;
+  }
+}
+
+.guide-body {
+  display: block;
+}
+
+/* The stage earns its column only when the text keeps ~60ch beside it. */
+@media (min-width: 1280px) {
+  .guide-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+.guide-stage-col {
+  position: sticky;
+  top: var(--g-stage-top);
+  height: calc(100dvh - var(--g-stage-top) - 1.25rem);
+  min-height: 30rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-text {
+  min-width: 0;
+  max-width: 44rem;
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+
+.guide-hero {
+  padding-block: 2.5rem 2rem;
+}
+
+.guide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  color: var(--color-text-tertiary);
+}
+
+.guide-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-number {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 1rem;
+  background: var(--color-background-primary-default);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  transition:
+    transform var(--g-mid) var(--g-lift),
+    border-color var(--g-fast) ease;
+}
+
+.guide-number:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+}
+
+.guide-number:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guide-number:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent-300);
+  }
+}
+
+/* Follow-through: the five numbers arrive after the headline, not with it. */
+.guide-numbers > li {
+  transition:
+    opacity var(--g-slow) var(--g-ease-out),
+    transform var(--g-slow) var(--g-ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.guide-numbers > li:nth-child(2) { transition-delay: 40ms; }
+.guide-numbers > li:nth-child(3) { transition-delay: 70ms; }
+.guide-numbers > li:nth-child(4) { transition-delay: 110ms; }
+.guide-numbers > li:nth-child(5) { transition-delay: 140ms; }
+
+.guide-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--gallery-topbar-h, 3.5rem);
+  z-index: 30;
+  height: 2px;
+  pointer-events: none;
+}
+
+.guide-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent-500);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+[dir="rtl"] .guide-progress > span {
+  transform-origin: 100% 50%;
+}
+
+/* --- Parts and chapters -------------------------------------------------- */
+
+.guide-part {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 3.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-separator-border);
+  color: var(--color-text-tertiary);
+}
+
+.guide-chapter {
+  padding-block: 2rem 1rem;
+}
+
+.guide-chapter__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.375rem;
+  border-radius: 0.5rem;
+  background: var(--color-background-secondary-default);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--g-mid) ease,
+    color var(--g-mid) ease;
+}
+
+.guide-chapter[data-active="true"] .guide-chapter__num {
+  background: var(--color-accent-500);
+  color: var(--color-background-primary-default);
+}
+
+.guide-thesis {
+  margin: 0.75rem 0 0;
+  padding-inline-start: 0.875rem;
+  border-inline-start: 2px solid var(--color-accent-500);
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.guide-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.guide-prose p,
+.guide-prose ul {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.guide-prose ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-prose strong {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.guide-code-inline {
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 0.375rem;
+  background: var(--color-background-secondary-default);
+  color: var(--color-text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+/* --- Tables, code, callouts --------------------------------------------- */
+
+.guide-table-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 1rem;
+  background: var(--color-background-primary-default);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 0.625rem 0.875rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-border-table);
+}
+
+.guide-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.guide-table th {
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.guide-table td {
+  color: var(--color-text-secondary);
+}
+
+.guide-table td:first-child {
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.guide-code {
+  position: relative;
+  margin-top: 1rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 1rem;
+  background: var(--color-background-secondary-default);
+}
+
+.guide-code pre {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--color-text-primary);
+  tab-size: 2;
+}
+
+.guide-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  /* Same 6px inset top and end, so the Copy button (R9 = 16 − 6 − 1px border)
+     stays concentric with the block's corner. */
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  border-bottom: 1px solid var(--color-border-button-default);
+  color: var(--color-text-tertiary);
+}
+
+.guide-callout {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 1rem;
+  background: var(--color-background-secondary-default);
+  color: var(--color-text-secondary);
+}
+
+.guide-callout[data-kind="rule"] {
+  background: var(--color-accent-50);
+  color: var(--color-text-primary);
+}
+
+.guide-callout svg {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.guide-deviation {
+  margin-top: 1rem;
+  border: 1px dashed var(--color-border-button-default);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.guide-deviation > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-top: 1px solid var(--color-separator-border);
+}
+
+.guide-deviation > div:first-child {
+  border-top: 0;
+}
+
+/* --- Try it -------------------------------------------------------------- */
+
+.guide-try {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 1.5rem;
+  background: var(--color-background-primary-default);
+}
+
+.guide-try__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.guide-try__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--color-accent-600);
+}
+
+.dark .guide-try__label {
+  color: var(--color-accent-300);
+}
+
+.guide-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+  margin-top: 0.75rem;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-readout b {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.guide-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  transition:
+    background-color var(--g-mid) ease,
+    color var(--g-mid) ease;
+}
+
+.guide-verdict[data-tone="good"] {
+  background: var(--color-status-lime-background);
+  color: var(--color-status-lime-text);
+}
+
+.guide-verdict[data-tone="bad"] {
+  background: var(--color-status-rose-background);
+  color: var(--color-status-rose-text);
+}
+
+.guide-verdict[data-tone="warn"] {
+  background: var(--color-status-yellow-background);
+  color: var(--color-status-yellow-text);
+}
+
+/* Column-math ruler: everything in % of a 1200px container. */
+.guide-ruler {
+  position: relative;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: var(--color-background-secondary-default);
+}
+
+.guide-ruler__track {
+  position: relative;
+  height: 6rem;
+}
+
+.guide-ruler__container {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  gap: 2%;
+  border-radius: 0.5rem;
+  outline: 1px dashed var(--color-border-button-default);
+  outline-offset: 3px;
+}
+
+.guide-ruler__tile {
+  flex: 1;
+  border-radius: 0.375rem;
+  background: var(--color-background-primary-default);
+  border: 1px solid var(--color-border-button-default);
+  overflow: hidden;
+  transition: transform var(--g-mid) var(--g-ease-out), opacity var(--g-mid) ease;
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.guide-ruler__tile::before {
+  content: "";
+  display: block;
+  height: 55%;
+  background: var(--color-accent-100);
+}
+
+.dark .guide-ruler__tile::before {
+  background: color-mix(in oklab, var(--color-accent-500) 30%, transparent);
+}
+
+/* The box a try-it demo lives in. Width is set inline; the scope is the
+ * container that the card's own container queries read. */
+.guide-box {
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0.75rem;
+  border: 1px dashed var(--color-border-button-default);
+  border-radius: 1.25rem;
+  background: var(--color-background-secondary-default);
+}
+
+.guide-box .card-scope {
+  container-type: inline-size;
+}
+
+.guide-hz[data-cq="off"] .card-horizontal {
+  grid-template-columns: 12.5rem 1fr;
+  align-items: start;
+}
+
+.guide-hz[data-cq="off"] .card-horizontal__media {
+  aspect-ratio: 4 / 3;
+}
+
+/* The stretched-link layer, made visible. */
+.guide-show-layer .card__link::after {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-accent-500) 18%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+  outline: 2px dashed var(--color-accent-500);
+  outline-offset: -2px;
+}
+
+.guide-show-layer .card__above {
+  position: relative;
+  z-index: 6;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 2px var(--color-background-primary-default), 0 0 0 4px var(--color-status-lime-text);
+}
+
+.guide-title-ruler {
+  position: relative;
+}
+
+.guide-title-ruler .card__title {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(1lh - 1px),
+    color-mix(in oklab, var(--color-accent-500) 45%, transparent) calc(1lh - 1px) 1lh
+  );
+}
+
+/* Equal-radius demo: the pinched corner. */
+.guide-radius-demo {
+  padding: var(--pad);
+  border: 1px solid var(--color-border-button-default);
+  border-radius: var(--outer);
+  background: var(--color-background-primary-default);
+  transition: border-radius var(--g-mid) var(--g-ease-out), padding var(--g-mid) var(--g-ease-out);
+}
+
+.guide-radius-demo > div {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--inner);
+  background: var(--color-accent-100);
+  transition: border-radius var(--g-mid) var(--g-ease-out);
+}
+
+.dark .guide-radius-demo > div {
+  background: color-mix(in oklab, var(--color-accent-500) 30%, transparent);
+}
+
+/* --- Stage --------------------------------------------------------------- */
+
+.gs {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 1.5rem;
+  background-color: var(--color-background-secondary-default);
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-text-tertiary) 22%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+
+.gs--inline {
+  flex: none;
+  height: 28rem;
+  margin-top: 1.25rem;
+}
+
+/* On a phone the actor is scaled, not reflowed: the scene must stay the same
+ * drawing at every width, and the caption must never sit under it. */
+.gs--inline .gs__canvas {
+  overflow: hidden;
+  padding: 0.75rem;
+}
+
+.gs--inline .gs__scene {
+  zoom: 0.86;
+}
+
+.gs__canvas {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+/* Scene change: the new scene enters, it does not cut. */
+.gs__scene {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  transition:
+    opacity var(--g-slow) var(--g-ease-out),
+    transform var(--g-slow) var(--g-ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+/* Frames stack in one cell and cross-fade. */
+.gs-frames {
+  display: grid;
+  width: 100%;
+  place-items: center;
+}
+
+.gs-frames > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--g-mid) var(--g-ease-out),
+    transform var(--g-mid) var(--g-ease-out),
+    visibility 0s linear 0s;
+}
+
+.gs-frames > [data-on="false"] {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  visibility: hidden;
+  transition:
+    opacity var(--g-fast) ease,
+    transform var(--g-fast) ease,
+    visibility 0s linear var(--g-fast);
+}
+
+.gs__caption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem 0.625rem 1rem;
+  border-top: 1px solid var(--color-border-button-default);
+  background: var(--color-background-primary-default);
+}
+
+.gs__caption-text {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-secondary);
+}
+
+.gs__dots {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.gs__dots > span {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-border-button-default);
+  transition: transform var(--g-mid) var(--g-ease-out), background-color var(--g-mid) ease;
+}
+
+.gs__dots > span[data-on="true"] {
+  background: var(--color-accent-500);
+  transform: scale(1.35);
+}
+
+.gs__tag {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--color-background-primary-default);
+  border: 1px solid var(--color-border-button-default);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Mini card: the stage's actor ---------------------------------------- */
+
+.gm {
+  --gm-pad: 0.875rem;
+  --gm-radius: 1.25rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 15rem;
+  max-width: 100%;
+  padding: var(--gm-pad);
+  border: 1px solid var(--color-border-button-default);
+  border-radius: var(--gm-radius);
+  background: var(--color-background-primary-default);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-primary);
+  transition:
+    transform var(--g-mid) var(--g-lift),
+    border-color var(--g-mid) ease,
+    opacity var(--g-mid) ease;
+}
+
+/* Secondary action: the raised shadow is a layer that fades, not a
+ * box-shadow that repaints. */
+.gm::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition: opacity var(--g-mid) ease;
+}
+
+.gm[data-lift="true"] {
+  transform: translateY(-3px);
+}
+
+.gm[data-lift="true"]::after {
+  opacity: 1;
+}
+
+.gm[data-state="focus"] {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 3px;
+}
+
+.gm[data-state="selected"] {
+  border-color: var(--color-accent-500);
+  box-shadow: inset 0 0 0 1px var(--color-accent-500);
+}
+
+.gm[data-state="dragging"] {
+  transform: rotate(2deg) translateY(-4px);
+}
+
+.gm[data-state="dragging"]::after {
+  opacity: 1;
+}
+
+.gm[data-state="error"] {
+  border-color: var(--color-border-error-default);
+}
+
+.gm[data-state="disabled"] .gm__media,
+.gm[data-state="disabled"] .gm__title,
+.gm[data-state="disabled"] .gm__actions {
+  opacity: 0.4;
+}
+
+.gm--sm {
+  --gm-pad: 0.625rem;
+  --gm-radius: 0.875rem;
+  width: 100%;
+}
+
+.gm--sm .gm__title {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+/* A zone fades and settles into its pose. When hidden, its outline stays as a
+ * dashed slot, so the reader sees where it will land. */
+.gm-zone {
+  position: relative;
+  transition:
+    opacity var(--g-mid) var(--g-ease-out),
+    transform var(--g-mid) var(--g-ease-out);
+}
+
+.gm-zone::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 0.5rem;
+  border: 1px dashed var(--color-border-button-default);
+  opacity: 0;
+  transition: opacity var(--g-mid) ease;
+  pointer-events: none;
+}
+
+.gm-zone > * {
+  transition:
+    opacity var(--g-mid) var(--g-ease-out),
+    transform var(--g-mid) var(--g-ease-out);
+}
+
+.gm-zone[data-show="false"] > * {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.gm-zone[data-show="false"]::before {
+  opacity: 1;
+}
+
+.gm-zone[data-gone="true"] {
+  display: none;
+}
+
+/* Staging: the zone in focus stays, the rest step back. */
+.gm[data-staging="true"] .gm-zone:not([data-focus="true"]) {
+  opacity: 0.25;
+}
+
+.gm-zone[data-focus="true"]::before {
+  opacity: 1;
+  border: 2px solid var(--color-accent-500);
+}
+
+.gm-zone__label {
+  position: absolute;
+  inset-inline-end: -0.25rem;
+  inset-block-start: 50%;
+  z-index: 3;
+  translate: 100% -50%;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  background: var(--color-accent-500);
+  color: var(--color-background-primary-default);
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.gm__media {
+  aspect-ratio: var(--gm-ratio, 4 / 3);
+  border-radius: max(0.375rem, calc(var(--gm-radius) - var(--gm-pad)));
+  background: var(--color-accent-100);
+  overflow: hidden;
+  transition:
+    opacity var(--g-mid) var(--g-ease-out),
+    transform var(--g-mid) var(--g-ease-out);
+}
+
+.dark .gm__media {
+  background: color-mix(in oklab, var(--color-accent-500) 28%, transparent);
+}
+
+.gm__media > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gm__meta {
+  margin-top: 0.625rem;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.gm__title {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  min-height: 2lh;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.gm__body {
+  margin-top: 0.375rem;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+}
+
+.gm__status {
+  margin-top: 0.5rem;
+}
+
+.gm__chip {
+  display: inline-flex;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  background: var(--color-status-lime-background);
+  color: var(--color-status-lime-text);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.gm__value {
+  margin-top: 0.375rem;
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.gm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+}
+
+.gm__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 1.75rem;
+  padding-inline: 0.625rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--color-background-primary-default);
+  color: var(--color-text-primary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    opacity var(--g-mid) var(--g-ease-out),
+    transform var(--g-mid) var(--g-ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.gm__btn--primary {
+  border-color: transparent;
+  background: var(--color-accent-500);
+  color: var(--color-background-primary-default);
+}
+
+.gm__btn--icon {
+  width: 1.75rem;
+  padding: 0;
+}
+
+.gm__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+}
+
+.gm__avatars {
+  display: flex;
+}
+
+.gm__avatars > span {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-background-primary-default);
+  background: var(--color-status-cyan-background);
+}
+
+.gm__avatars > span + span {
+  margin-inline-start: -0.375rem;
+  background: var(--color-status-rose-background);
+}
+
+.gm__check {
+  position: absolute;
+  inset-block-start: 1.125rem;
+  inset-inline-end: 1.125rem;
+  z-index: 2;
+  display: grid;
+  width: 1.375rem;
+  height: 1.375rem;
+  place-items: center;
+  border-radius: 0.375rem;
+  background: var(--color-accent-500);
+  color: var(--color-background-primary-default);
+  /* Squash and stretch: the tick overshoots, then settles. */
+  animation: gm-pop calc(260ms * var(--motion-scale)) var(--g-ease-out);
+}
+
+@keyframes gm-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.gm__error {
+  margin-top: 0.5rem;
+  color: var(--color-text-destructive);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.gm__reason {
+  margin-top: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem;
+}
+
+.gm-skel {
+  border-radius: 0.375rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-background-secondary-default) 25%,
+    var(--color-background-tertiary-default) 50%,
+    var(--color-background-secondary-default) 75%
+  );
+  background-size: 200% 100%;
+  animation: card-shimmer 1.5s linear infinite;
+}
+
+.gm-slot {
+  border: 1.5px dashed var(--color-border-button-default);
+  border-radius: 1.25rem;
+  background: var(--color-background-primary-default);
+  opacity: 0.6;
+}
+
+/* Grids on the stage: tiles stagger in, never all at once. */
+.gs-grid {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.gs-grid > * {
+  transition:
+    opacity var(--g-mid) var(--g-ease-out),
+    transform var(--g-mid) var(--g-ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.gs-grid > :nth-child(2) { transition-delay: 30ms; }
+.gs-grid > :nth-child(3) { transition-delay: 70ms; }
+.gs-grid > :nth-child(4) { transition-delay: 100ms; }
+.gs-grid > :nth-child(5) { transition-delay: 140ms; }
+.gs-grid > :nth-child(6) { transition-delay: 160ms; }
+.gs-grid > :nth-child(n + 7) { transition-delay: 190ms; }
+
+.gs-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 0.625rem;
+  background: var(--color-background-primary-default);
+  min-width: 0;
+}
+
+.gs-tile__media {
+  aspect-ratio: 4 / 3;
+  border-radius: 0.375rem;
+  background: var(--color-accent-100);
+}
+
+.dark .gs-tile__media {
+  background: color-mix(in oklab, var(--color-accent-500) 28%, transparent);
+}
+
+.gs-tile__line {
+  height: 0.3125rem;
+  border-radius: 999px;
+  background: var(--color-background-tertiary-default);
+}
+
+.gs-tile[data-lead] [data-zone] {
+  transition: background-color var(--g-mid) ease, opacity var(--g-mid) ease;
+}
+
+.gs-row {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-bottom: 1px solid var(--color-border-table);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-row > :first-child {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Breakpoint ruler on the stage. */
+.gs-bar {
+  height: 0.375rem;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--color-background-tertiary-default);
+  overflow: hidden;
+}
+
+.gs-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent-500);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--w, 1));
+  transition: transform var(--g-slow) var(--g-ease-io);
+}
+
+/* Shelf. */
+.gs-shelf {
+  width: 100%;
+  overflow: hidden;
+}
+
+.gs-shelf__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: 0.75rem;
+  transition: transform var(--g-slow) var(--g-ease-io);
+}
+
+/* Flip to tokens (solid drawing). */
+.gs-flip {
+  perspective: 900px;
+}
+
+.gs-flip__inner {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform calc(600ms * var(--motion-scale)) var(--g-ease-io);
+}
+
+.gs-flip[data-flipped="true"] .gs-flip__inner {
+  transform: rotateY(180deg);
+}
+
+.gs-flip__face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.gs-flip__face--back {
+  transform: rotateY(180deg);
+}
+
+.gs-token {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--color-separator-border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+}
+
+.gs-token:last-child {
+  border-bottom: 0;
+}
+
+/* Phone frame for the mobile chapter. */
+.gs-phone {
+  width: 11.5rem;
+  height: 19rem;
+  padding: 0.5rem;
+  border: 2px solid var(--color-border-button-default);
+  border-radius: 1.75rem;
+  background: var(--color-background-full);
+  overflow: hidden;
+}
+
+.gs-phone__screen {
+  height: 100%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.375rem;
+}
+
+/* Sick card: each anti-pattern is drawn on purpose. */
+.gm[data-sick="true"] {
+  border-color: var(--color-border-error-default);
+}
+
+.gm-mark {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--color-border-error-default);
+  border-radius: 0.625rem;
+  pointer-events: none;
+  animation: gm-mark calc(420ms * var(--motion-scale)) var(--g-ease-out);
+}
+
+@keyframes gm-mark {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+/* Certificate. */
+.guide-cert {
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-accent-300);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(120% 80% at 100% 0%, var(--color-accent-100) 0%, transparent 60%),
+    var(--color-background-primary-default);
+  overflow: hidden;
+  transition:
+    opacity var(--g-slow) var(--g-ease-out),
+    transform var(--g-slow) var(--g-ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+.dark .guide-cert {
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--color-accent-500) 25%, transparent) 0%, transparent 60%),
+    var(--color-background-primary-default);
+}
+
+.guide-cert::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in oklab, var(--color-background-primary-default) 70%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: guide-sheen calc(1200ms * var(--motion-scale)) var(--g-ease-out) 300ms 1 forwards;
+  pointer-events: none;
+}
+
+@keyframes guide-sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* --- Stage chrome and props ---------------------------------------------- */
+
+.gs__caption {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.375rem;
+}
+
+.gs__step,
+.gs__dot {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  outline: none;
+  transition: transform var(--g-fast) var(--g-ease-out);
+}
+
+.gs__dot {
+  width: 1rem;
+}
+
+.gs__step:focus-visible,
+.gs__dot:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+}
+
+.gs__step:active,
+.gs__dot:active {
+  transform: scale(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gs__step:hover {
+    background: var(--color-background-secondary-default);
+  }
+}
+
+.gs__dot > span {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-border-button-default);
+  transition: transform var(--g-mid) var(--g-ease-out), background-color var(--g-mid) ease;
+}
+
+.gs__dot > span[data-on="true"] {
+  background: var(--color-accent-500);
+  transform: scale(1.4);
+}
+
+.gs__dots {
+  gap: 0;
+}
+
+/* Stretched-link layer on the mini card. */
+.gm-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-accent-500) 16%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+  outline: 2px dashed var(--color-accent-500);
+  outline-offset: -2px;
+  pointer-events: none;
+  animation: gd-in var(--g-slow) var(--g-ease-out);
+}
+
+.gm-tab {
+  display: inline-grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-end: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-accent-500);
+  color: var(--color-background-primary-default);
+  font-size: 0.625rem;
+  font-weight: 700;
+  vertical-align: 0.0625rem;
+  animation: gm-pop calc(260ms * var(--motion-scale)) var(--g-ease-out);
+}
+
+.gm__actions > .gm-tab {
+  align-self: center;
+}
+
+.gm-heart {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-button-default);
+  color: var(--color-text-secondary);
+}
+
+.gm-heart--tiny {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0;
+}
+
+.gm-box {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  border-radius: 0.3125rem;
+  border: 1.5px solid var(--color-border-button-default);
+  color: var(--color-background-primary-default);
+  transition: background-color var(--g-fast) ease, border-color var(--g-fast) ease;
+}
+
+.gm-box--on {
+  border-color: var(--color-accent-500);
+  background: var(--color-accent-500);
+}
+
+.gm-box--on > svg {
+  animation: gm-pop calc(260ms * var(--motion-scale)) var(--g-ease-out);
+}
+
+.gs-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-text-primary);
+}
+
+.gs-tree div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px dashed var(--color-border-button-default);
+  margin-inline-start: 0.5rem;
+}
+
+.gs-tree span {
+  align-self: flex-start;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--color-background-primary-default);
+}
+
+.gs-target {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 0.625rem;
+  outline: 1.5px dashed var(--color-accent-500);
+  background: var(--color-background-primary-default);
+  color: var(--color-text-secondary);
+}
+
+.gs-props {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  max-width: 16rem;
+}
+
+.gs-props > span {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--color-background-primary-default);
+  color: var(--color-text-tertiary);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  text-decoration: line-through;
+  transition: color var(--g-mid) ease, background-color var(--g-mid) ease;
+}
+
+.gs-props > span[data-on="true"] {
+  text-decoration: none;
+  color: var(--color-text-primary);
+  background: var(--color-accent-50);
+}
+
+.dark .gs-props > span[data-on="true"] {
+  background: color-mix(in oklab, var(--color-accent-500) 25%, transparent);
+}
+
+/* Surfaces on the mini card, matching cards.css. */
+.gm[data-surface="glass"] {
+  background: color-mix(in oklab, var(--color-background-primary-default) 55%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.gm[data-surface="glass"] .gm-zone:not([data-zone="media"]) {
+  background: color-mix(in oklab, var(--color-background-primary-default) 85%, transparent);
+}
+
+.gm[data-surface="neumorphic"] {
+  background: var(--color-background-secondary-default);
+  border-color: transparent;
+  box-shadow:
+    6px 6px 14px rgb(0 0 0 / 0.08),
+    -6px -6px 14px rgb(255 255 255 / 0.9);
+}
+
+.dark .gm[data-surface="neumorphic"] {
+  box-shadow:
+    6px 6px 14px rgb(0 0 0 / 0.55),
+    -6px -6px 14px rgb(255 255 255 / 0.04);
+}
+
+.gm[data-surface="clay"] {
+  --gm-radius: 1.75rem;
+  border-color: transparent;
+  background: var(--color-background-tertiary-default);
+  box-shadow:
+    inset 0 -6px 12px rgb(0 0 0 / 0.06),
+    inset 0 6px 12px rgb(255 255 255 / 0.6),
+    0 12px 24px -12px rgb(0 0 0 / 0.18);
+}
+
+.dark .gm[data-surface="clay"] {
+  box-shadow:
+    inset 0 -6px 12px rgb(0 0 0 / 0.4),
+    inset 0 6px 12px rgb(255 255 255 / 0.06),
+    0 12px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+/* --- Disney bonus -------------------------------------------------------- */
+
+.guide-disney {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gd {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 1.25rem;
+  background: var(--color-background-primary-default);
+}
+
+.gd__stage {
+  position: relative;
+  display: grid;
+  height: 6.5rem;
+  place-items: center;
+  border-radius: 0.875rem;
+  background: var(--color-background-secondary-default);
+  overflow: hidden;
+}
+
+.gd__card {
+  position: relative;
+  width: 4.5rem;
+  height: 3.25rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 0.625rem;
+  background: var(--color-background-primary-default);
+}
+
+.gd__card::before {
+  content: "";
+  position: absolute;
+  inset: 0.375rem 0.375rem auto;
+  height: 45%;
+  border-radius: 0.3125rem;
+  background: var(--color-accent-100);
+}
+
+.dark .gd__card::before {
+  background: color-mix(in oklab, var(--color-accent-500) 30%, transparent);
+}
+
+.gd__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--shadow-xl);
+  opacity: 0;
+}
+
+.gd__dot {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 999px;
+  background: var(--color-accent-500);
+}
+
+.gd-row {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.gd-col {
+  display: grid;
+  gap: 0.5rem;
+  width: 80%;
+}
+
+.gd-lane {
+  position: relative;
+  height: 0.875rem;
+}
+
+.gd-lane > .gd__dot {
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+.gd-timebar {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-accent-500);
+  transform-origin: 0 50%;
+}
+
+/* Each demo plays once per mount; Replay remounts it. */
+[data-demo="squash"] .gd__card {
+  animation: gd-squash calc(420ms * var(--motion-scale)) var(--g-ease-out) 200ms both;
+  transform-origin: 50% 100%;
+}
+
+@keyframes gd-squash {
+  30% { transform: scale(1.08, 0.9); }
+  60% { transform: scale(0.97, 1.04); }
+  to { transform: scale(1, 1); }
+}
+
+[data-demo="anticipation"] .gd__card {
+  animation: gd-antic calc(520ms * var(--motion-scale)) var(--g-ease-out) 200ms both;
+}
+
+[data-demo="anticipation"] .gd__card::after {
+  animation: gd-shadow calc(520ms * var(--motion-scale)) ease 200ms both;
+}
+
+@keyframes gd-antic {
+  0% { transform: translateY(0); }
+  25% { transform: translateY(2px); }
+  100% { transform: translateY(-8px); }
+}
+
+@keyframes gd-shadow {
+  to { opacity: 1; }
+}
+
+[data-demo="staging"] .gd__card:not(:nth-child(2)) {
+  animation: gd-dim calc(400ms * var(--motion-scale)) ease 250ms both;
+}
+
+[data-demo="staging"] .gd__card:nth-child(2) {
+  animation: gd-focus calc(400ms * var(--motion-scale)) var(--g-ease-out) 250ms both;
+}
+
+@keyframes gd-dim {
+  to { opacity: 0.25; }
+}
+
+@keyframes gd-focus {
+  to { transform: scale(1.1); }
+}
+
+[data-demo="pose"] .gd-pose {
+  animation: gd-in calc(260ms * var(--motion-scale)) var(--g-ease-out) both;
+}
+
+[data-demo="pose"] .gd-pose:nth-child(1) { animation-delay: calc(150ms * var(--motion-scale)); }
+[data-demo="pose"] .gd-pose:nth-child(2) { animation-delay: calc(450ms * var(--motion-scale)); }
+[data-demo="pose"] .gd-pose:nth-child(3) { animation-delay: calc(750ms * var(--motion-scale)); }
+
+.gd-pose {
+  height: 0.875rem;
+  border-radius: 0.3125rem;
+  background: var(--color-background-tertiary-default);
+}
+
+.gd-pose:first-child {
+  height: 1.75rem;
+  background: var(--color-accent-100);
+}
+
+.dark .gd-pose:first-child {
+  background: color-mix(in oklab, var(--color-accent-500) 30%, transparent);
+}
+
+@keyframes gd-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+[data-demo="follow"] .gd__card {
+  width: 2.5rem;
+  animation: gd-in calc(320ms * var(--motion-scale)) var(--g-ease-out) both;
+}
+
+[data-demo="follow"] .gd__card:nth-child(1) { animation-delay: calc(150ms * var(--motion-scale)); }
+[data-demo="follow"] .gd__card:nth-child(2) { animation-delay: calc(190ms * var(--motion-scale)); }
+[data-demo="follow"] .gd__card:nth-child(3) { animation-delay: calc(240ms * var(--motion-scale)); }
+[data-demo="follow"] .gd__card:nth-child(4) { animation-delay: calc(270ms * var(--motion-scale)); }
+
+[data-demo="slow"] .gd-lane:first-child .gd__dot {
+  animation: gd-travel calc(600ms * var(--motion-scale)) linear 200ms both;
+}
+
+[data-demo="slow"] .gd-lane:last-child .gd__dot {
+  animation: gd-travel calc(600ms * var(--motion-scale)) var(--g-ease-io) 200ms both;
+}
+
+@keyframes gd-travel {
+  to { transform: translateX(calc(var(--lane, 10rem) - 0.875rem)); }
+}
+
+[dir="rtl"] .gd-lane {
+  --lane-sign: -1;
+}
+
+[data-demo="arcs"] .gd__dot {
+  offset-path: path("M 0 40 Q 60 -20 120 40");
+  offset-rotate: 0deg;
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline-start: calc(50% - 60px);
+  animation: gd-arc calc(600ms * var(--motion-scale)) var(--g-ease-io) 200ms both;
+}
+
+@keyframes gd-arc {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+[data-demo="secondary"] .gd__card {
+  animation: gd-lift calc(300ms * var(--motion-scale)) var(--g-lift) 200ms both;
+}
+
+[data-demo="secondary"] .gd__card::after {
+  animation: gd-shadow calc(300ms * var(--motion-scale)) ease 260ms both;
+}
+
+@keyframes gd-lift {
+  to { transform: translateY(-6px); }
+}
+
+[data-demo="timing"] .gd-timebar {
+  animation: gd-grow var(--d) var(--g-ease-out) 200ms both;
+}
+
+@keyframes gd-grow {
+  from { transform: scaleX(0.04); }
+}
+
+[data-demo="exaggeration"] .gd__card {
+  width: 2.75rem;
+}
+
+[data-demo="exaggeration"] .gd__card:nth-child(2) {
+  animation: gd-big calc(400ms * var(--motion-scale)) var(--g-ease-out) 200ms both;
+}
+
+[data-demo="exaggeration"] .gd__card:nth-child(3) {
+  animation: gd-shove calc(400ms * var(--motion-scale)) var(--g-ease-out) 200ms both;
+}
+
+@keyframes gd-big {
+  to {
+    transform: translateY(-10px) scale(1.12);
+    border-color: var(--color-border-error-default);
+  }
+}
+
+@keyframes gd-shove {
+  to { transform: translateX(10px); }
+}
+
+[data-demo="solid"] {
+  perspective: 500px;
+}
+
+[data-demo="solid"] .gd__card {
+  animation: gd-flip calc(600ms * var(--motion-scale)) var(--g-ease-io) 200ms both;
+}
+
+@keyframes gd-flip {
+  to { transform: rotateY(180deg); }
+}
+
+[data-demo="appeal"] .gd__card {
+  overflow: hidden;
+}
+
+[data-demo="appeal"] .gd__card > span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in oklab, var(--color-background-primary-default) 80%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: guide-sheen calc(900ms * var(--motion-scale)) var(--g-ease-out) 200ms both;
+}
+
+/* --- Reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Movement goes, opacity and shadow stay. Scoped to the guide's own
+   * classes: a blanket rule would also pin react-aria's slider and segmented
+   * thumbs, which are positioned with transform. */
+  .guide-number,
+  .guide-numbers > li,
+  .guide-ruler__tile,
+  .gs__scene,
+  .gs-frames > *,
+  .gm,
+  .gm-zone > *,
+  .gm__btn,
+  .gs-grid > *,
+  .guide-cert {
+    transform: none !important;
+  }
+
+  /* The flip becomes a cross-fade. */
+  .gs-flip__inner,
+  .gs-flip__face {
+    transform: none !important;
+  }
+
+  .gs-flip__face {
+    backface-visibility: visible;
+    transition: opacity var(--g-mid) ease;
+  }
+
+  .gs-flip[data-flipped="true"] .gs-flip__face--front,
+  .gs-flip:not([data-flipped="true"]) .gs-flip__face--back {
+    opacity: 0;
+  }
+
+  .gs-shelf__rail {
+    transition: none;
+  }
+
+  .gm-skel,
+  .guide-cert::after {
+    animation: none;
+  }
+
+  [data-demo] * {
+    animation-name: gd-fade !important;
+  }
+
+  @keyframes gd-fade {
+    from {
+      opacity: 0.3;
+    }
+  }
+}

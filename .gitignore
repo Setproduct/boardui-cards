@@ -1,0 +1,33 @@
+node_modules
+.next
+out
+dist
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# Keys stay out of git. .env.example documents what goes in .env.local.
+.env*
+!.env.example
+
+# Local screenshots from visual checks — reproducible, not source.
+verification/
+
+# Internal working material, kept local and never published.
+plans/
+research/
+seo-audit/
+
+# Third-party SEO agent plugin, used locally only.
+.agents/skills/seo/
+.agents/skills/seo-*/
+.claude/skills/seo
+.claude/skills/seo-*
+.claude/agents/
+
+# Upstream BoardUI README banner; this repo's README uses public/og.png.
+.github/readme-banner.png
+
+__pycache__/
+*.pyc
+.DS_Store

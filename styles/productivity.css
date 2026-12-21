@@ -1,0 +1,244 @@
+/* ---------------------------------------------------------------------------
+ * Productivity card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, bars, draw, stagger, check, stamp,
+ * confetti, pulse, marquee, swing), fin.css (odometer, hold) and
+ * lifestyle.css (light veils). Productivity is about calm, so motion here is
+ * small and earned: a check that squashes when it lands, a card that hops to
+ * the next column on an arc, a sticky note that lifts at the corner, a now
+ * line that never eases. Every block names the Disney principle it borrows.
+ * Everything sits under `.fx-page`; reduced motion keeps the final frame.
+ * ------------------------------------------------------------------------- */
+
+.pr-cq { container-type: inline-size; }
+
+/* Paper. Sticky notes and index cards keep a warm paper colour in both
+   themes — it is an object, not a surface — so like `--fx-scrim` these are
+   deliberately not theme tokens. Text on paper is always dark. */
+.fx-page {
+  --pr-paper-yellow: 254 240 160;
+  --pr-paper-pink: 255 214 224;
+  --pr-paper-mint: 200 240 220;
+  --pr-paper-blue: 206 228 255;
+  --pr-paper-ink: 38 34 28;
+}
+.pr-paper { color: rgb(var(--pr-paper-ink)); }
+.pr-paper[data-tone="yellow"] { background: rgb(var(--pr-paper-yellow)); }
+.pr-paper[data-tone="pink"] { background: rgb(var(--pr-paper-pink)); }
+.pr-paper[data-tone="mint"] { background: rgb(var(--pr-paper-mint)); }
+.pr-paper[data-tone="blue"] { background: rgb(var(--pr-paper-blue)); }
+.pr-paper-muted { color: rgb(var(--pr-paper-ink) / 0.62); }
+
+/* Follow-through — a sticky note lifts at its corner on hover; the curl
+   arrives a beat after the note itself tilts, then both settle. */
+.pr-note {
+  position: relative;
+  transform: rotate(var(--tilt, -2deg));
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.06), 0 10px 22px -14px rgb(0 0 0 / 0.35);
+  transition: transform 520ms var(--fx-spring), box-shadow 320ms var(--fx-out);
+}
+.pr-note::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: linear-gradient(135deg, transparent 50%, rgb(0 0 0 / 0.08) 50%, rgb(255 255 255 / 0.55) 75%);
+  border-start-start-radius: 0.5rem;
+  transform-origin: 100% 100%;
+  transform: scale(0.35);
+  transition: transform 420ms var(--fx-spring) 80ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pr-note-host:hover .pr-note {
+    transform: rotate(calc(var(--tilt, -2deg) * -0.4)) translateY(-4px);
+    box-shadow: 0 1px 1px rgb(0 0 0 / 0.06), 0 22px 34px -18px rgb(0 0 0 / 0.42);
+  }
+  .pr-note-host:hover .pr-note::after { transform: scale(1); }
+}
+
+/* Squash & stretch on landing — a card dropped in a new column lands heavy,
+   squashes, then springs back. Keyed per move so every drop replays. */
+.pr-land { animation: pr-land 520ms var(--fx-out) both; transform-origin: 50% 100%; }
+@keyframes pr-land {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.96, 1.06); }
+  45% { opacity: 1; transform: translateY(0) scale(1.05, 0.92); }
+  70% { transform: scale(0.98, 1.03); }
+  100% { transform: none; }
+}
+
+/* Anticipation — the "move" arrow pulls back before the card leaves. */
+.pr-nudge { transition: transform 200ms var(--fx-out); }
+@media (hover: hover) and (pointer: fine) {
+  .pr-nudge-host:hover .pr-nudge { animation: fx-anticipate 480ms var(--fx-out) both; }
+}
+
+/* Timing — the calendar's now line never eases: time is linear. The dot
+   breathes off-beat so the eye finds it without it shouting. */
+.pr-now-dot { animation: pr-breathe 2.4s ease-in-out infinite; }
+@keyframes pr-breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-rose-text) 40%, transparent); }
+  50% { transform: scale(1.15); box-shadow: 0 0 0 6px transparent; }
+}
+
+/* Timing + squash — a running kitchen timer ticks: a tiny wobble every
+   second, squashed on the beat, like a mechanical escapement. */
+.pr-tick[data-running="true"] { animation: pr-tick 1s steps(1) infinite; }
+.pr-tick[data-running="true"] > * { animation: pr-tock 1s var(--fx-out) infinite; }
+@keyframes pr-tock {
+  0% { transform: rotate(0) scale(1, 1); }
+  8% { transform: rotate(-2.5deg) scale(1.02, 0.98); }
+  20% { transform: rotate(1.5deg) scale(1); }
+  36%, 100% { transform: rotate(0); }
+}
+@keyframes pr-tick { to { opacity: 1; } }
+
+/* Slow in / out — the ring's sweep follows the clock smoothly. */
+.pr-ring-live { transition: stroke-dashoffset 1s linear; }
+
+/* Squash & stretch — a new time block pops in wide, overshoots and settles. */
+.pr-block-in { animation: pr-block 520ms var(--fx-spring) both; transform-origin: 0 50%; }
+@keyframes pr-block {
+  0% { opacity: 0; transform: scaleX(0.4) scaleY(1.2); }
+  60% { opacity: 1; transform: scaleX(1.04) scaleY(0.94); }
+  100% { transform: none; }
+}
+[dir="rtl"] .pr-block-in { transform-origin: 100% 50%; }
+
+/* Pose to pose — the slash menu grows from the caret it belongs to. */
+.pr-menu { transform-origin: 0 0; animation: fx-pop 200ms var(--fx-out) both; }
+[dir="rtl"] .pr-menu { transform-origin: 100% 0; }
+
+/* Overlapping action — file tiles rise one after another on hover, each
+   item a little later than the last, so the grid ripples rather than jumps. */
+.pr-ripple > * { transition: transform 360ms var(--fx-spring); transition-delay: calc(var(--i, 0) * 28ms); }
+@media (hover: hover) and (pointer: fine) {
+  .pr-ripple:hover > * { transform: translateY(-4px); }
+  .pr-ripple > *:hover { transform: translateY(-7px) scale(1.03); }
+}
+
+/* Overlapping action — a stacked deck of notifications fans open. Each card
+   sits under the one above until the stack is opened. */
+/* Rows are a fixed 4rem tall with a 10px gap; closed, each tucks under the
+   one above with an 8px peek. Margin (not transform) so the card shrinks. */
+.pr-deck > * {
+  transform-origin: 50% 100%;
+  transition: transform 460ms var(--fx-spring), margin 460ms var(--fx-spring), opacity 300ms ease;
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+.pr-deck > * > * { transition: opacity 220ms ease; }
+.pr-deck[data-open="false"] > * {
+  transform: scale(calc(1 - var(--i, 0) * 0.05));
+  opacity: calc(1 - var(--i, 0) * 0.22);
+}
+.pr-deck[data-open="false"] > :not(:first-child) { margin-block-start: calc(-4rem - 2px); }
+.pr-deck[data-open="false"] > :not(:first-child) > * { opacity: 0; }
+.pr-deck[data-open="false"] > :nth-child(n + 4) { opacity: 0; }
+
+/* Arcs — integrations orbit the hub; each icon counter-rotates so it stays
+   upright, which is what keeps the path reading as an arc, not a spin. */
+.pr-orbit { animation: pr-orbit 36s linear infinite; }
+.pr-orbit > * { animation: pr-orbit 36s linear infinite reverse; }
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .pr-orbit,
+  .fx-card:hover .pr-orbit > * { animation-play-state: paused; }
+}
+@keyframes pr-orbit { to { transform: rotate(360deg); } }
+
+/* Squash & stretch — the empty inbox's tray hops: stretch going up, squash
+   on landing, the shadow shrinking while it is in the air. */
+.pr-hop { animation: pr-hop 2.4s var(--fx-in-out) infinite; transform-origin: 50% 100%; }
+.pr-hop-shadow { animation: pr-hop-shadow 2.4s var(--fx-in-out) infinite; }
+@keyframes pr-hop {
+  0%, 60%, 100% { transform: translateY(0) scale(1, 1); }
+  66% { transform: translateY(0) scale(1.14, 0.86); }
+  76% { transform: translateY(-22px) scale(0.92, 1.1); }
+  88% { transform: translateY(0) scale(1.1, 0.9); }
+  94% { transform: scale(0.98, 1.03); }
+}
+@keyframes pr-hop-shadow {
+  0%, 60%, 100% { transform: scaleX(1); opacity: 1; }
+  76% { transform: scaleX(0.6); opacity: 0.5; }
+  88% { transform: scaleX(1.1); opacity: 1; }
+}
+
+/* Exaggeration — a conflict shakes its head, harder than a person would,
+   exactly once, then gets out of the way. */
+.pr-no[data-replay] { animation: pr-no 560ms var(--fx-out); }
+@keyframes pr-no {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-9px) rotate(-1deg); }
+  30% { transform: translateX(7px) rotate(1deg); }
+  45% { transform: translateX(-5px); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-1px); }
+}
+
+/* Follow-through — an overloaded capacity bar wobbles past its end. */
+.pr-strain { transform-origin: 0 50%; }
+[data-play] .pr-strain[data-over="true"] { animation: pr-strain 1.6s var(--fx-out) 1.1s both; }
+@keyframes pr-strain {
+  0% { transform: scaleX(1); }
+  20% { transform: scaleX(1.03); }
+  40% { transform: scaleX(0.99); }
+  60% { transform: scaleX(1.015); }
+  100% { transform: scaleX(1); }
+}
+
+/* Anticipation — a token is parsed out of the sentence: it lifts out of
+   the line first, then lands as a chip. */
+.pr-token { animation: pr-token 360ms var(--fx-spring) both; }
+@keyframes pr-token {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  40% { opacity: 1; transform: translateY(-3px) scale(1.04); }
+  100% { transform: none; }
+}
+
+/* Slow in / out — the hero photo drifts so slowly you only feel it. */
+.pr-drift { animation: pr-drift 28s var(--fx-in-out) infinite alternate; }
+@keyframes pr-drift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); }
+}
+
+/* Secondary action — sound on: soft rings ripple from the focus timer while
+   the timer itself (the primary action) only counts. */
+.pr-ripple-ring { position: absolute; inset: 0; border-radius: 9999px; border: 1.5px solid rgb(255 255 255 / 0.55); opacity: 0; }
+[data-running="true"] .pr-ripple-ring { animation: pr-ring-out 3.6s var(--fx-out) infinite; animation-delay: calc(var(--i, 0) * 1.2s); }
+@keyframes pr-ring-out {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+/* Staging — a matrix quadrant takes the stage; the others step back. */
+.pr-quad { transition: opacity 260ms ease, transform 360ms var(--fx-spring); }
+.pr-quads:has(.pr-quad:hover) .pr-quad:not(:hover) { opacity: 0.45; transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) {
+  .pr-quad:hover { transform: scale(1.02); }
+}
+
+/* Timing — a heat cell pops in on a scattered delay. */
+.pr-cell { opacity: 0; }
+[data-play] .pr-cell { animation: pr-cell 420ms var(--fx-spring) both; animation-delay: calc(var(--d, 0) * 1ms + 200ms); }
+@keyframes pr-cell { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+/* Morph — "Copy link" becomes "Copied" without a jump: the old label blurs
+   out upward as the new one rises in (blur masks the crossfade). */
+.pr-swap > * { transition: opacity 200ms ease, transform 260ms var(--fx-out), filter 200ms ease; }
+.pr-swap > [data-on="false"] { opacity: 0; transform: translateY(-6px); filter: blur(2px); }
+.pr-swap > [data-on="true"] { opacity: 1; transform: none; filter: blur(0); }
+
+/* Appeal — the progress dial's knob glows when it completes. */
+.pr-glow { transition: box-shadow 400ms var(--fx-out); }
+.pr-glow[data-done="true"] { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-status-lime-text) 22%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-orbit,
+  .pr-orbit > *,
+  .pr-hop,
+  .pr-hop-shadow,
+  .pr-drift,
+  .pr-now-dot,
+  .pr-ripple-ring { animation: none !important; }
+}

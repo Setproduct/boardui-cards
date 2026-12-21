@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testing BoardUI in a real build — a card-system case study</title>
+<meta name="description" content="A card system built on BoardUI from an eight-zone spec: grid math, eight states, and the three real defects a browser audit found." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="11" height="6" rx="2"/></svg>
+    </span>
+    <span class="wordmark">Card lab</span>
+    <nav aria-label="Sections">
+      <a href="#brief">Brief</a>
+      <a href="#stack">Stack</a>
+      <a href="#build">Build</a>
+      <a href="#defects">Defects</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#verdict">Verdict</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Case study · BoardUI · Card UI</p>
+      <h1>Eight zones, eight states,<br />and three defects worth finding.</h1>
+      <p class="lede">
+        I took BoardUI, a React + Tailwind v4 design system that installs components as source,
+        and built every card variant described in an eight-zone card spec. Then I measured the
+        result in a browser instead of trusting it. The build worked. The audit found real bugs —
+        two of them in BoardUI's own tokens, not in my code.
+      </p>
+      <ul class="hero-stats" role="list">
+        <li><strong>12</strong><span>card variants</span></li>
+        <li><strong>8</strong><span>states</span></li>
+        <li><strong>4</strong><span>breakpoints measured</span></li>
+        <li><strong>3</strong><span>defects fixed</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Brief -->
+  <section id="brief" class="section">
+    <div class="wrap">
+      <p class="eyebrow">01 · Brief</p>
+      <h2>What the spec actually demands</h2>
+      <p class="prose">
+        The source article treats a card as a container with eight possible zones read top to
+        bottom, and it commits to numbers rather than adjectives. Those numbers became the
+        acceptance criteria, and every one of them is testable in a browser:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Card specification numbers and acceptance criteria</caption>
+          <thead>
+            <tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Why it is that number</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Minimum width, card with media</td><td><code>280px</code></td><td>Below it a two-line title wraps into three</td></tr>
+            <tr><td>Minimum width, text only</td><td><code>240px</code></td><td>No image to protect, so the floor drops</td></tr>
+            <tr><td>Maximum width</td><td><code>400px</code></td><td>Past it a 4:3 image exceeds 300px tall</td></tr>
+            <tr><td>Grid track</td><td><code>auto-fill, minmax(min(280px,100%),1fr)</code></td><td><code>auto-fit</code> would stretch two cards to 600px</td></tr>
+            <tr><td>Padding / gap, comfortable</td><td><code>16px / 24px</code></td><td>Gap must exceed the largest inner group gap</td></tr>
+            <tr><td>Padding / gap, compact</td><td><code>12px / 16px</code></td><td>Boards and admin screens people work in all day</td></tr>
+            <tr><td>Feature card</td><td>span 2 columns, guarded at <code>584px</code></td><td>Two 280px tracks plus a 24px gap</td></tr>
+            <tr><td>Horizontal card switch</td><td><code>480px</code> of card width</td><td>Below it the text column hits ~70px</td></tr>
+            <tr><td>Title</td><td>18px semibold, clamp 2, <code>min-height: 2lh</code></td><td>Reserved height keeps bodies on one baseline</td></tr>
+            <tr><td>Nested radius</td><td><code>max(8px, calc(radius − pad))</code></td><td>Equal radii pinch the corner</td></tr>
+            <tr><td>Shadows</td><td>exactly two levels</td><td>A third appears for one card then spreads</td></tr>
+            <tr><td>Touch target</td><td><code>24×24</code> floor, <code>44×44</code> on touch</td><td>WCAG 2.2 SC 2.5.8</td></tr>
+            <tr><td>Tab stops per card</td><td>two</td><td>24 cards × 3 stops = 72 Tab presses</td></tr>
+            <tr><td>Skeleton</td><td><code>1lh</code> title bar, shimmer 1.5s</td><td>Match the loaded card zone for zone, or CLS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">
+        The zones are media, meta, title, body, status, key value, actions and footer. Only the
+        title and one action are required; that turns into three presets — a media card, a content
+        card and a data card — and the rest is variation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack" class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">02 · Stack</p>
+      <h2>Which design skills, and why only four</h2>
+      <p class="prose">
+        A second article compares thirteen design skills and sorts them into five lanes: build,
+        polish, explore, adjacent artifacts, fake product UI. The rule that follows is that two
+        tools in one lane compete, while tools in different lanes stack. This project is a React
+        app with a design system already in place, so the routing table points at polish packs and
+        a single gate.
+      </p>
+      <div class="cards">
+        <article class="mini">
+          <h3>jakubkrehel/skills</h3>
+          <p class="tag ok">Installed · core</p>
+          <p><code>better-interface</code>, <code>better-typography</code>, <code>better-colors</code>, <code>better-accessibility</code>, <code>build-design</code>. Respects existing tokens instead of inventing a theme, which is the only way to work against 400+ semantic tokens.</p>
+        </article>
+        <article class="mini">
+          <h3>emilkowalski/skills</h3>
+          <p class="tag ok">Installed · motion review</p>
+          <p><code>emil-design-eng</code>, <code>review-animations</code>, <code>break-ui</code>, <code>pick-ui-library</code>. Used for review, because BoardUI already ships its own motion language; the pack keeps me from inventing timings.</p>
+        </article>
+        <article class="mini">
+          <h3>DietrichGebert/ponytail</h3>
+          <p class="tag ok">Installed · anti-overbuild</p>
+          <p>Kept card internals dependency-free. Every control in a card is a BoardUI primitive rather than a new library.</p>
+        </article>
+        <article class="mini">
+          <h3>pbakaus/impeccable</h3>
+          <p class="tag warn">Gate only</p>
+          <p><code>detect</code> with exit codes as a CI-style check, telemetry off. Its builder was skipped: a second page pipeline would fight BoardUI's registry.</p>
+        </article>
+      </div>
+      <div class="note">
+        <h3>Rejected, with the reason the article gives</h3>
+        <ul>
+          <li><strong>hallmark</strong> — builds self-contained HTML landing pages, the wrong tool inside a React design system.</li>
+          <li><strong>huashu-design</strong> — decks, PPTX and MP4 breadth you carry for nothing when you only need product UI.</li>
+          <li><strong>Stageshow</strong> — fake product UI for marketing illustrations, not real components.</li>
+          <li><strong>archify, diagram-design</strong> — diagrams, not cards.</li>
+          <li><strong>ui-ux-pro-max</strong> — a searchable advice base that never builds and pulls a Python data stack.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Build -->
+  <section id="build" class="section">
+    <div class="wrap">
+      <p class="eyebrow">03 · Build</p>
+      <h2>What BoardUI gave me, and where I had to go around it</h2>
+      <p class="prose">
+        BoardUI ships no card primitive in the free catalogue, and that is exactly why it was worth
+        testing. What it does ship is every part a card is made of, as source files I own.
+      </p>
+      <div class="split">
+        <div>
+          <h3 class="list-heading">Reused as-is</h3>
+          <ul class="plain-list">
+            <li><code>Button</code> / <code>IconButton</code> / <code>LinkButton</code> — the action hierarchy is already filled / outlined / ghost</li>
+            <li><code>Chip</code> — status, delta pills, tag rows, with eight semantic tones</li>
+            <li><code>Avatar</code> — footer stacks and assignees, four sizes</li>
+            <li><code>Skeleton</code> — its shimmer already disables itself under reduced motion</li>
+            <li><code>cx()</code> — tailwind-merge aware of BoardUI's composite text utilities</li>
+            <li>The 400+ semantic token set — dark mode flipped with zero <code>dark:</code> overrides</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="list-heading">Written for the card layer</h3>
+          <ul class="plain-list">
+            <li><code>card.tsx</code> — eight zone slots, eight state attributes, one stretched-link mechanic</li>
+            <li><code>cards.css</code> — grid math, container queries, skeleton, empty, four surfaces</li>
+            <li><code>illustrations.tsx</code> — hand-drawn SVG scenes so the repo stays licence-clean</li>
+            <li><code>card-variants.tsx</code> — data, stat, product, task, event, file, content, horizontal</li>
+            <li><code>card-controls.tsx</code> — the selectable and draggable states a static card cannot show</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="list-heading spaced">The mechanic that earns its complexity</h3>
+      <p class="prose">
+        A card that is clickable as a whole should still be a card: its text selectable, its inner
+        buttons working, its link name short. Wrapping the card in an <code>&lt;a&gt;</code> breaks
+        all three. So the anchor stays on the title, and a pseudo-element covers the card:
+      </p>
+      <pre class="code"><code>.card__link::after { content:""; position:absolute; inset:0; border-radius:inherit; z-index:5; }
+.card__overlay-control, .card__actions, .card__footer { position:relative; z-index:10; }
+
+@supports selector(:has(*)) {
+  .card:has(.card__link:focus-visible) { outline:2px solid var(--card-accent); outline-offset:2px; }
+  .card__link:focus-visible { outline:none; }
+}</code></pre>
+      <p class="prose">
+        The <code>@supports</code> wrapper is not decoration. Outside it, <code>outline:none</code>
+        would apply in a browser without <code>:has()</code> while the card ring would be dropped —
+        keyboard users would see no focus indicator at all. Inside it, that browser simply skips the
+        block and keeps the link's default ring.
+      </p>
+
+      <h3 class="list-heading spaced">Grid: the container decides, the card sets the floor</h3>
+      <pre class="code"><code>.card-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(17.5rem,100%),1fr)); gap:var(--card-gap); }
+
+@container (min-width: 36.5rem) {
+  .card--feature { grid-column:span 2; --card-pad:1.5rem; }
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Measured column counts and track widths in the shipped build</caption>
+          <thead>
+            <tr><th scope="col">Viewport</th><th scope="col">Container</th><th scope="col">Columns</th><th scope="col">Track</th><th scope="col">Spec prediction</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>390px</td><td>358px</td><td>1</td><td>358px</td><td>1 × 358px ✓</td></tr>
+            <tr><td>768px</td><td>720px</td><td>2</td><td>348px</td><td>2 × 340px ✓</td></tr>
+            <tr><td>1024px</td><td>994px</td><td>3</td><td>309px</td><td>3 × 304px ✓</td></tr>
+            <tr><td>1440px</td><td>1232px</td><td>4</td><td>290px</td><td>4 × 282px ✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">
+        Measured with Playwright against computed styles, not eyeballed. The tracks land within
+        8px of the article's table because the container is a few pixels wider than its assumed
+        1200px; the column counts match exactly.
+      </p>
+    </div>
+  </section>
+
+  <!-- Defects -->
+  <section id="defects" class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">04 · Defects</p>
+      <h2>Three things the audit caught that the screenshots did not</h2>
+      <p class="prose">
+        The page looked finished. Then I measured contrast by painting each computed colour onto a
+        canvas and reading the sRGB bytes back, instead of parsing the string — which matters,
+        because dark-mode tokens resolve to <code>lab()</code> and a naive number match reads them
+        as near-black on near-black. Two defects came out of that, and a third out of counting tab
+        stops.
+      </p>
+
+      <article class="defect">
+        <div class="defect-head">
+          <span class="badge bad">Found</span>
+          <h3>Body copy in dark mode sat at 3.19:1</h3>
+        </div>
+        <p>
+          <code>--color-text-secondary</code> is defined in BoardUI's light block and
+          <strong>never overridden for dark</strong>. The light value, <code>neutral-500</code>,
+          lands on the dark card surface at 3.19:1 — below WCAG AA for the 14px body text that
+          reads it.
+        </p>
+        <pre class="code"><code>/* styles/theme.css, dark block */
+--color-text-secondary: var(--color-neutral-300);  /* was: unset, fell back to light */</code></pre>
+        <p class="result">Result: 3.19:1 → <strong>10.21:1</strong></p>
+      </article>
+
+      <article class="defect">
+        <div class="defect-head">
+          <span class="badge bad">Found</span>
+          <h3>Meta text failed AA in both themes</h3>
+        </div>
+        <p>
+          <code>--color-text-tertiary</code> resolved to <code>neutral-400</code> in light (2.58:1
+          on white) and <code>neutral-600</code> in dark (1.94:1 on the card). Every meta line —
+          category, date, review count, footer timestamp — reads from that token. It is the correct
+          choice for a placeholder and the wrong one for text people are meant to read.
+        </p>
+        <pre class="code"><code>/* light */ --color-text-tertiary: var(--color-neutral-500);   /* 2.58:1 → 4.74:1 */
+/* dark  */ --color-text-tertiary: var(--color-neutral-400);   /* 1.94:1 → 5.86:1 */</code></pre>
+        <p class="result">Fixed at the token, not per component, so every future card inherits it.</p>
+      </article>
+
+      <article class="defect">
+        <div class="defect-head">
+          <span class="badge bad">Found</span>
+          <h3>Cards with three tab stops instead of two</h3>
+        </div>
+        <p>
+          My first product card had a title link, a wishlist heart <em>and</em> an Add-to-cart
+          button. That is three focusable elements, and the article caps a card at two: in a 24-card
+          grid the keyboard user presses Tab 72 times to get past it. The file card had the same
+          problem with Download, Share and a menu.
+        </p>
+        <p>
+          The fix is not to delete affordances but to split them into two variants — a
+          <code>shop</code> card (title + one CTA) and a <code>wishlist</code> card (title + heart,
+          no CTA, like Airbnb's listing) — and to move Share into the menu. The audit script now
+          asserts the ceiling on every card in the page.
+        </p>
+        <p class="result">tab stops per card: <strong>2, 2, 2, 2</strong> — ceiling held.</p>
+      </article>
+
+      <div class="note">
+        <h3>What I fixed in my own code before that</h3>
+        <ul>
+          <li>Feature card went missing from the grid when a refactor dropped its <code>&lt;li&gt;</code> — visible only because the column count fell from 4 to 3.</li>
+          <li>Sticky header painted itself mid-page in full-page screenshots; the capture script pins it to static.</li>
+          <li>Three columns at 1152px instead of four: the container was 48px too narrow for the gap I had chosen. Gap moved from 28px to the spec's 24px.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section id="numbers" class="section">
+    <div class="wrap">
+      <p class="eyebrow">05 · Numbers</p>
+      <h2>Measured, not claimed</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Contrast, both themes</h3>
+          <p class="panel-note">Light · dark, WCAG 2.1 AA needs 4.5:1 for body text</p>
+          <ul class="metric-list">
+            <li><span>Title</span><span class="pass">19.80:1 · 14.50:1</span></li>
+            <li><span>Body</span><span class="pass">4.74:1 · 10.21:1</span></li>
+            <li><span>Meta</span><span class="pass">4.74:1 · 5.86:1</span></li>
+            <li><span>Footer meta</span><span class="pass">4.74:1 · 5.86:1</span></li>
+            <li><span>Stat label</span><span class="pass">4.74:1 · 5.86:1</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Other gates</h3>
+          <p class="panel-note">Asserted in the browser, not by eye</p>
+          <ul class="metric-list">
+            <li><span>Tab stops per card</span><span class="pass">≤ 2</span></li>
+            <li><span>Touch targets < 24px</span><span class="pass">none</span></li>
+            <li><span>Focus ring on card</span><span class="pass">2px, solid, accent</span></li>
+            <li><span>Reduced motion lift</span><span class="pass">transform: none</span></li>
+            <li><span>Raw palette classes in cards</span><span class="pass">none</span></li>
+            <li><span>Production build</span><span class="pass">9/9 pages static</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="list-heading spaced">The four breakpoints</h3>
+      <div class="shots-with-phone">
+        <figure class="single-shot">
+          <img src="assets/cards-390-light.png" alt="The card grid at 390px: one column, each card 358px wide" />
+          <figcaption>390px — 1 column, 358px track</figcaption>
+        </figure>
+        <div class="shots">
+          <figure>
+            <img src="assets/cards-768-light.png" alt="The card grid at 768px: two columns" />
+            <figcaption>768px — 2 columns, 348px</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/cards-1024-light.png" alt="The card grid at 1024px: three columns" />
+            <figcaption>1024px — 3 columns, 309px</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/cards-1440-light.png" alt="The card grid at 1440px: four columns" />
+            <figcaption>1440px — 4 columns, 290px</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="note-inline">
+        Cropped to the first row or two at each width; the feature card spans two tracks in every
+        shot where the container is wider than 584px.
+      </p>
+      <figure class="single-shot">
+        <img src="assets/cards-1440-dark.png" alt="The same card lab in dark mode, four columns" />
+        <figcaption>Dark mode: every colour rides a semantic token, so no component carried a <code>dark:</code> override.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Verdict -->
+  <section id="verdict" class="section section-alt">
+    <div class="wrap">
+      <p class="eyebrow">06 · Verdict</p>
+      <h2>BoardUI in production, honestly</h2>
+      <div class="verdict">
+        <div>
+          <h3>What held up</h3>
+          <ul class="plain-list">
+            <li>Semantic tokens made dark mode a non-task: I wrote the card layer once and it rendered in both themes with no overrides.</li>
+            <li>Composite type utilities (<code>text-title-3-semibold</code>) ended the usual argument about line-height.</li>
+            <li>Primitives were complete enough that no card needed an extra dependency — <code>ponytail</code> had nothing to trim.</li>
+            <li><code>cx()</code> being merge-aware of those utilities meant conditional classes just worked.</li>
+            <li>The source-ownership model is real: I could fix a token in <code>theme.css</code> instead of filing an issue.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What cost me time</h3>
+          <ul class="plain-list">
+            <li>No card primitive in the free tier — 4 hours of the build went into the layer the system does not cover.</li>
+            <li>Two contrast bugs in the token set, one of them a missing dark override that a checked-in theme should not have.</li>
+            <li><code>Badge</code> is an alias for <code>Counter</code>, and <code>name</code> is shadowed inside a card component scope, so the audit needed care to avoid false positives.</li>
+            <li>The registry is source-only by design, which is excellent for a design system and awkward when you want a quick prototype.</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="quote">
+        <p>The article says one zone leads and the rest stay quiet. The same test applies to a design
+        system: BoardUI's leading zone is its token layer. Where the system leaned on it, the build
+        was fast and dark mode was free. Both defects I found were exactly where a token was
+        missing — not where a component was wrong.</p>
+      </blockquote>
+
+      <h3 class="list-heading spaced">Ship checklist, run against the build</h3>
+      <ul class="checklist" role="list">
+        <li class="done">Every card names its leading zone in one word</li>
+        <li class="done">Title clamps to two lines with <code>min-height: 2lh</code></li>
+        <li class="done">One aspect ratio per grid; products use 1:1 contain</li>
+        <li class="done">Grid uses <code>auto-fill</code>, feature spans two tracks behind a container query</li>
+        <li class="done">Two tab stops maximum; skip link above the grid</li>
+        <li class="done">Focus ring moves to the card through <code>:has()</code> inside <code>@supports</code></li>
+        <li class="done">Selected state reads a real checkbox; the glyph carries meaning</li>
+        <li class="done">Disabled cards drop <code>href</code>, keep <code>role="link"</code>, state a reason</li>
+        <li class="done">Skeleton matches the loaded card zone for zone, <code>1lh</code> title bar</li>
+        <li class="done">Hover lift inside a pointer query; removed under reduced motion</li>
+        <li class="done">4.5:1 text and 3:1 borders verified in both themes</li>
+        <li class="done">Same data as grid, table and list, from one array</li>
+      </ul>
+      <p class="prose tail">
+        Twelve variants, eight states, four breakpoints, four installed skills and three real
+        defects — two of which were in the design system, not the page. That is a better outcome
+        than a screenshot that merely looks right.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Built with BoardUI · Next 16 · React 19 · Tailwind v4 · React Aria</p>
+    <p class="muted">Card spec: “Card UI design with eight-zone anatomy and CSS grids that scale”. Skills comparison: “13 design skills for AI agents compared”.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,373 @@
+/* ---------------------------------------------------------------------------
+ * Music & Audio card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, wave, stamp, pulse, flip, boing) and
+ * lifestyle.css (veils, fan, bounce, save). Music is the one family where
+ * motion *is* the content: a tempo, a ringing string, a needle settling. So
+ * most loops here are tied to a real number — `--beat` is 60 / BPM — and
+ * every block names the Disney principle it borrows. Everything sits under
+ * `.fx-page`; reduced motion drops the loops and keeps the final frame.
+ * ------------------------------------------------------------------------- */
+
+.mu-cq { container-type: size; }
+
+/* A scrim that darkens from the inline end, for type on the right. */
+.mu-scrim-e { background: linear-gradient(to left, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.5) 42%, transparent 78%); }
+[dir="rtl"] .mu-scrim-e { background: linear-gradient(to right, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.5) 42%, transparent 78%); }
+
+/* Slow in / out — the hero photo drifts so slowly you only feel it. */
+.mu-drift { animation: mu-drift 22s var(--fx-in-out) infinite alternate; }
+@keyframes mu-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09) translate3d(-1.5%, 1%, 0); }
+}
+
+/* Staging — stage beams sweep at different tempos, screened over the photo. */
+.mu-beam {
+  position: absolute;
+  top: -12%;
+  left: var(--x);
+  width: 16%;
+  height: 135%;
+  transform-origin: 50% 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--tone) 70%, transparent), transparent 85%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: mu-beam var(--d, 8s) var(--fx-in-out) infinite alternate;
+  animation-delay: calc(var(--i, 0) * -2.3s);
+}
+@keyframes mu-beam {
+  from { transform: rotate(var(--r)); }
+  to { transform: rotate(calc(var(--r) * -1)); }
+}
+
+/* Appeal — the title word glows like a sign warming up. */
+.mu-glow { animation: mu-glow 3.6s ease-in-out infinite; }
+@keyframes mu-glow {
+  0%, 100% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 18px color-mix(in srgb, var(--color-chart-3) 85%, transparent); }
+}
+
+/* Exaggeration — follow hearts burst much higher than physics allows. */
+.mu-heart-pop {
+  translate: -50% 0;
+  animation: mu-heart-pop 760ms var(--fx-out) forwards;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+@keyframes mu-heart-pop {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 0), -64px) scale(1.25) rotate(calc(var(--dx, 0px) / 2px * 1deg)); }
+}
+
+/* Follow-through — each string keeps ringing a beat after the previous one
+   and decays to rest. Fill-box so the wobble is around the string itself. */
+.mu-string { transform-box: fill-box; transform-origin: center; }
+.mu-string[data-strum] { animation: mu-string 900ms linear both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes mu-string {
+  0% { transform: translateX(0); }
+  8% { transform: translateX(2.4px); }
+  18% { transform: translateX(-2px); }
+  30% { transform: translateX(1.5px); }
+  44% { transform: translateX(-1px); }
+  60% { transform: translateX(0.6px); }
+  78% { transform: translateX(-0.3px); }
+  100% { transform: translateX(0); }
+}
+.mu-dot { transform-box: fill-box; transform-origin: center; animation: fx-boing 480ms var(--fx-out) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+
+/* Ticket notches cut where the perforation runs. */
+.mu-notch {
+  --notch: radial-gradient(circle 11px at 0 calc(100% - 5.5rem), transparent 98%, #000 100%),
+    radial-gradient(circle 11px at 100% calc(100% - 5.5rem), transparent 98%, #000 100%);
+  -webkit-mask: var(--notch);
+  -webkit-mask-composite: source-in;
+  mask: var(--notch);
+  mask-composite: intersect;
+}
+/* Anticipation → release — the stub jolts as it tears, then settles. */
+.mu-stub[data-torn="true"] { animation: mu-tear 620ms var(--fx-spring); transform-origin: 0 0; }
+@keyframes mu-tear {
+  0% { transform: none; }
+  30% { transform: translateY(8px) rotate(2deg); }
+  100% { transform: none; }
+}
+
+/* Timing — everything in the DJ card is driven by --beat (60 / BPM). */
+.mu-beat { animation: mu-beat var(--beat, 0.47s) var(--fx-out) infinite; transform-origin: 0 80%; }
+@keyframes mu-beat {
+  0% { transform: scale(1.14, 0.9); }
+  35% { transform: scale(0.98, 1.03); }
+  100% { transform: none; }
+}
+.mu-tick { opacity: 0.3; animation: mu-tick calc(var(--beat, 0.47s) * 4) linear infinite; animation-delay: calc(var(--i, 0) * var(--beat, 0.47s)); }
+@keyframes mu-tick {
+  0% { opacity: 1; transform: scale(1.5); }
+  20% { opacity: 1; transform: scale(1); }
+  25%, 100% { opacity: 0.3; transform: scale(1); }
+}
+.mu-laser {
+  position: absolute;
+  bottom: 38%;
+  left: 50%;
+  width: 2px;
+  height: 140%;
+  transform-origin: 50% 100%;
+  background: linear-gradient(to top, var(--color-chart-4), transparent 80%);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  animation: mu-laser calc(var(--beat, 0.47s) * 8) var(--fx-in-out) infinite alternate;
+  animation-delay: calc(var(--i, 0) * var(--beat, 0.47s) * -2);
+}
+.mu-laser:nth-child(even) { background: linear-gradient(to top, var(--color-chart-5), transparent 80%); animation-direction: alternate-reverse; }
+@keyframes mu-laser {
+  from { transform: rotate(-38deg); }
+  to { transform: rotate(38deg); }
+}
+
+/* Secondary action — the chosen table's candle flickers. */
+.mu-candle { animation: mu-candle 1.8s ease-in-out infinite; box-shadow: 0 0 10px 3px color-mix(in srgb, var(--color-chart-8) 70%, transparent); }
+@keyframes mu-candle {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  30% { opacity: 1; transform: scale(1.2, 1.35); }
+  55% { opacity: 0.7; transform: scale(0.9); }
+  75% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Overlapping action — items arrive in a cascade, never as a block. */
+.mu-in { animation: mu-in 420ms var(--fx-out) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes mu-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+}
+
+/* Squash & stretch — a drum pad flattens like a skin and rebounds. */
+.mu-hit { animation: mu-hit 360ms var(--fx-out) forwards; transform-origin: 50% 100%; }
+@keyframes mu-hit {
+  0% { opacity: 1; transform: scale(1.04, 0.86); }
+  45% { opacity: 0.8; transform: scale(0.97, 1.05); }
+  100% { opacity: 0; transform: none; }
+}
+
+/* Arcs — the coin's x is linear, its y eases up then falls: a parabola. */
+.mu-coin-x { left: 0; top: 0; animation: mu-coin-x 760ms linear forwards; }
+.mu-coin-y { animation: mu-coin-y 760ms forwards; }
+@keyframes mu-coin-x {
+  from { transform: translateX(80cqw); }
+  to { transform: translateX(50cqw); }
+}
+@keyframes mu-coin-y {
+  0% { transform: translateY(84cqh) rotateY(0); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  45% { transform: translateY(36cqh) rotateY(360deg); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  92% { transform: translateY(80cqh) rotateY(720deg) scale(1); opacity: 1; }
+  100% { transform: translateY(80cqh) rotateY(720deg) scale(1.3, 0.6); opacity: 0; }
+}
+
+/* Exaggeration — a reminder bell rings hard enough to swing. */
+.mu-ring { transform-origin: 50% 10%; animation: mu-ring 800ms var(--fx-out); }
+@keyframes mu-ring {
+  0% { transform: rotate(0); }
+  15% { transform: rotate(26deg); }
+  32% { transform: rotate(-20deg); }
+  50% { transform: rotate(12deg); }
+  68% { transform: rotate(-6deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Anticipation — a 3-2-1 count-in, each number lands big and fades. */
+.mu-count { animation: mu-count 650ms var(--fx-out) forwards; text-shadow: 0 6px 30px rgb(0 0 0 / 0.4); }
+@keyframes mu-count {
+  0% { opacity: 0; transform: scale(1.8); }
+  30% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+
+/* VU meter — every segment flickers on its own phase while recording. */
+.mu-vu { opacity: 0.22; transition: opacity 200ms ease; }
+.mu-vu[data-on="true"] { animation: mu-vu 520ms ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -67ms); }
+.mu-vu[data-on="true"]:nth-child(-n + 8) { opacity: 1; animation: none; }
+@keyframes mu-vu { from { opacity: 0.22; } to { opacity: 1; } }
+
+/* Constant motion — the oscillator scrolls linearly; morphs ease. */
+.mu-osc { animation: mu-osc 1.6s linear infinite; }
+@keyframes mu-osc { to { transform: translateX(-50%); } }
+.mu-morph { transition: d 420ms var(--fx-out); }
+
+/* Staging — the next piano key breathes so the eye knows where to go. */
+.mu-next { animation: mu-next 1.4s ease-in-out infinite; }
+@keyframes mu-next {
+  0%, 100% { box-shadow: inset 0 0 0 0 transparent; }
+  50% { box-shadow: inset 0 -6px 0 0 var(--color-accent-300); }
+}
+/* Squash & stretch — the pressed key dips and compresses from the top. */
+.mu-key { background: color-mix(in srgb, var(--color-accent-400) 35%, transparent); transform-origin: 50% 0; animation: mu-key 320ms var(--fx-out) forwards; }
+@keyframes mu-key {
+  0% { opacity: 1; transform: scaleY(0.94); }
+  100% { opacity: 0; transform: none; }
+}
+
+/* Timing — a lit step flashes as the playhead passes, on a hard 125ms grid. */
+.mu-flash { animation: mu-flash 180ms var(--fx-out); }
+@keyframes mu-flash {
+  from { transform: scale(1.3); filter: brightness(1.35); }
+}
+
+.mu-badge { animation: mu-badge 560ms var(--fx-spring) backwards; }
+@keyframes mu-badge {
+  from { opacity: 0; transform: scale(0.5) rotate(-30deg); }
+}
+.mu-check { stroke-dasharray: 14; stroke-dashoffset: 14; transition: stroke-dashoffset 240ms var(--fx-out) 60ms; }
+.mu-check[data-on="true"] { stroke-dashoffset: 0; }
+
+/* Arcs + slow in / out — the pendulum eases at both ends of its swing. */
+.mu-pendulum { transform-origin: 50% 100%; transform: rotate(0); transition: transform 400ms var(--fx-out); }
+.mu-pendulum[data-on="true"] { animation: mu-pendulum calc(var(--beat, 0.6s) * 2) ease-in-out infinite; }
+@keyframes mu-pendulum {
+  0%, 100% { transform: rotate(-26deg); }
+  50% { transform: rotate(26deg); }
+}
+
+/* Follow-through — the tuner needle overshoots centre and settles. */
+.mu-needle { transform-origin: 50% 100%; transition: transform 700ms cubic-bezier(0.34, 1.8, 0.5, 1), background-color 300ms ease; }
+
+/* Overlapping action — every meter keeps its own rhythm. */
+.mu-meter { transform-origin: 50% 100%; transform: scaleY(0.04); transition: transform 360ms var(--fx-out); }
+.mu-meter[data-live="true"] { animation: mu-meter var(--d, 700ms) ease-in-out infinite alternate; }
+@keyframes mu-meter {
+  0% { transform: scaleY(0.28); }
+  40% { transform: scaleY(0.82); }
+  70% { transform: scaleY(0.55); }
+  100% { transform: scaleY(0.95); }
+}
+
+/* Straight-ahead — each new waveform bar grows up from nothing. */
+.mu-grow { animation: mu-grow 200ms var(--fx-spring) backwards; }
+@keyframes mu-grow { from { transform: scaleY(0.1); } }
+
+/* Clock time — a loop preview fills linearly and repeats. */
+.mu-loop { animation: mu-loop 2.4s linear infinite; }
+@keyframes mu-loop {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+[dir="rtl"] .mu-loop { transform-origin: right; }
+
+/* Staging — noise rings close in on the cup. With ANC they stop at the
+   ear cup and vanish; in Aware mode they pass straight through. */
+.mu-noise { opacity: 0; animation: mu-noise-anc 2.4s var(--fx-out) infinite; animation-delay: calc(var(--i, 0) * 0.8s); }
+.mu-noise[data-mode="aware"] { animation-name: mu-noise-aware; animation-timing-function: linear; }
+@keyframes mu-noise-anc {
+  0% { opacity: 0; transform: scale(3.2); }
+  20% { opacity: 0.6; }
+  70% { opacity: 0.5; transform: scale(1.35); }
+  78%, 100% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes mu-noise-aware {
+  0% { opacity: 0; transform: scale(3.2); }
+  20% { opacity: 0.6; }
+  85% { opacity: 0.5; }
+  100% { opacity: 0; transform: scale(0.3); }
+}
+
+/* Follow-through — battery bars fill one after another with an overshoot. */
+.mu-fill { transform-origin: left; transform: scaleX(0); transition: transform 700ms var(--fx-spring); transition-delay: calc(var(--i, 0) * 90ms); }
+.mu-fill[data-open="true"] { transform: scaleX(var(--v)); }
+[dir="rtl"] .mu-fill { transform-origin: right; }
+
+/* Squash & stretch — the speaker cone pumps; louder pushes harder. */
+.mu-cone[data-on="true"] { animation: mu-cone 469ms var(--fx-out) infinite; }
+@keyframes mu-cone {
+  0% { transform: scale(calc(1 + var(--amp, 0.1))); }
+  30% { transform: scale(calc(1 - var(--amp, 0.1) / 3)); }
+  100% { transform: scale(1); }
+}
+.mu-ripple { animation: mu-ripple 938ms var(--fx-out) infinite; }
+@keyframes mu-ripple {
+  from { opacity: 0.7; transform: scale(0.9); }
+  to { opacity: 0; transform: scale(calc(1.3 + var(--amp, 0.1) * 4)); }
+}
+
+/* Secondary action — cassette reels turn while the tape plays. */
+.mu-reel { animation: lf-spin 2.2s linear infinite; animation-play-state: paused; transition: width 1s linear, height 1s linear; }
+.mu-reel[data-on="true"] { animation-play-state: running; }
+
+/* Arcs — x and y run on offset phases of the same ease, so the source
+   travels an ellipse around the head; stereo flattens it to a line. */
+.mu-orbit { container-type: size; display: grid; place-items: center; }
+.mu-ox { animation: mu-ox 4s ease-in-out infinite alternate; }
+.mu-src { position: relative; display: block; animation: mu-oy 4s ease-in-out infinite alternate; animation-delay: -2s; }
+.mu-orbit[data-mode="spatial"] .mu-ox { animation-duration: 2s; }
+.mu-orbit[data-mode="spatial"] .mu-src { animation-duration: 2s; animation-delay: -1s; }
+.mu-orbit[data-mode="stereo"] .mu-src { animation: none; transform: none; }
+@keyframes mu-ox {
+  from { transform: translateX(-37cqw); }
+  to { transform: translateX(37cqw); }
+}
+@keyframes mu-oy {
+  from { transform: translateY(-30cqh) scale(0.8); }
+  to { transform: translateY(30cqh) scale(1.15); }
+}
+
+/* Slow in / out — the radio needle leaves slowly and arrives slowly. */
+.mu-dial { transition: inset-inline-start 900ms var(--fx-in-out); box-shadow: 0 0 10px 1px var(--color-chart-3); }
+
+/* Squash & stretch — a changed number pops. */
+.mu-pop { animation: fx-boing 520ms var(--fx-out); }
+
+/* Overlapping action — the new cover slides in, title follows a beat later. */
+.mu-slide { animation: mu-slide 460ms var(--fx-out) backwards; }
+@keyframes mu-slide {
+  from { transform: translateX(60%) scale(0.9); opacity: 0; }
+}
+[dir="rtl"] .mu-slide { animation-name: mu-slide-rtl; }
+@keyframes mu-slide-rtl {
+  from { transform: translateX(-60%) scale(0.9); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-drift,
+  .mu-beam,
+  .mu-glow,
+  .mu-heart-pop,
+  .mu-string,
+  .mu-dot,
+  .mu-stub,
+  .mu-beat,
+  .mu-tick,
+  .mu-laser,
+  .mu-candle,
+  .mu-in,
+  .mu-hit,
+  .mu-coin-x,
+  .mu-coin-y,
+  .mu-ring,
+  .mu-vu,
+  .mu-osc,
+  .mu-next,
+  .mu-key,
+  .mu-flash,
+  .mu-badge,
+  .mu-pendulum,
+  .mu-meter,
+  .mu-grow,
+  .mu-loop,
+  .mu-noise,
+  .mu-cone,
+  .mu-ripple,
+  .mu-reel,
+  .mu-ox,
+  .mu-src,
+  .mu-pop,
+  .mu-slide { animation: none !important; }
+  .mu-count { animation: fx-fade 200ms ease both !important; }
+  .mu-tick,
+  .mu-vu { opacity: 1; }
+  .mu-meter[data-live="true"] { transform: scaleY(0.6); }
+  .mu-noise { opacity: 0.4; transform: scale(1.4); }
+  .mu-needle,
+  .mu-fill,
+  .mu-dial,
+  .mu-morph,
+  .mu-check { transition-duration: 0ms !important; }
+}

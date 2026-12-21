@@ -1,0 +1,1621 @@
+/**
+ * The 32 Shopping cards — eight families of four.
+ *
+ * A separate file from shop.css on purpose. That one carries the eleven
+ * storefront formats, which are a study in card *shape*; this one is a study in
+ * what carries the decision inside a card, and the two layers would only
+ * interfere if they shared selectors. The prefix is `shopx` for that reason.
+ *
+ * Every colour below is a BoardUI semantic token, so dark mode needs no
+ * override. That includes the media well: the Seedream renders are cut-outs on
+ * a transparent ground, so the well can be a token surface. This is the same
+ * mechanism the eleven storefront formats use, and the reason a dark card does
+ * not show a white block where the photo is.
+ */
+
+.shopx-scope {
+  /* Card-local measurements, so a family can be re-tuned in one place. */
+  --shopx-radius: var(--radius-2xl, 1rem);
+  --shopx-gap: 0.75rem;
+  /* The cut-out carries no studio margin of its own, so the well pads it: this
+     is the air between the product and the card edge, not part of the file. */
+  --shopx-art-pad: 8%;
+  /* Accent text at readable weight: 600 on a light card, 400 on a dark one.
+     One token, two themes, no per-selector dark override. */
+  --shopx-accent-ink: var(--color-accent-600);
+}
+
+.dark .shopx-scope {
+  --shopx-accent-ink: var(--color-accent-400);
+}
+
+/* A token surface behind a transparent cut-out: the well flips with the theme
+   because there is nothing opaque in front of it. */
+.shopx-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  background: var(--color-background-secondary-default);
+  border-radius: calc(var(--shopx-radius) - 0.25rem);
+}
+
+.shopx-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--shopx-art-pad);
+}
+
+.shopx-art--square {
+  aspect-ratio: 1 / 1;
+}
+
+/* Thumbnails. The file is already trimmed to the object with a 2.3% margin, so
+   a 40–56px well needs no padding of its own. */
+.shopx-art--thumb img {
+  padding: 0;
+}
+
+.shopx-art--wide {
+  aspect-ratio: 4 / 3;
+}
+
+.shopx-art--tall {
+  aspect-ratio: 3 / 4;
+  height: 100%;
+}
+
+/* Shared card shell -------------------------------------------------------*/
+
+.shopx {
+  position: relative;
+  /* Its own container, so a two-column inner layout responds to the card's
+     width rather than the page's. Without this, a 300px card inside a 1400px
+     page would think it has room for two columns. */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--shopx-gap);
+  padding: 0.75rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: var(--shopx-radius);
+  background: var(--color-background-primary-default);
+  /* Same resting elevation as the first series: the hairline alone reads as
+     flat next to it, and the lift on hover has to come from somewhere. */
+  box-shadow: var(--shadow-card);
+}
+
+.shopx-name {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  /* Two lines, then ellipsis: a product name is the one field a shopper
+     actually needs whole, so it gets two lines rather than one. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* The title carries the link, and a stretched pseudo-element makes the whole
+   card clickable. Controls get `shopx-above` to sit back on top of it. */
+.shopx-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.shopx-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.shopx-link:focus-visible {
+  outline: none;
+}
+
+.shopx:has(.shopx-link:focus-visible) {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: 2px;
+}
+
+.shopx-above {
+  position: relative;
+  z-index: 2;
+}
+
+.shopx-overline {
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-overline--wide {
+  letter-spacing: 0.08em;
+}
+
+.shopx-meta {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-blurb {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.shopx-rule {
+  height: 1px;
+  background: var(--color-separator-border);
+}
+
+.shopx-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-text-tertiary);
+}
+
+.shopx-price-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.shopx-price {
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.shopx-price--sm {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.shopx-price--lg {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+
+.shopx-price--was {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  text-decoration: line-through;
+}
+
+.shopx-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-rating b {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Icon buttons ------------------------------------------------------------*/
+
+.shopx-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 999px;
+  background: var(--color-background-primary-default);
+  color: var(--color-foreground-icon-secondary);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shopx-icon-btn:hover {
+    background: var(--color-background-secondary-hover);
+    color: var(--color-foreground-icon-primary);
+  }
+}
+
+.shopx-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.shopx-icon-btn[aria-pressed="true"] {
+  color: var(--shopx-accent-ink);
+}
+
+.shopx-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+}
+
+/* Pills -------------------------------------------------------------------*/
+
+.shopx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  background: var(--color-background-secondary-default);
+  color: var(--color-text-secondary);
+}
+
+.shopx-pill--sale {
+  background: var(--color-status-orange-background);
+  color: var(--color-status-orange-text);
+}
+
+.shopx-pill--best {
+  background: var(--color-status-lime-background);
+  color: var(--color-status-lime-text);
+}
+
+/* =========================================================================
+ * 01 — Poster
+ * =======================================================================*/
+
+.shopx-post__well {
+  position: relative;
+}
+
+.shopx-post__save {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 2;
+}
+
+.shopx-post__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shopx-post__centred {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+/* The caption band is the tinted surface: it runs edge to edge under the photo
+   and is the only area the render does not cover. */
+.shopx-post--tint .shopx-post__centred {
+  margin: 0 -0.75rem -0.75rem;
+  padding: 0.75rem;
+  border-radius: 0 0 calc(var(--shopx-radius) - 1px) calc(var(--shopx-radius) - 1px);
+  background: var(--color-background-secondary-default);
+}
+
+.shopx-post__corner {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  top: 0.5rem;
+  z-index: 2;
+}
+
+.shopx-post--split {
+  flex-direction: row;
+  /* `flex-start`, not `stretch`: stretching the photo column to the card's full
+     height leaves a square photo floating in a tall white band. */
+  align-items: flex-start;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* A square half, not a tall one: a 3:4 crop inside a 220px column leaves the
+   object as a sliver at the bottom of a tall empty frame. */
+.shopx-post__half {
+  width: 44%;
+  flex-shrink: 0;
+  border-radius: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.shopx-post__side {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+  padding: 0.75rem;
+}
+
+/* Price sits with the CTA at the bottom of the copy column, not floating in
+   the middle with a gap under it. */
+.shopx-post__sidefoot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.shopx-post__frame {
+  margin: 0;
+}
+
+.shopx-post__figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.375rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-post__num {
+  font-variant-numeric: tabular-nums;
+}
+
+.shopx-post__below {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* =========================================================================
+ * 02 — Spec
+ * =======================================================================*/
+
+.shopx-spec__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.shopx-spec__thumb {
+  width: 3.5rem;
+  flex-shrink: 0;
+}
+
+.shopx-spec__square {
+  width: 4rem;
+  flex-shrink: 0;
+}
+
+.shopx-ledger {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border-top: 1px solid var(--color-separator-border);
+}
+
+.shopx-ledger__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--color-separator-border);
+  font-size: 0.75rem;
+}
+
+.shopx-ledger__row dt {
+  color: var(--color-text-tertiary);
+}
+
+.shopx-ledger__row dd {
+  margin: 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  text-align: end;
+}
+
+.shopx-spec__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.375rem;
+  border-top: 1px solid var(--color-separator-border);
+}
+
+.shopx-spec__splithead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.shopx-spec__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shopx-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shopx-bars li {
+  display: grid;
+  grid-template-columns: 4.75rem 1fr 2rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.shopx-bars__label {
+  color: var(--color-text-tertiary);
+}
+
+.shopx-bars__track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-background-tertiary-default);
+  overflow: hidden;
+}
+
+.shopx-bars__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent-500);
+}
+
+.shopx-bars__value {
+  text-align: end;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.shopx-disclosure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.375rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-separator-border);
+  background: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.shopx-disclosure:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+  border-radius: 0.375rem;
+}
+
+/* Height is animated rather than display-toggled, so the card below does not
+   jump. 200ms is the ceiling for something a reader will click a few times. */
+.shopx-disclosure__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.shopx-disclosure__panel > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.shopx-disclosure__panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+/* =========================================================================
+ * 03 — Editorial
+ * =======================================================================*/
+
+.shopx-edit__title {
+  font-size: 1.25rem;
+  line-height: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.shopx-edit__standfirst {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  color: var(--color-text-secondary);
+}
+
+.shopx-edit__coverfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.shopx-edit--cover .shopx-art {
+  /* The cover photo takes the slack, so a short blurb leaves a bigger image
+     rather than dead space above the price. */
+  flex: 1;
+  min-height: 5rem;
+}
+
+.shopx-edit__indexart {
+  width: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 0.375rem;
+}
+
+.shopx-edit--columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+/* Keyed to the card, not the page: 17rem is where a ledger stops wrapping
+   its labels onto a second line. */
+@container (min-width: 17rem) {
+  .shopx-edit--columns {
+    grid-template-columns: 1fr 0.85fr;
+    align-items: start;
+  }
+}
+
+.shopx-edit__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.shopx-edit__body {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.shopx-edit__quote {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.shopx-edit__byline {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--color-separator-border);
+}
+
+.shopx-edit__avatar {
+  width: 2.25rem;
+  border-radius: 999px;
+}
+
+/* An index line is a compact row in a long list; stretching it to the tallest
+   card in the row turns it into an empty box. */
+.shopx-edit--index {
+  align-self: start;
+  height: auto;
+}
+
+.shopx-edit__indexline {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.shopx-edit__indexnum {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-edit__indexnote {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  color: var(--color-text-tertiary);
+}
+
+/* =========================================================================
+ * 04 — Price
+ * =======================================================================*/
+
+.shopx-pricec__head {
+  position: relative;
+}
+
+.shopx-pricec__art {
+  aspect-ratio: 4 / 3;
+}
+
+.shopx-pricec__flag {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-start: 0.5rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--color-status-orange-background);
+  color: var(--color-status-orange-text);
+}
+
+.shopx-pricec__figures {
+  display: flex;
+  align-items: baseline;
+}
+
+.shopx-pricec__headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.shopx-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shopx-ladder__row {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4375rem 0.5rem;
+  border: 1px solid var(--color-separator-border);
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* `accent-50` is a fixed blue-50, so it stays near-white in dark mode and the
+   row's white text disappears. Mixing the accent into the surface follows the
+   theme instead. */
+.shopx-ladder__row.is-best {
+  border-color: var(--color-accent-500);
+  background: color-mix(in srgb, var(--color-accent-500) 9%, transparent);
+}
+
+.shopx-ladder__qty {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.shopx-ladder__unit {
+  color: var(--color-text-secondary);
+}
+
+.shopx-ladder__total {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.shopx-ladder__row .shopx-pill--best {
+  grid-column: 2 / 3;
+  justify-self: start;
+  margin-top: 0.125rem;
+}
+
+.shopx-pricec__save {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* A conic ring is cheaper than an SVG arc and animates as a plain custom
+   property, so the discount reads at a glance without a chart library. */
+.shopx-pricec__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-status-lime-text);
+  background: conic-gradient(
+    var(--color-status-lime-text) calc(var(--shopx-fill) * 1%),
+    var(--color-background-tertiary-default) 0
+  );
+}
+
+.shopx-pricec__ring::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  background: var(--color-background-primary-default);
+}
+
+.shopx-pricec__ring > span {
+  position: relative;
+}
+
+.shopx-pricec__saved {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-status-lime-text);
+}
+
+.shopx-pricec__row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.shopx-pricec__square {
+  width: 3rem;
+  flex-shrink: 0;
+}
+
+.shopx-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-start: 1px solid var(--color-separator-border);
+  margin-inline-start: 0.375rem;
+}
+
+.shopx-timeline li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline-start: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-timeline__dot {
+  width: 5px;
+  height: 5px;
+  margin-inline-start: -0.6875rem;
+  border-radius: 999px;
+  background: var(--color-separator-border);
+}
+
+.shopx-timeline li.is-now .shopx-timeline__dot {
+  background: var(--color-accent-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-500) 22%, transparent);
+}
+
+.shopx-timeline li.is-now {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.shopx-timeline__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.shopx-timeline__value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+ * 05 — Shelf
+ * =======================================================================*/
+
+/* A rail tile is short by design; without `align-self` the article stretches to
+   the tallest card in the row and the photo floats in a column of white. */
+.shopx-shelf--micro,
+.shopx-shelf--strip {
+  align-self: start;
+  height: auto;
+}
+
+.shopx-shelf--micro {
+  gap: 0.25rem;
+  padding: 0.5rem;
+}
+
+.shopx-shelf--micro .shopx-art {
+  border-radius: 0.5rem;
+}
+
+.shopx-shelf__name {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  -webkit-line-clamp: 1;
+}
+
+.shopx-shelf__add {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 0.5rem;
+  bottom: 0.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.shopx-shelf__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shopx-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.375rem;
+  border-top: 1px solid var(--color-separator-border);
+}
+
+.shopx-pager__dots {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.shopx-pager__dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-background-tertiary-default);
+  cursor: pointer;
+  transition:
+    width 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 180ms ease;
+}
+
+.shopx-pager__dot[aria-pressed="true"] {
+  width: 14px;
+  background: var(--color-accent-500);
+}
+
+.shopx-pager__dot:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+}
+
+.shopx-shelf--stack ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shopx-stackrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--color-separator-border);
+}
+
+.shopx-stackrow:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.shopx-stackrow__art {
+  width: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 0.375rem;
+}
+
+.shopx-stackrow__name {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shopx-shelf--strip {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem;
+}
+
+.shopx-shelf__stripart {
+  width: 3rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+}
+
+.shopx-shelf__stripend {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+}
+
+.shopx-shelf__stripend .shopx-icon-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.shopx-shelf__stripname {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  -webkit-line-clamp: 1;
+}
+
+/* =========================================================================
+ * 06 — Proof
+ * =======================================================================*/
+
+.shopx-proof__wall {
+  position: relative;
+}
+
+.shopx-proof__count {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: var(--color-background-primary-default);
+  color: var(--color-text-secondary);
+}
+
+.shopx-proof__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shopx-avatars {
+  display: inline-flex;
+}
+
+.shopx-avatars > * + * {
+  margin-inline-start: -0.375rem;
+  box-shadow: 0 0 0 2px var(--color-background-primary-default);
+}
+
+.shopx-proof__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.shopx-proof__thumb {
+  width: 3.5rem;
+  flex-shrink: 0;
+}
+
+.shopx-proof__score {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  min-width: 0;
+}
+
+/* The rating block sits beside a fixed 56px thumb inside a 300px card; without
+   this the review count pushes past the card edge instead of wrapping. */
+.shopx-proof__score > * {
+  min-width: 0;
+}
+
+.shopx-proof__big {
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+/* The histogram is the tallest thing in the card, so the CTA is pinned to the
+   bottom instead of floating mid-card with 100px of dead space under it. */
+.shopx-proof--hist .shopx-above {
+  margin-top: auto;
+}
+
+.shopx-hist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shopx-hist li {
+  display: grid;
+  grid-template-columns: 0.75rem 1fr 2.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-hist__star {
+  font-variant-numeric: tabular-nums;
+}
+
+.shopx-hist__track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-background-tertiary-default);
+  overflow: hidden;
+}
+
+.shopx-hist__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-status-yellow-text);
+}
+
+.shopx-hist__pct {
+  text-align: end;
+}
+
+.shopx-proof__quote {
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.shopx-proof__who {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shopx-proof__name {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.shopx-proof__who > :last-child {
+  margin-inline-start: auto;
+}
+
+.shopx-proof__prod {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-separator-border);
+}
+
+.shopx-proof__prodart {
+  width: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 0.375rem;
+}
+
+.shopx-proof__media {
+  position: relative;
+}
+
+.shopx-live {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: var(--color-background-primary-default);
+  color: var(--color-text-secondary);
+}
+
+.shopx-live__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-status-orange-text);
+  animation: shopx-pulse 2s ease-in-out infinite;
+}
+
+@keyframes shopx-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.shopx-proof__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-block: 1px solid var(--color-separator-border);
+}
+
+.shopx-proof__stats > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+}
+
+.shopx-proof__stats b {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* =========================================================================
+ * 07 — Action
+ * =======================================================================*/
+
+.shopx-action {
+  gap: 0.625rem;
+}
+
+.shopx-action__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.shopx-stepper {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.shopx-stepper button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 0;
+  background: none;
+  color: var(--color-foreground-icon-secondary);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shopx-stepper button:hover:not(:disabled) {
+    background: var(--color-background-secondary-hover);
+  }
+}
+
+.shopx-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.shopx-stepper button:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-border-focus-ring);
+}
+
+.shopx-stepper output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.shopx-action__split {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.shopx-action__split .shopx-art {
+  width: 4rem;
+  flex-shrink: 0;
+}
+
+.shopx-action__thumb {
+  width: 3rem;
+}
+
+.shopx-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shopx-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-swatch {
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.shopx-swatch[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    0 0 0 2px var(--color-background-primary-default),
+    0 0 0 3.5px var(--color-accent-500);
+}
+
+.shopx-swatch:active {
+  transform: scale(0.92);
+}
+
+.shopx-swatch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+}
+
+.shopx-sized {
+  min-width: 2rem;
+  padding: 0.1875rem 0.4375rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 0.375rem;
+  background: var(--color-background-primary-default);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.shopx-sized[aria-pressed="true"] {
+  border-color: var(--color-accent-500);
+  color: var(--shopx-accent-ink);
+}
+
+.shopx-sized:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-border-focus-ring);
+}
+
+.shopx-radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shopx-radio {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--color-separator-border);
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.shopx-radio.is-on {
+  border-color: var(--color-accent-500);
+  background: color-mix(in srgb, var(--color-accent-500) 9%, transparent);
+}
+
+.shopx-radio input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shopx-radio__mark {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--color-border-button-default);
+  border-radius: 999px;
+}
+
+.shopx-radio.is-on .shopx-radio__mark {
+  border-color: var(--color-accent-500);
+  box-shadow: inset 0 0 0 2.5px var(--color-background-primary-default);
+  background: var(--color-accent-500);
+}
+
+.shopx-radio__label {
+  color: var(--color-text-primary);
+}
+
+.shopx-radio__note {
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.shopx-radio:has(input:focus-visible) {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: 1px;
+}
+
+.shopx-bundle {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.shopx-bundle__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.shopx-bundle__plus {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-bundle__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-separator-border);
+}
+
+/* =========================================================================
+ * 08 — Edge
+ * =======================================================================*/
+
+.shopx-edge {
+  justify-content: flex-start;
+}
+
+.shopx-edge--skeleton {
+  pointer-events: none;
+}
+
+.shopx-edge__art {
+  aspect-ratio: 1 / 1;
+  border-radius: calc(var(--shopx-radius) - 0.25rem);
+}
+
+.shopx-edge__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.shopx-edge--empty {
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  border-style: dashed;
+  background: transparent;
+  text-align: center;
+}
+
+.shopx-edge__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--color-background-secondary-default);
+  color: var(--color-foreground-icon-secondary);
+}
+
+.shopx-edge__title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.shopx-edge__text {
+  margin: 0;
+  max-width: 22ch;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  color: var(--color-text-tertiary);
+}
+
+.shopx-edge--out {
+  position: relative;
+}
+
+.shopx-edge--out .shopx-edge__art {
+  opacity: 0.55;
+}
+
+.shopx-edge__badge {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 0.375rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: var(--color-background-primary-default);
+  color: var(--color-text-secondary);
+  box-shadow: 0 0 0 1px var(--color-border-button-default);
+}
+
+.shopx-edge__missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  aspect-ratio: 1 / 1;
+  border: 1px dashed var(--color-border-button-default);
+  border-radius: calc(var(--shopx-radius) - 0.25rem);
+  font-size: 0.6875rem;
+  color: var(--color-text-tertiary);
+  background: var(--color-background-secondary-default);
+}
+
+/* =========================================================================
+ * Grid
+ * =======================================================================*/
+
+/* One column until the card can hold a real spec table. Two columns at 390px
+   gives 173px cards, which is where a histogram and a ledger both start to
+   break: the numbers clip instead of wrapping. */
+/* `align-items: start` on purpose. These four cards are variations in density,
+   not peers in a catalogue: a 150px rail tile next to a full poster cannot have
+   the same height without one of them filling the gap with white. Equal heights
+   in a product grid would be right; here it is the wrong instinct. */
+.shopx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+}
+
+@container (min-width: 34rem) {
+  .shopx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 60rem) {
+  .shopx-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .shopx-grid {
+    gap: 1rem;
+  }
+}
+
+/* =========================================================================
+ * Motion discipline
+ *
+ * Hover lifts stay behind a pointer query, so a tap on glass never leaves a
+ * tile stuck in the hover state. Reduced motion keeps the colour transitions
+ * that aid comprehension and drops everything that moves.
+ * =======================================================================*/
+
+@media (hover: hover) and (pointer: fine) {
+  .shopx {
+    transition:
+      border-color 180ms ease,
+      box-shadow 280ms ease,
+      transform 280ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+  }
+
+  /* Matched to .shop-card in the first series: 3px of lift and --shadow-lg.
+     Translated rather than scaled, so the type inside never softens. Gated on
+     data-interactive, so the empty filter and the skeleton stay still — a lift
+     there would invite a click that does nothing. */
+  .shopx[data-interactive="true"]:hover {
+    border-color: var(--color-border-button-hover);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shopx,
+  .shopx-post__float,
+  .shopx-pager__dot,
+  .shopx-disclosure__panel,
+  .shopx-icon-btn,
+  .shopx-swatch {
+    transition: none;
+  }
+
+  .shopx:hover {
+    transform: none;
+  }
+
+  .shopx-live__dot {
+    animation: none;
+  }
+}

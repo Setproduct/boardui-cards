@@ -1,0 +1,348 @@
+/* ---------------------------------------------------------------------------
+ * Photo & Video card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, bars, draw, stamp, confetti, check) and
+ * lifestyle.css (veils). This family is about the moment a picture happens,
+ * so most motion borrows a camera's own mechanics: an iris that closes, a
+ * focus box that hunts then locks, a Polaroid that develops, a slate that
+ * snaps. Each block names the Disney principle it borrows. Everything sits
+ * under `.fx-page`; reduced motion drops loops and keeps the final frame.
+ * ------------------------------------------------------------------------- */
+
+.pv-cq { container-type: inline-size; }
+
+/* Darkroom ground. Viewfinders, timelines and film strips are dark in both
+   themes, the way every camera and NLE is — so, like `--fx-scrim`, this is
+   deliberately not a theme token. */
+.fx-page { --pv-ink: 10 10 12; }
+.pv-dark { background: rgb(var(--pv-ink)); color: var(--color-text-white); }
+.pv-ink-25 { background: rgb(var(--pv-ink) / 0.25); }
+.pv-ink-30 { background: rgb(var(--pv-ink) / 0.3); }
+.pv-ink-40 { background: rgb(var(--pv-ink) / 0.4); }
+.pv-ink-50 { background: rgb(var(--pv-ink) / 0.5); }
+.pv-ink-60 { background: rgb(var(--pv-ink) / 0.6); }
+.pv-ink-85 { background: rgb(var(--pv-ink) / 0.85); }
+.pv-ink-90 { background: rgb(var(--pv-ink) / 0.9); }
+.pv-ink-text { color: rgb(var(--pv-ink)); }
+.pv-ink-fill { fill: rgb(var(--pv-ink)); }
+.pv-ink-border { border-color: rgb(var(--pv-ink)); }
+
+/* Slow in / out — Ken Burns: the hero creeps in so slowly you only feel it. */
+.pv-burns { animation: pv-burns 26s var(--fx-in-out) infinite alternate; }
+@keyframes pv-burns {
+  from { transform: scale(1.03) translate3d(0, 0, 0); }
+  to { transform: scale(1.12) translate3d(2%, -1.5%, 0); }
+}
+
+/* Anticipation → settle — viewfinder brackets hunt wide, then lock tight. */
+.pv-af { color: var(--color-text-white); transition: color 200ms ease; }
+.pv-af > span { transition: transform 360ms var(--fx-spring); }
+[data-play] .pv-af { animation: pv-af 900ms var(--fx-out) 200ms both; }
+.pv-af[data-locked="true"] { color: var(--color-chart-8); }
+.pv-af[data-hunt] { animation: pv-af 900ms var(--fx-out) both; }
+@keyframes pv-af {
+  0% { transform: scale(1.35); opacity: 0; }
+  35% { transform: scale(0.92); opacity: 1; }
+  55% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Squash & stretch — the shutter: six blades sweep shut and open again. */
+/* A black frame with a hexagonal hole: the hole closes to a point and opens. */
+.pv-iris {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #000;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% -60%, 130% 0%, 130% 100%, 50% 160%, -30% 100%, -30% 0%, 50% -60%);
+  opacity: 0;
+}
+.pv-iris[data-fire] { animation: pv-iris 300ms cubic-bezier(0.55, 0, 0.45, 1); }
+@keyframes pv-iris {
+  0% { opacity: 1; }
+  45% { opacity: 1; clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+  100% { opacity: 1; }
+}
+.pv-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.pv-flash[data-fire] { animation: pv-flash 420ms ease-out; }
+@keyframes pv-flash { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+/* The button itself squashes on press and stretches as it releases. */
+.pv-shutter { transition: transform 120ms var(--fx-out); }
+.pv-shutter:active { transform: scale(0.86, 0.8); }
+.pv-shutter[data-fire] { animation: pv-shutter 420ms var(--fx-spring); }
+@keyframes pv-shutter {
+  0% { transform: scale(0.86, 0.8); }
+  55% { transform: scale(1.08, 1.1); }
+  100% { transform: none; }
+}
+
+/* Follow-through — a zoom ring change pushes the photo past its mark. */
+.pv-zoom { transition: transform 720ms var(--fx-spring); }
+
+/* Timing — film advances one frame: fast pull, slow settle. */
+.pv-film { transition: transform 520ms cubic-bezier(0.2, 0.9, 0.2, 1.15); }
+.pv-lever { transform-origin: 90% 50%; transition: transform 200ms var(--fx-out); }
+.pv-lever[data-pull] { animation: pv-lever 520ms var(--fx-out); }
+@keyframes pv-lever {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(-38deg); }
+  100% { transform: rotate(0); }
+}
+.pv-sprockets {
+  background-image: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.85) 0 34%, transparent 36%);
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Secondary action — studio lights bloom while the main switch flips. */
+.pv-lamp { opacity: 0.2; transition: opacity 400ms var(--fx-out), filter 400ms var(--fx-out); }
+.pv-lamp[data-on="true"] { opacity: 1; filter: drop-shadow(0 0 10px var(--glow)); }
+.pv-beam { opacity: 0; transform-origin: 0 50%; transform: scaleX(0.4); transition: opacity 500ms var(--fx-out), transform 600ms var(--fx-spring); }
+.pv-beam[data-on="true"] { opacity: 0.6; transform: none; }
+
+/* Slow in / out — the Polaroid develops: white wash eases away. */
+.pv-develop { filter: brightness(1.9) saturate(0) contrast(0.6) sepia(0.2); }
+[data-play] .pv-develop { animation: pv-develop 3.2s var(--fx-in-out) 600ms both; }
+.pv-develop[data-replay] { animation: pv-develop 3.2s var(--fx-in-out) both; }
+@keyframes pv-develop {
+  from { filter: brightness(1.9) saturate(0) contrast(0.6) sepia(0.2); }
+  to { filter: none; }
+}
+.pv-shake[data-replay] { animation: pv-shake 600ms var(--fx-out); }
+@keyframes pv-shake {
+  0%, 100% { transform: rotate(-3deg); }
+  20% { transform: rotate(4deg) translateX(6px); }
+  40% { transform: rotate(-7deg) translateX(-6px); }
+  60% { transform: rotate(2deg) translateX(3px); }
+  80% { transform: rotate(-4deg) translateX(-2px); }
+}
+
+/* Anticipation — the slate arm lifts a little higher before it snaps shut. */
+.pv-clap { transform-origin: 3% 100%; transform: rotate(-24deg); transition: transform 260ms var(--fx-out); }
+.pv-clap[data-snap] { animation: pv-clap 520ms both; }
+@keyframes pv-clap {
+  0% { transform: rotate(-24deg); animation-timing-function: var(--fx-out); }
+  40% { transform: rotate(-34deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.5); }
+  62% { transform: rotate(0); }
+  74% { transform: rotate(-4deg); }
+  100% { transform: rotate(0); }
+}
+.pv-slate-stripes {
+  background: repeating-linear-gradient(135deg, #fff 0 14px, #111 14px 28px);
+  border: 1px solid rgb(255 255 255 / 0.4);
+}
+.pv-rec { animation: pv-rec 1s steps(1) infinite; }
+@keyframes pv-rec { 50% { opacity: 0.15; } }
+
+/* Arcs — the drone follows a curved route, nose first. */
+.pv-path { offset-rotate: auto; offset-distance: 0%; }
+[data-play] .pv-path { animation: pv-path 9s var(--fx-in-out) 600ms infinite alternate; }
+@keyframes pv-path { to { offset-distance: 100%; } }
+
+/* Arcs — the sun travels a real arc across the planner; x linear, y eased. */
+.pv-sun-x { animation: pv-sun-x 7s linear infinite alternate; }
+.pv-sun-y { animation: pv-sun-y 7s infinite alternate; }
+@keyframes pv-sun-x { from { transform: translateX(0); } to { transform: translateX(var(--w, 220px)); } }
+@keyframes pv-sun-y {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  50% { transform: translateY(var(--h, -56px)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+  100% { transform: translateY(0); }
+}
+
+/* Follow-through — the before/after handle overshoots its rest on reveal. */
+[data-play] .pv-split-hint { animation: pv-split-hint 1400ms var(--fx-out) 500ms both; }
+@keyframes pv-split-hint {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(28px); }
+  60% { transform: translateX(-12px); }
+  80% { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+/* Slow in / out — grade changes crossfade instead of cutting. */
+.pv-grade { transition: filter 600ms var(--fx-in-out); }
+
+/* Squash & stretch — the crop frame overshoots its new ratio and settles. */
+.pv-crop { transition: width 560ms var(--fx-spring), height 560ms var(--fx-spring); }
+.pv-thirds {
+  background:
+    linear-gradient(to right, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 0.55) calc(33.33% - 0.5px) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgb(255 255 255 / 0.55) calc(66.66% - 0.5px) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 0.55) calc(33.33% - 0.5px) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgb(255 255 255 / 0.55) calc(66.66% - 0.5px) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+}
+
+/* Arcs — preset cards: the top one leaves on a curve, the deck rises. */
+.pv-deck > * { transition: transform 520ms var(--fx-spring), opacity 300ms ease; }
+.pv-toss { animation: pv-toss 520ms var(--fx-in-out) forwards; }
+@keyframes pv-toss {
+  0% { transform: none; }
+  40% { transform: translate(18%, -8%) rotate(8deg); }
+  100% { transform: translate(120%, 24%) rotate(28deg); opacity: 0; }
+}
+
+/* Staging — marching ants find the subject, the world around it dims. */
+.pv-ants { stroke-dasharray: 6 5; animation: pv-ants 700ms linear infinite; }
+@keyframes pv-ants { to { stroke-dashoffset: -22; } }
+.pv-mask { transition: opacity 500ms var(--fx-out); }
+.pv-lasso { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+.pv-lasso[data-on="true"] { animation: pv-lasso 900ms var(--fx-in-out) forwards; }
+@keyframes pv-lasso { to { stroke-dashoffset: 0; } }
+
+/* Constant motion + overlapping action — the playhead never eases. */
+.pv-playhead { animation: pv-playhead 8s linear infinite; animation-play-state: paused; }
+.pv-playhead[data-on="true"] { animation-play-state: running; }
+@keyframes pv-playhead { from { inset-inline-start: 0%; } to { inset-inline-start: 100%; } }
+.pv-clip { opacity: 0; }
+[data-play] .pv-clip { animation: pv-clip 520ms var(--fx-spring) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
+@keyframes pv-clip {
+  from { opacity: 0; transform: translateY(14px) scaleY(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Timing — story segments fill at the story's own pace. */
+.pv-seg > i { display: block; height: 100%; width: 0; background: var(--color-text-white); border-radius: inherit; }
+.pv-seg[data-state="done"] > i { width: 100%; }
+.pv-seg[data-state="live"] > i { animation: pv-seg var(--dur, 4s) linear forwards; }
+.pv-seg[data-paused="true"] > i { animation-play-state: paused; }
+@keyframes pv-seg { to { width: 100%; } }
+
+/* Follow-through — a print frame grows on the wall and its shadow lags. */
+.pv-print { transition: width 620ms var(--fx-spring), box-shadow 900ms var(--fx-out); }
+
+/* Secondary action — stars twinkle out of phase over the night shot. */
+.pv-star { animation: pv-star var(--d, 2.6s) ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.53s); }
+@keyframes pv-star {
+  0%, 100% { opacity: 0.2; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* Squash & stretch — a pick check lands, squashes, and pops back. */
+.pv-pick[data-on="true"] { animation: pv-pick 420ms var(--fx-spring); }
+@keyframes pv-pick {
+  0% { transform: scale(0.4); }
+  50% { transform: scale(1.25, 0.8); }
+  75% { transform: scale(0.92, 1.08); }
+  100% { transform: none; }
+}
+
+/* Pose to pose — copy icon morphs to a check through a squeeze. */
+.pv-morph { animation: pv-morph 380ms var(--fx-spring); }
+@keyframes pv-morph {
+  0% { transform: scale(0.2) rotate(-60deg); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Squash & stretch + timing — the camera floats, its shadow breathes. */
+.pv-float { animation: pv-float 3.6s var(--fx-in-out) infinite; }
+.pv-shadow { animation: pv-shadow 3.6s var(--fx-in-out) infinite; }
+@keyframes pv-float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-12px) rotate(-3deg); }
+}
+@keyframes pv-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.5; }
+  50% { transform: scaleX(0.74); opacity: 0.25; }
+}
+
+/* Timing — the contact strip rolls at a constant 24 frames' pace. */
+.pv-reel { animation: pv-reel 30s linear infinite; }
+.pv-reel:hover { animation-play-state: paused; }
+@keyframes pv-reel { to { transform: translateX(-50%); } }
+[dir="rtl"] .pv-reel { animation-name: pv-reel-rtl; }
+@keyframes pv-reel-rtl { to { transform: translateX(50%); } }
+
+/* Squash & stretch — the empty-state camera hops: stretch up, squash down. */
+.pv-hop { transform-origin: 50% 100%; animation: pv-hop 1.6s infinite; }
+@keyframes pv-hop {
+  0%, 100% { transform: translateY(0) scale(1.12, 0.86); animation-timing-function: var(--fx-out); }
+  12% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-22px) scale(0.94, 1.08); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  88% { transform: translateY(0) scale(1); }
+}
+.pv-hop-shadow { animation: pv-hop-shadow 1.6s infinite; }
+@keyframes pv-hop-shadow {
+  0%, 100% { transform: scaleX(1.1); opacity: 0.45; }
+  45% { transform: scaleX(0.6); opacity: 0.18; }
+}
+
+/* Exaggeration — an error shakes its head harder than a person would. */
+.pv-no[data-replay] { animation: pv-no 560ms var(--fx-out); }
+@keyframes pv-no {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(-9px) rotate(-3deg); }
+  35% { transform: translateX(8px) rotate(2deg); }
+  55% { transform: translateX(-5px); }
+  75% { transform: translateX(3px); }
+}
+
+/* Appeal — the processing scan line sweeps a RAW file into colour. */
+.pv-scan { animation: pv-scan 2.4s var(--fx-in-out) infinite; }
+@keyframes pv-scan {
+  0% { inset-inline-start: -10%; }
+  100% { inset-inline-start: 110%; }
+}
+.pv-raw { transition: clip-path 600ms var(--fx-out); }
+
+/* Overlapping action — masonry tiles open on hover, neighbours give way. */
+.pv-masonry > * { transition: flex-grow 520ms var(--fx-spring); flex-grow: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .pv-masonry > *:hover { flex-grow: 2.4; }
+}
+
+/* Secondary action — a live connection pulses while the main readout stays. */
+.pv-live { animation: pv-live 1.8s var(--fx-out) infinite; }
+@keyframes pv-live {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-chart-7) 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-burns,
+  .pv-af,
+  .pv-iris,
+  .pv-flash,
+  .pv-shutter,
+  .pv-lever,
+  .pv-develop,
+  .pv-shake,
+  .pv-clap,
+  .pv-rec,
+  .pv-path,
+  .pv-sun-x,
+  .pv-sun-y,
+  .pv-split-hint,
+  .pv-toss,
+  .pv-ants,
+  .pv-lasso,
+  .pv-playhead,
+  .pv-clip,
+  .pv-star,
+  .pv-pick,
+  .pv-morph,
+  .pv-float,
+  .pv-shadow,
+  .pv-reel,
+  .pv-hop,
+  .pv-hop-shadow,
+  .pv-no,
+  .pv-scan,
+  .pv-live,
+  .pv-seg > i,
+  [data-play] .pv-af,
+  [data-play] .pv-develop,
+  [data-play] .pv-path,
+  [data-play] .pv-clip,
+  [data-play] .pv-split-hint {
+    animation: none !important;
+  }
+  .pv-develop { filter: none; }
+  .pv-clip { opacity: 1; }
+  .pv-lasso { stroke-dashoffset: 0; }
+  .pv-seg[data-state="live"] > i { width: 50%; }
+  .pv-zoom,
+  .pv-film,
+  .pv-crop,
+  .pv-print,
+  .pv-grade,
+  .pv-deck > *,
+  .pv-masonry > * { transition: none !important; }
+}

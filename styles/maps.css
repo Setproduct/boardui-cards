@@ -1,0 +1,125 @@
+/* ---------------------------------------------------------------------------
+ * Maps & Navigation card family — motion layer
+ *
+ * Builds on fx.css (curves, draw, stagger, stamp, pop, flicker, pulse) and
+ * lifestyle.css (veils, drift, pins, save heart). Navigation motion is
+ * functional first: it tells you where you are, where to turn and what is
+ * live. Every block names the Disney principle it borrows. Reduced motion
+ * collapses to the final frame.
+ * ------------------------------------------------------------------------- */
+
+/* Secondary action — the "you are here" halo breathes. */
+.mp-halo { transform-box: fill-box; transform-origin: center; animation: mp-halo 2.4s var(--fx-out) infinite; }
+@keyframes mp-halo {
+  0% { transform: scale(0.6); opacity: 0.45; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Slow in / out — floating place labels bob out of phase. */
+.mp-bob { animation: mp-bob 3.6s var(--fx-in-out) infinite alternate; }
+@keyframes mp-bob { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+/* Anticipation — under 100 m the turn arrow nudges toward the turn. */
+.mp-nudge { animation: mp-nudge 900ms var(--fx-out) infinite; }
+@keyframes mp-nudge {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2px, 2px); }
+  60% { transform: translate(4px, -4px); }
+}
+
+/* Squash & stretch — a new manoeuvre lands in the tile. */
+.mp-turn-in { animation: mp-turn-in 480ms var(--fx-spring); }
+@keyframes mp-turn-in {
+  0% { transform: scale(0.6, 1.2); opacity: 0; }
+  60% { transform: scale(1.12, 0.9); opacity: 1; }
+  100% { transform: none; }
+}
+
+/* Staging — the chosen route redraws on top. */
+.mp-redraw path:last-child { stroke-dasharray: 1; stroke-dashoffset: 1; animation: fx-draw 700ms var(--fx-in-out) forwards; }
+
+/* Secondary action — centre-line dashes stream past. */
+.mp-lane { animation: mp-lane 700ms linear infinite; }
+@keyframes mp-lane { to { stroke-dashoffset: -18; } }
+
+/* Follow-through — summit flag lands after the line draws, then overshoots. */
+.mp-flag { opacity: 0; }
+[data-play] .mp-flag { animation: mp-flag 620ms var(--fx-spring) 1350ms both; }
+@keyframes mp-flag {
+  0% { opacity: 0; transform: translate(-50%, -60%) scale(0.6); }
+  100% { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+
+/* Squash & stretch — the search ring overshoots its new radius. */
+.mp-radius { transition: r 600ms var(--fx-spring); }
+
+.mp-range { appearance: none; height: 6px; border-radius: 9999px; background: var(--color-background-tertiary-default); accent-color: var(--color-accent-500); }
+.mp-range::-webkit-slider-thumb {
+  appearance: none; width: 20px; height: 20px; border-radius: 9999px;
+  background: var(--color-background-primary-default); border: 3px solid var(--color-accent-500);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); transition: transform 160ms var(--fx-out);
+}
+.mp-range:active::-webkit-slider-thumb { transform: scale(1.2, 0.85); }
+.mp-range::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 9999px;
+  background: var(--color-background-primary-default); border: 3px solid var(--color-accent-500);
+}
+
+/* Arcs — saved-list covers fan out on a curve. */
+.mp-deck-card {
+  transform: rotate(calc(var(--i) * 4deg)) translateY(calc(var(--i) * var(--i) * 2px));
+  transition: transform 520ms var(--fx-spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .mp-deck-card {
+    transform: translateX(calc(var(--i) * 56px)) translateY(calc(var(--i) * var(--i) * 10px)) rotate(calc(var(--i) * 12deg));
+  }
+}
+.mp-deck-card .fx-photo { transition: none; }
+.fx-card:hover .mp-deck-card .fx-photo { transform: none; }
+
+/* Slow in / out — street view pans; the needle follows with overshoot. */
+.mp-pano { transition: transform 900ms var(--fx-out); }
+.mp-needle { transition: transform 700ms var(--fx-spring); }
+
+/* Timing — battery cells light in an even, patient wave. */
+.mp-cell { opacity: 0.35; }
+[data-play] .mp-cell { animation: mp-cell 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * 80ms); }
+@keyframes mp-cell { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Exaggeration — the charge bolt jolts, then rests for a long beat. */
+.mp-bolt { animation: mp-bolt 3s var(--fx-out) infinite; transform-origin: 50% 60%; }
+@keyframes mp-bolt {
+  0%, 70%, 100% { transform: none; opacity: 1; }
+  74% { transform: scale(1.25) rotate(-8deg); }
+  78% { transform: scale(0.92) rotate(4deg); opacity: 0.7; }
+  84% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Slow in / out — parking ring eases to its new arc. */
+.mp-ring { transition: stroke-dashoffset 800ms var(--fx-in-out); }
+
+/* Pose to pose — split-flap platform digits: hard cuts, staggered. */
+[data-play] .mp-flap { animation: mp-flap 600ms steps(4, end) both; animation-delay: calc(var(--i) * 160ms + 300ms); }
+@keyframes mp-flap {
+  0% { transform: rotateX(90deg); filter: brightness(0.6); }
+  100% { transform: rotateX(0); filter: none; }
+}
+
+/* Secondary action — friends' halos breathe out of phase. */
+.mp-ping { animation: mp-ping 2.1s var(--fx-out) infinite; }
+@keyframes mp-ping { 0% { transform: scale(1); opacity: 0.45; } 100% { transform: scale(2.1); opacity: 0; } }
+
+/* Secondary action — radar keeps sweeping on the no-signal state. */
+.mp-sweep {
+  background: conic-gradient(from 0deg, color-mix(in srgb, var(--color-accent-500) 30%, transparent), transparent 25%);
+  animation: mp-sweep 2.4s linear infinite;
+}
+@keyframes mp-sweep { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-halo, .mp-bob, .mp-nudge, .mp-turn-in, .mp-lane, .mp-cell, .mp-ping, .mp-sweep, .mp-flap, .mp-bolt { animation: none !important; }
+  .mp-flag { opacity: 1; animation: none !important; transform: translate(-50%, -100%); }
+  .mp-redraw path:last-child { animation: none !important; stroke-dashoffset: 0; }
+  .mp-radius, .mp-deck-card, .mp-pano, .mp-needle, .mp-ring { transition: none !important; }
+}

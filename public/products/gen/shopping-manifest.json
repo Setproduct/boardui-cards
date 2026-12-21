@@ -1,0 +1,80 @@
+{
+  "endpoint": "https://api.venice.ai/api/v1/image/generate",
+  "model": "seedream-v5-5",
+  "resolution": "1K",
+  "generatedAt": "2026-12-19T16:42:38.132Z",
+  "results": [
+    {
+      "slug": "knoll-chair-2",
+      "status": "generated"
+    },
+    {
+      "slug": "knoll-chair",
+      "status": "generated"
+    },
+    {
+      "slug": "colombo-sofa",
+      "status": "generated"
+    },
+    {
+      "slug": "cherry-bedside",
+      "status": "generated"
+    },
+    {
+      "slug": "colombo-bed",
+      "status": "generated"
+    },
+    {
+      "slug": "black-cup",
+      "status": "generated"
+    },
+    {
+      "slug": "carbon-wok",
+      "status": "generated"
+    },
+    {
+      "slug": "boxed-blender",
+      "status": "generated"
+    },
+    {
+      "slug": "table-lamp",
+      "status": "generated"
+    },
+    {
+      "slug": "plant-pot",
+      "status": "generated"
+    },
+    {
+      "slug": "citrus-squeezer",
+      "status": "generated"
+    },
+    {
+      "slug": "red-lipstick",
+      "status": "generated"
+    },
+    {
+      "slug": "red-nail-polish",
+      "status": "generated"
+    },
+    {
+      "slug": "powder-canister",
+      "status": "generated"
+    },
+    {
+      "slug": "lash-princess",
+      "status": "generated"
+    },
+    {
+      "slug": "coco-noir",
+      "status": "generated"
+    },
+    {
+      "slug": "coco-noir-2",
+      "status": "generated"
+    },
+    {
+      "slug": "jadore",
+      "status": "generated"
+    }
+  ]
+}

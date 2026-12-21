@@ -1,0 +1,328 @@
+/* ---------------------------------------------------------------------------
+ * Social card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, bars, draw, stagger, stamp, flip, wave,
+ * marquee, confetti). Social motion is about people answering people: a heart
+ * that squashes, a bubble that lands from the side it was sent from, a story
+ * ring that keeps turning while it is unseen. Every block names the Disney
+ * principle it borrows. Everything lives under `.fx-page`, so reduced motion
+ * collapses to the final frame.
+ * ------------------------------------------------------------------------- */
+
+/* The story ring. Colours ride chart + accent tokens, so dark mode is free.
+   Unseen rings turn slowly (secondary action); seen rings go flat. */
+@property --sc-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.sc-ring {
+  background: conic-gradient(from var(--sc-angle), var(--color-chart-1), var(--color-accent-500), var(--color-chart-4), var(--color-chart-2), var(--color-chart-1));
+}
+.sc-ring--spin { animation: sc-angle 4s linear infinite; }
+.sc-ring--seen { background: var(--color-separator-border); }
+@keyframes sc-angle { to { --sc-angle: 360deg; } }
+
+/* Squash & stretch — the heart flattens on press, overshoots, settles. */
+.sc-heart { display: block; }
+.sc-like[aria-pressed="true"] .sc-heart { animation: sc-heart 560ms var(--fx-out); }
+@keyframes sc-heart {
+  0% { transform: scale(1); }
+  20% { transform: scale(0.7, 0.8); }
+  50% { transform: scale(1.35, 1.25); }
+  72% { transform: scale(0.92, 1.06); }
+  100% { transform: scale(1); }
+}
+
+/* Exaggeration + arcs — six particles thrown out along their own angle. */
+.sc-burst > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 9999px;
+  background: var(--color-status-rose-text);
+  animation: sc-particle 600ms var(--fx-out) both;
+}
+.sc-burst > i:nth-child(even) { background: var(--color-chart-4); }
+@keyframes sc-particle {
+  from { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); }
+  to { opacity: 0; transform: rotate(var(--a)) translateY(-18px) scale(0.3); }
+}
+
+/* Pose to pose — a label swaps by rolling up from below. */
+.sc-roll { animation: sc-roll 320ms var(--fx-out); }
+@keyframes sc-roll { from { opacity: 0; transform: translateY(60%); } }
+.sc-follow:active { transform: scale(0.94, 0.9); }
+.sc-follow { transition-property: background-color, color, transform; transition-duration: 200ms; }
+
+/* Squash & stretch, exaggerated — the double-tap heart lands over the photo. */
+.sc-bigheart { animation: sc-bigheart 900ms var(--fx-out) both; }
+@keyframes sc-bigheart {
+  0% { opacity: 0; transform: scale(0.2) rotate(-12deg); }
+  25% { opacity: 1; transform: scale(1.25, 1.1) rotate(4deg); }
+  40% { transform: scale(0.9, 1.05) rotate(-2deg); }
+  55% { transform: scale(1) rotate(0); }
+  80% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.8) translateY(-40px); }
+}
+
+/* Squash & stretch — a chat bubble lands from its own side. */
+.sc-bubble { transform-origin: var(--from, 0% 100%); }
+[data-play] .sc-bubble { animation: sc-bubble 520ms var(--fx-spring) both; animation-delay: calc(var(--i, 0) * 420ms + 200ms); }
+.sc-bubble.sc-bubble--now { animation: sc-bubble 520ms var(--fx-spring) both; }
+@keyframes sc-bubble {
+  0% { opacity: 0; transform: scale(0.4, 0.3); }
+  60% { opacity: 1; transform: scale(1.04, 0.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Timing — the typing dots bounce in a staggered wave. */
+.sc-typing > i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-foreground-icon-tertiary);
+  animation: sc-typing 1.1s var(--fx-in-out) infinite;
+}
+.sc-typing > i:nth-child(2) { animation-delay: 150ms; }
+.sc-typing > i:nth-child(3) { animation-delay: 300ms; }
+@keyframes sc-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Arcs — live hearts drift up on a sine path, never a straight line. */
+.sc-floater {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: var(--x, 1rem);
+  animation: sc-float var(--d, 2600ms) var(--fx-out) var(--delay, 0ms) infinite;
+  opacity: 0;
+}
+@keyframes sc-float {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  10% { opacity: 1; transform: translate(4px, -20px) scale(1.1); }
+  35% { transform: translate(-10px, -80px) scale(1); }
+  65% { transform: translate(10px, -150px) scale(0.95); opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-6px, -220px) scale(0.8); }
+}
+.sc-floater--once { animation-iteration-count: 1; animation-fill-mode: both; }
+
+/* Secondary action — the sound disc turns while the reel plays. */
+.sc-spin { animation: sc-spin 5s linear infinite; }
+.sc-spin[data-paused="true"] { animation-play-state: paused; }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+
+/* Squash & stretch — a map pin drops, squashes, settles; its shadow grows. */
+.sc-pin { transform-origin: 50% 100%; opacity: 0; }
+[data-play] .sc-pin { animation: sc-pin 900ms var(--fx-out) 300ms both; }
+@keyframes sc-pin {
+  0% { opacity: 0; transform: translateY(-60px) scale(0.9, 1.15); }
+  45% { opacity: 1; transform: translateY(0) scale(1.25, 0.75); }
+  65% { transform: translateY(-8px) scale(0.95, 1.05); }
+  85% { transform: translateY(0) scale(1.04, 0.96); }
+  100% { opacity: 1; transform: none; }
+}
+.sc-pin-shadow { transform: scale(0); }
+[data-play] .sc-pin-shadow { animation: sc-pin-shadow 900ms var(--fx-out) 300ms both; }
+@keyframes sc-pin-shadow { 45% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+/* Follow-through — the waving hand overshoots each swing and settles. */
+.sc-wave { display: inline-block; transform-origin: 70% 80%; }
+/* The same class is used as a plain inline prefix (the "✋ Raise hand" button)
+   and as a badge inside a disc. The badge keeps its own layout: this beats the
+   `inline-block` above by specificity, and `inline-block` would have stopped
+   `place-items: center` from doing anything — which is exactly the bug. */
+.sc-wave.emoji-badge { display: grid; }
+.sc-wave[data-on="true"], [data-play] .sc-wave--auto { animation: sc-wave 1400ms var(--fx-out) both; }
+@keyframes sc-wave {
+  0% { transform: rotate(0); }
+  15% { transform: rotate(18deg); }
+  30% { transform: rotate(-10deg); }
+  45% { transform: rotate(14deg); }
+  60% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Anticipation in reverse — a failed send shakes "no" before it rests. */
+.sc-shake { animation: sc-shake 520ms var(--fx-out); }
+@keyframes sc-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-7px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-1px); }
+}
+
+/* Secondary action — a mood bubble bobs next to the face it belongs to. */
+.sc-bob { animation: sc-bob 3s var(--fx-in-out) infinite alternate; }
+@keyframes sc-bob { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-5px) rotate(6deg); } }
+
+/* Pose to pose — read receipts: sent tick, then delivered, then seen. */
+.sc-tick { stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 300ms var(--fx-out); }
+.sc-tick[data-on="true"] { stroke-dashoffset: 0; }
+
+/* Secondary action — a speaker's ring breathes while they talk. */
+.sc-talk { position: relative; }
+.sc-talk::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-chart-2);
+  animation: sc-talk 1.2s var(--fx-in-out) infinite;
+}
+@keyframes sc-talk {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.1); opacity: 0.3; }
+}
+
+/* Slow in / out — the panorama drifts edge to edge and back. */
+.sc-pan { width: 160%; max-width: none; animation: sc-pan 18s var(--fx-in-out) infinite alternate; }
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .sc-pan { animation-play-state: paused; }
+}
+@keyframes sc-pan { from { transform: translateX(0); } to { transform: translateX(-37.5%); } }
+
+/* Arcs — reaction emoji lift on a curve and grow under the pointer. */
+.sc-react { transition: transform 260ms var(--fx-spring); }
+.sc-react:hover, .sc-react:focus-visible { transform: translateY(-10px) scale(1.45); }
+.sc-picker { transform-origin: 12% 100%; animation: sc-picker 340ms var(--fx-spring) both; }
+.sc-picker > * { animation: fx-pop 320ms var(--fx-spring) both; animation-delay: calc(var(--i, 0) * 35ms + 60ms); }
+@keyframes sc-picker { from { opacity: 0; transform: scale(0.5) translateY(10px); } }
+
+/* Squash & stretch — a coin drops into the jar and bounces. */
+.sc-coin { animation: sc-coin 760ms cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes sc-coin {
+  0% { opacity: 0; transform: translateY(-70px) rotateY(0); }
+  15% { opacity: 1; }
+  70% { transform: translateY(0) rotateY(540deg) scale(1, 1); }
+  82% { transform: translateY(0) scale(1.3, 0.7); }
+  92% { transform: translateY(-6px) scale(0.95, 1.05); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Squash & stretch, cartoon-grade — the boop. */
+.sc-squish:active { animation: none; transform: scale(1.18, 0.82); transition: transform 80ms ease; }
+.sc-squish { transition: transform 420ms var(--fx-spring); }
+.sc-boop { animation: sc-boop 640ms var(--fx-out); }
+@keyframes sc-boop {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.2, 0.8); }
+  45% { transform: scale(0.88, 1.14) translateY(-8px); }
+  70% { transform: scale(1.05, 0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Anticipation — the "new posts" pill dips before it drops into view. */
+.sc-newpill { animation: sc-newpill 700ms var(--fx-spring) both; }
+@keyframes sc-newpill {
+  0% { opacity: 0; transform: translateY(-140%) scale(0.9); }
+  60% { opacity: 1; transform: translateY(8%) scale(1.03, 0.95); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Anticipation — an accepted card leans back, then flies off on an arc. */
+.sc-away { animation: sc-away 620ms var(--fx-in-out) both; }
+@keyframes sc-away {
+  0% { transform: none; }
+  25% { transform: translateX(-10px) rotate(-2deg); }
+  100% { transform: translate(120%, -10%) rotate(14deg); opacity: 0; }
+}
+.sc-away--down { animation-name: sc-away-down; }
+@keyframes sc-away-down {
+  0% { transform: none; }
+  25% { transform: translateY(-6px); }
+  100% { transform: translateY(40%) scale(0.92); opacity: 0; }
+}
+
+/* Slow in / out — carousel track. */
+.sc-track { transition: transform 620ms var(--fx-out); }
+
+/* Timing — story segments fill linearly, like a clock. */
+.sc-seg { transform-origin: left center; transform: scaleX(0); }
+.sc-seg[data-state="done"] { transform: scaleX(1); }
+.sc-seg[data-state="active"] { animation: sc-seg var(--dur, 4s) linear both; }
+.sc-seg[data-paused="true"] { animation-play-state: paused; }
+@keyframes sc-seg { to { transform: scaleX(1); } }
+
+/* Follow-through — thread lines draw down after the parent lands. */
+.sc-thread { transform-origin: top; transform: scaleY(0); }
+[data-play] .sc-thread { animation: fx-grow-y 700ms var(--fx-out) both; animation-delay: calc(var(--i, 0) * 260ms + 300ms); }
+[data-play] .sc-thread { animation-name: sc-thread; }
+@keyframes sc-thread { to { transform: scaleY(1); } }
+
+/* Exaggeration — a milestone number punches in past full size. */
+.sc-punch { opacity: 0; }
+[data-play] .sc-punch { animation: sc-punch 900ms var(--fx-spring) 250ms both; }
+@keyframes sc-punch {
+  0% { opacity: 0; transform: scale(0.3); letter-spacing: -0.1em; }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Staging — photo tags appear one after another on hover / focus. */
+.sc-tag { opacity: 0; transform: translateY(6px) scale(0.9); transition: opacity 240ms ease, transform 360ms var(--fx-spring); transition-delay: calc(var(--i, 0) * 70ms); }
+.sc-tags-on .sc-tag { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .sc-tag { opacity: 1; transform: none; }
+}
+
+/* Secondary action — the live dot breathes. */
+.sc-live-dot { position: relative; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: currentColor; }
+.sc-live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; animation: fx-ping 1.6s var(--fx-out) infinite; }
+
+/* Overlapping action — notifications fan out from one stack. */
+.sc-stack > * { transition: transform 520ms var(--fx-spring), opacity 320ms ease; transition-delay: calc(var(--i, 0) * 50ms); }
+
+/* Follow-through — a ring of avatars orbits the community mark. */
+.sc-orbit { animation: sc-spin 40s linear infinite; }
+.sc-orbit > * { animation: sc-spin 40s linear infinite reverse; }
+
+/* Squash & stretch — a badge pops in and settles, per index. */
+.sc-pop { opacity: 0; }
+[data-play] .sc-pop { animation: sc-pop 560ms var(--fx-spring) both; animation-delay: calc(var(--i, 0) * 80ms + 250ms); }
+@keyframes sc-pop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+  70% { opacity: 1; transform: scale(1.1, 0.94) rotate(3deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Loading shimmer. */
+.sc-skel {
+  background: linear-gradient(90deg, var(--color-background-secondary-default) 30%, var(--color-background-tertiary-default) 50%, var(--color-background-secondary-default) 70%) 0 0 / 300% 100%;
+  animation: sc-skel 1.4s ease-in-out infinite;
+}
+@keyframes sc-skel { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Secondary action — the empty state's camera floats while it waits. */
+.sc-hover-float { animation: fx-float 3.6s ease-in-out infinite; }
+
+/* Slow in / out — Ken Burns for the wrapped finale. */
+.sc-kb { scale: 1.15; }
+[data-play] .sc-kb { animation: sc-kb 6s var(--fx-out) both; }
+@keyframes sc-kb { to { scale: 1; } }
+
+/* Photo protection for white type. A scrim, not a theme token (see fx.css). */
+.sc-scrim-story { background: linear-gradient(to bottom, rgb(0 0 0 / 0.5), transparent 24%, transparent 55%, rgb(0 0 0 / 0.75)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-floater,
+  .sc-live-dot::after,
+  .sc-talk::after { display: none; }
+  .sc-ring--spin,
+  .sc-typing > i,
+  .sc-spin,
+  .sc-bob,
+  .sc-pan,
+  .sc-orbit,
+  .sc-orbit > *,
+  .sc-skel,
+  .sc-hover-float { animation: none !important; }
+}

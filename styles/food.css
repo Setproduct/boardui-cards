@@ -1,0 +1,454 @@
+/* ---------------------------------------------------------------------------
+ * Food & Drink card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, bars, draw, stagger, flip, check). Each
+ * block names the Disney principle it borrows. Photography is high-key, so
+ * copy sits on frosted `fx-glass-solid` sheets instead of dark scrims and the
+ * page stays calm in the light theme.
+ *
+ * Food is physical: ingredients keep their real colour in both themes (a
+ * tomato is red in dark mode too), so the illustrated layers below use palette
+ * primitives on purpose. UI chrome stays on semantic tokens.
+ * ------------------------------------------------------------------------- */
+
+@property --fd-cut {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Shared: press, landing squash, value drop, swap ---------------------- */
+.fd-press { transition: transform 140ms var(--fx-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.fd-press:active:not(:disabled) { transform: scale(0.94); }
+
+.fd-boing { animation: fx-boing 520ms var(--fx-out); }
+
+.fd-drop { display: inline-block; animation: fd-drop 460ms var(--fx-spring) both; }
+@keyframes fd-drop {
+  0% { opacity: 0; transform: translateY(-45%) scale(1, 1.15); }
+  60% { opacity: 1; transform: translateY(4%) scale(1.05, 0.95); }
+  100% { transform: none; }
+}
+
+/* Pose to pose: the new state slides in from the side. */
+.fd-swap { animation: fd-swap 360ms var(--fx-out) both; }
+@keyframes fd-swap { from { opacity: 0; transform: translateX(14px); filter: blur(2px); } }
+
+.fd-grow { animation: fx-grow-x 760ms var(--fx-spring) both; transform: scaleX(0); animation-delay: calc(var(--i, 0) * 70ms); }
+.fd-linear { transition: transform 1000ms linear; }
+.fd-linear-ring { transition: stroke-dashoffset 1000ms linear, stroke 300ms ease; }
+
+/* Squash & stretch: a layer falls, lands flat, recovers. */
+.fd-land { animation: fd-land 480ms var(--fx-out) both; transform-origin: 50% 100%; }
+@keyframes fd-land {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.9, 1.15); }
+  55% { opacity: 1; transform: translateY(0) scale(1.18, 0.8); }
+  80% { transform: scale(0.96, 1.05); }
+  100% { transform: none; }
+}
+
+/* Secondary action — steam ------------------------------------------- */
+.fd-steam > i {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: calc(var(--i, 0) * 30% + 5%);
+  width: 26%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at 50% 80%, rgb(255 255 255 / 0.75), transparent 65%);
+  filter: blur(6px);
+  opacity: 0;
+  animation: fd-steam 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.2s);
+}
+@keyframes fd-steam {
+  0% { opacity: 0; transform: translateY(20%) scaleX(0.6); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-45%) scaleX(1.3) skewX(10deg); }
+}
+
+/* 01 · Staging — slow drift on the hero, a band of moving sun ---------- */
+.fd-drift { animation: fd-drift 24s var(--fx-in-out) infinite alternate; transform-origin: 70% 50%; }
+@keyframes fd-drift { to { transform: scale(1.08) translateX(-1.5%); } }
+.fd-sun {
+  background: linear-gradient(115deg, transparent 30%, rgb(255 244 214 / 0.35) 45%, transparent 60%);
+  background-size: 250% 100%;
+  animation: fd-sun 9s var(--fx-in-out) infinite alternate;
+  mix-blend-mode: soft-light;
+}
+@keyframes fd-sun { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.fd-panel { animation: fd-panel 700ms var(--fx-out) 120ms both; }
+@keyframes fd-panel { from { opacity: 0; transform: translateX(-24px); } }
+
+/* 02 · Burger layers (real-food colours) ------------------------------ */
+.fd-l { display: block; width: 7.5rem; height: 0.6rem; border-radius: 0.4rem; margin-top: -1px; }
+.fd-l-buntop { height: 2.4rem; border-radius: 3.6rem 3.6rem 0.5rem 0.5rem; background: radial-gradient(circle at 30% 30%, #fff6 2px, transparent 3px) 0 0 / 14px 10px, linear-gradient(#f0a54a, #d9822b); }
+.fd-l-bunbottom { height: 1.1rem; border-radius: 0.4rem 0.4rem 1rem 1rem; background: linear-gradient(#e19442, #c9772a); }
+.fd-l-patty { height: 1rem; width: 7.9rem; background: linear-gradient(#6b3a22, #4a2615); border-radius: 0.6rem; }
+.fd-l-patty2 { height: 1rem; width: 7.9rem; background: linear-gradient(#6b3a22, #4a2615); border-radius: 0.6rem; }
+.fd-l-lettuce { width: 8.4rem; height: 0.55rem; background: #7cc25b; border-radius: 40% 60% 40% 60% / 100%; }
+.fd-l-tomato { width: 7rem; height: 0.55rem; background: #e5483b; }
+.fd-l-pickles { width: 6.4rem; height: 0.4rem; background: repeating-linear-gradient(90deg, #8fb04a 0 16px, transparent 16px 22px); }
+.fd-l-cheese { width: 8rem; height: 0.4rem; background: #f7c843; clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 100%, 62% 260%, 54% 100%, 0 100%); }
+.fd-l-bacon { width: 7.6rem; height: 0.45rem; background: repeating-linear-gradient(90deg, #b8432f 0 10px, #e9a07f 10px 14px); border-radius: 30%; }
+
+/* 03 · Squash & stretch — the like ------------------------------------ */
+.fd-heart { animation: fx-heart 520ms var(--fx-out); }
+.fd-like[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  animation: fx-burst 520ms var(--fx-out) both;
+}
+
+/* 04 · Pose to pose — the course highlight springs between rows -------- */
+.fd-row-pill { transform: translateY(calc(var(--r) * 2rem)); transition: transform 520ms var(--fx-spring); }
+
+/* 05 · Slow in / out — the pie fills on a registered angle ------------- */
+.fd-pizza {
+  -webkit-mask: conic-gradient(#000 var(--fd-cut), transparent 0);
+  mask: conic-gradient(#000 var(--fd-cut), transparent 0);
+  transition: --fd-cut 620ms var(--fx-in-out);
+}
+
+/* 06 · Follow-through — macro bars; bowl spins in --------------------- */
+.fd-macro { transition: width 720ms var(--fx-spring); transition-delay: calc(var(--i, 0) * 70ms); }
+.fd-spin-in { animation: fd-spin-in 620ms var(--fx-spring) both; }
+@keyframes fd-spin-in { from { transform: rotate(-90deg) scale(0.9); } }
+
+/* 07 · Exaggeration — chillies wiggle with the heat, bowl glows -------- */
+.fd-chilli { animation: fd-chilli 900ms ease-in-out infinite; animation-delay: calc(var(--i, 0) * -120ms); transform-origin: 50% 90%; }
+@keyframes fd-chilli { 0%, 100% { transform: rotate(calc(var(--amp, 0deg) * -1)); } 50% { transform: rotate(var(--amp, 0deg)); } }
+.fd-heat {
+  background: radial-gradient(ellipse at 50% 40%, rgb(255 90 40 / calc(var(--heat) * 0.35)), transparent 65%);
+  transition: background 500ms ease;
+  mix-blend-mode: multiply;
+}
+.fd-tremble { animation: fd-tremble 90ms linear 6; }
+@keyframes fd-tremble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-1.5px, 1px); } 75% { transform: translate(1.5px, -1px); } }
+
+/* 08 · Exaggeration — the price lands like a rubber stamp -------------- */
+[data-play] .fd-stamp { animation: fd-stamp 640ms var(--fx-spring) 260ms both; }
+.fd-stamp { transform-origin: 30% 60%; }
+@keyframes fd-stamp {
+  0% { opacity: 0; transform: scale(2.2) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(0.94) rotate(-2deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+/* 09 · Pancakes and butter -------------------------------------------- */
+.fd-plate { display: block; width: 6rem; height: 0.4rem; border-radius: 9999px; background: var(--color-separator-border); }
+.fd-cake { display: block; width: 5rem; height: 0.85rem; margin-bottom: -2px; border-radius: 9999px; background: linear-gradient(#f2c27a, #d89a4a); box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.08); }
+.fd-butter {
+  display: block;
+  width: 1.4rem;
+  height: 0.6rem;
+  border-radius: 0.2rem;
+  background: #fde58a;
+  animation: fd-butter 820ms var(--fx-out) 240ms both;
+  transform-origin: 50% 100%;
+}
+@keyframes fd-butter {
+  0% { opacity: 0; transform: translateY(-30px); }
+  45% { opacity: 1; transform: translateY(0) scale(1.3, 0.7); }
+  60% { transform: rotate(-8deg); }
+  75% { transform: rotate(5deg); }
+  90% { transform: rotate(-2deg); }
+  100% { transform: none; }
+}
+
+/* 11 · Staging — filtered-out menu rows step back --------------------- */
+.fd-menu-row { transition: opacity 260ms ease, transform 320ms var(--fx-out); }
+.fd-menu-row[data-dim="true"] { opacity: 0.28; transform: translateX(6px); }
+
+/* 12 · Exaggeration — a short "no" shake ------------------------------- */
+.fd-shake { animation: fd-shake 460ms var(--fx-out); }
+@keyframes fd-shake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+
+/* 13 · Timing — %DV bars follow the numbers --------------------------- */
+.fd-dv { transform-origin: left; transform: scaleX(0); }
+[data-play] .fd-dv { animation: fx-grow-x 800ms var(--fx-out) both; animation-delay: calc(var(--i, 0) * 60ms + 300ms); }
+
+/* 14 · Squash & stretch — dough-soft dumplings ------------------------ */
+.fd-dumpling {
+  display: block;
+  width: 1.15rem;
+  height: 0.9rem;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  background: #f5ead8;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.08);
+  animation: fd-dough 520ms var(--fx-spring) both;
+  transform-origin: 50% 100%;
+}
+@keyframes fd-dough {
+  0% { transform: scale(0.4, 0.4); opacity: 0; }
+  50% { transform: scale(1.25, 0.8); opacity: 1; }
+  75% { transform: scale(0.92, 1.1); }
+  100% { transform: none; }
+}
+
+/* 15 · Slow in / out — the cup fills to its size ---------------------- */
+.fd-cup { border: 3px solid var(--color-text-primary); border-top: 0; border-radius: 0 0 1.1rem 1.1rem; }
+.fd-cup-fill {
+  background: linear-gradient(to top, #6b3a22 0 35%, var(--milk) 35%);
+  transform: scaleY(var(--fill));
+  transition: transform 700ms var(--fx-in-out), background 500ms ease;
+}
+.fd-cup-wave {
+  bottom: calc(var(--fill) * 100% - 0.4rem);
+  background: radial-gradient(circle at 50% 100%, transparent 0.45rem, var(--color-background-primary-default) 0.5rem) 0 0 / 1rem 100% repeat-x;
+  opacity: 0.6;
+  transition: bottom 700ms var(--fx-in-out);
+  animation: fd-wave 2.4s linear infinite;
+}
+@keyframes fd-wave { to { transform: translateX(1rem); } }
+
+/* 16 · Squash & stretch — the stamp punch ----------------------------- */
+.fd-punch { animation: fd-punch 520ms var(--fx-out) both; }
+@keyframes fd-punch {
+  0% { transform: scale(1.8) rotate(-18deg); opacity: 0; }
+  45% { transform: scale(0.82, 0.72) rotate(4deg); opacity: 1; }
+  70% { transform: scale(1.08) rotate(-2deg); }
+  100% { transform: none; }
+}
+
+/* 17 · Secondary action — ice bobs, swipe arrow anticipates ------------ */
+.fd-story { animation: fx-grow-x 6s linear infinite; transform: scaleX(0); }
+.fd-ice {
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(2px);
+  animation: fd-ice 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+@keyframes fd-ice { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8px) rotate(8deg); } }
+.fd-swipe svg { animation: fd-swipe 1.8s var(--fx-out) infinite; }
+@keyframes fd-swipe {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(3px); }
+  50% { transform: translateY(-7px); }
+}
+
+/* 18 · Secondary action — bubbles ------------------------------------- */
+.fd-bubble {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: var(--x);
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  border: 1px solid rgb(255 255 255 / 0.9);
+  animation: fd-bubble 2.6s ease-in infinite;
+  animation-delay: calc(var(--i, 0) * -0.37s);
+}
+@keyframes fd-bubble {
+  0% { opacity: 0; transform: translateY(0) translateX(0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-140px) translateX(6px); }
+}
+
+/* 20 · Anticipation — the blender crouches, then shakes --------------- */
+.fd-blend { animation: fd-blend 900ms linear both; transform-origin: 50% 100%; }
+@keyframes fd-blend {
+  0% { transform: none; }
+  15% { transform: scale(1.08, 0.88); }
+  25% { transform: rotate(-5deg); }
+  35% { transform: rotate(5deg); }
+  45% { transform: rotate(-6deg); }
+  55% { transform: rotate(6deg); }
+  65% { transform: rotate(-4deg); }
+  75% { transform: rotate(3deg); }
+  90% { transform: scale(0.96, 1.06); }
+  100% { transform: none; }
+}
+
+/* 21 · Timing — the whisk zig-zags on tempo --------------------------- */
+.fd-whisk { display: inline-block; animation: fd-whisk 320ms ease-in-out infinite alternate; }
+@keyframes fd-whisk { from { transform: translateX(-6px) rotate(-12deg); } to { transform: translateX(6px) rotate(12deg); } }
+
+/* 23 · Follow-through — beer pours, then the foam overshoots ----------- */
+.fd-beer { transform: scaleY(0); transition: transform 700ms var(--fx-in-out); }
+.fd-beer[data-on="true"] { transform: scaleY(1); }
+.fd-foam { transform: scaleY(0); opacity: 0.95; }
+.fd-foam[data-on="true"] { animation: fd-foam 900ms var(--fx-out) 520ms both; }
+@keyframes fd-foam {
+  0% { transform: scaleY(0); }
+  55% { transform: scaleY(1.9); }
+  80% { transform: scaleY(0.85); }
+  100% { transform: scaleY(1); }
+}
+
+/* 24 · Radar fill arrives after the outline --------------------------- */
+.fd-radar-fill { opacity: 0; }
+[data-play] .fd-radar-fill { animation: fd-radar 600ms ease 1300ms both; }
+@keyframes fd-radar { to { opacity: 0.25; } }
+
+/* 28 · Follow-through — the level sloshes past and settles ------------- */
+.fd-slosh { animation: fd-slosh 900ms var(--fx-out) both; transform-origin: 50% 100%; border-radius: 40% 40% 0 0 / 8px 8px 0 0; }
+@keyframes fd-slosh {
+  0% { transform: scaleY(0.85) skewY(0deg); }
+  35% { transform: scaleY(1.08) skewY(-4deg); }
+  60% { transform: scaleY(0.97) skewY(3deg); }
+  80% { transform: skewY(-1deg); }
+  100% { transform: none; }
+}
+
+/* 29 · Arcs — the rider follows the curved route ---------------------- */
+/* Physical map coordinates on purpose (measured geometry), eased in-out. */
+.fd-rider { transition: left 1300ms var(--fx-in-out), top 1300ms var(--fx-in-out); }
+.fd-bob { animation: fd-bob 1.6s var(--fx-in-out) infinite; }
+@keyframes fd-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* 30 · Follow-through — a removed line collapses, the rest close up ---- */
+.fd-line { grid-template-rows: 1fr; transition: grid-template-rows 320ms var(--fx-out), opacity 220ms ease, transform 260ms var(--fx-out); }
+.fd-line > div { min-height: 0; }
+.fd-line[data-leaving="true"] { grid-template-rows: 0fr; opacity: 0; transform: translateX(-40px); }
+
+/* 31 · Anticipation → exaggeration — scooter waits, then zooms -------- */
+.fd-idle { animation: fd-idle 1.4s ease-in-out infinite; }
+@keyframes fd-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px) rotate(-3deg); } }
+.fd-zoom { animation: fd-zoom 900ms var(--fx-out) both; }
+@keyframes fd-zoom {
+  0% { transform: none; }
+  25% { transform: translateX(-6px) scale(0.9, 1.08); }
+  55% { transform: translateX(10px) scale(1.25, 0.85); }
+  100% { transform: none; }
+}
+
+/* 35 · Anticipation — hold to scratch off (slow), release snaps back --- */
+.fd-scratch-cover { clip-path: inset(0 0 0 0); transition: clip-path 180ms var(--fx-out); }
+.fd-scratch:active .fd-scratch-cover,
+.fd-scratch:focus-visible .fd-scratch-cover { clip-path: inset(0 0 0 100%); transition: clip-path 900ms linear; }
+
+/* 36 · Pose to pose — one thumb, two poses ---------------------------- */
+.fd-thumb { transform: translateX(calc(var(--d) * 100%)); transition: transform 420ms var(--fx-spring); }
+[dir="rtl"] .fd-thumb { transform: translateX(calc(var(--d) * -100%)); }
+
+/* 37 · Staging on hover — meta row slides to the second line ---------- */
+.fd-meta-a, .fd-meta-b { transition: transform 320ms var(--fx-out), opacity 220ms ease; }
+.fd-meta-b { transform: translateY(100%); opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .fd-tile:hover .fd-meta-a { transform: translateY(-100%); opacity: 0; }
+  .fd-tile:hover .fd-meta-b { transform: none; opacity: 1; }
+}
+.fd-twinkle { animation: fd-twinkle 3s ease-in-out infinite; }
+@keyframes fd-twinkle { 0%, 80%, 100% { transform: none; } 88% { transform: scale(1.3) rotate(20deg); } }
+
+/* 38 · Arcs — the clock hand overshoots like a needle ----------------- */
+.fd-hand { transition: transform 700ms var(--fx-spring); }
+
+/* 40 · Follow-through — produce falls into the crate ------------------ */
+.fd-fall { display: inline-block; animation: fd-land 520ms var(--fx-out) both; animation-delay: calc(var(--i, 0) * 30ms); }
+
+/* 41 · Timing (steps) — the receipt prints like a thermal printer ------ */
+.fd-print { animation: fd-print 1600ms steps(14) both; }
+@keyframes fd-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.fd-total { animation: fd-drop 460ms var(--fx-spring) 1600ms both; }
+.fd-receipt {
+  -webkit-mask: conic-gradient(from 135deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 7px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat;
+  mask: conic-gradient(from 135deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 7px repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat;
+}
+
+/* 44 · Pose to pose — cook-mode steps slide by direction -------------- */
+.fd-step { animation: fd-step-next 420ms var(--fx-out) both; }
+.fd-step[data-dir="prev"] { animation-name: fd-step-prev; }
+@keyframes fd-step-next { from { opacity: 0; transform: translateX(28px); } }
+@keyframes fd-step-prev { from { opacity: 0; transform: translateX(-28px); } }
+.fd-dot { transition: width 380ms var(--fx-spring), background-color 200ms ease; }
+
+/* 45 · Exaggeration — a finished timer rings -------------------------- */
+.fd-ring { animation: fd-ring 1.2s var(--fx-out) infinite; }
+@keyframes fd-ring {
+  0%, 40%, 100% { transform: none; }
+  5% { transform: rotate(-2deg) scale(1.02); }
+  10% { transform: rotate(2deg) scale(1.02); }
+  15% { transform: rotate(-1.5deg); }
+  20% { transform: rotate(1.5deg); }
+  25% { transform: rotate(-0.5deg); }
+}
+
+/* 46 · Arcs — the recipe swings into its day -------------------------- */
+.fd-arc { animation: fd-arc 520ms var(--fx-out) both; transform-origin: 50% 160%; }
+@keyframes fd-arc { from { opacity: 0; transform: rotate(-35deg) translateY(-12px) scale(0.8); } }
+
+/* 47 · Done items sink on a spring ------------------------------------ */
+.fd-sink { transition: transform 520ms var(--fx-spring); }
+
+/* 48 · Secondary action — the oven glow breathes ---------------------- */
+.fd-oven {
+  background: radial-gradient(ellipse at 50% 55%, rgb(255 150 60 / calc(0.1 + var(--p) * 0.25)), transparent 60%);
+  animation: fd-oven 3s ease-in-out infinite;
+  mix-blend-mode: multiply;
+}
+@keyframes fd-oven { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* 50 · Cake tiers ------------------------------------------------------- */
+.fd-tier { animation-delay: calc(var(--i, 0) * 90ms); box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.55), inset 0 -2px 0 rgb(0 0 0 / 0.08); }
+
+/* 51 · Squash & stretch + arcs — scoops thrown onto the cone ---------- */
+.fd-cone {
+  display: block;
+  width: 3.4rem;
+  height: 4.6rem;
+  background: repeating-linear-gradient(45deg, #d99a4e 0 6px, #c4843a 6px 8px), #d99a4e;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.fd-scoop {
+  display: block;
+  width: 3.9rem;
+  height: 3.2rem;
+  margin-bottom: -1.2rem;
+  border-radius: 50% 50% 42% 42%;
+  background: var(--c);
+  box-shadow: inset -4px -5px 0 rgb(0 0 0 / 0.08), 0 1px 0 rgb(0 0 0 / 0.08);
+  animation: fd-scoop 620ms var(--fx-out) both;
+  transform-origin: 50% 100%;
+}
+@keyframes fd-scoop {
+  0% { opacity: 0; transform: translate(70px, -90px) rotate(40deg); }
+  45% { opacity: 1; transform: translate(0, 0) scale(1.25, 0.72); }
+  70% { transform: scale(0.94, 1.08); }
+  100% { transform: none; }
+}
+
+/* 54 · Secondary action — string lights twinkle out of phase ---------- */
+.fd-lights > i {
+  position: absolute;
+  inset-inline-start: var(--x);
+  top: var(--y);
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #fff3c4;
+  box-shadow: 0 0 10px 3px rgb(255 228 150 / 0.8);
+  animation: fd-twinkle-light 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.53s);
+}
+@keyframes fd-twinkle-light { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-steam,
+  .fd-sun,
+  .fd-bubble,
+  .fd-lights,
+  .fd-ice { display: none; }
+  .fd-drift,
+  .fd-chilli,
+  .fd-whisk,
+  .fd-ring,
+  .fd-oven,
+  .fd-twinkle,
+  .fd-idle,
+  .fd-bob,
+  .fd-story,
+  .fd-cup-wave,
+  .fd-swipe svg { animation: none !important; }
+}

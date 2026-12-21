@@ -1,0 +1,277 @@
+/* ---------------------------------------------------------------------------
+ * Lifestyle card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, stagger, stamp, confetti, swing, check,
+ * flicker, steam), fin.css (bob, odometer, hold) and health.css (veils, route
+ * dot, typing, skeleton). Lifestyle is about slow things — a candle, a record,
+ * a Sunday — so most loops here are long and eased, and every block names the
+ * Disney principle it borrows. Everything sits under `.fx-page`; reduced
+ * motion collapses to the final frame.
+ * ------------------------------------------------------------------------- */
+
+/* Light veils for type on photography: the surface token fades over the
+   photo, so the same card reads in both themes. */
+.lf-veil-b { background: linear-gradient(to top, var(--color-background-primary-default) 0%, color-mix(in srgb, var(--color-background-primary-default) 72%, transparent) 38%, transparent 72%); }
+.lf-veil-s { background: linear-gradient(to right, var(--color-background-primary-default) 0%, color-mix(in srgb, var(--color-background-primary-default) 78%, transparent) 38%, transparent 70%); }
+.lf-veil-t { background: linear-gradient(to bottom, color-mix(in srgb, var(--color-background-primary-default) 90%, transparent), transparent 55%); }
+[dir="rtl"] .lf-veil-s { background: linear-gradient(to left, var(--color-background-primary-default) 0%, color-mix(in srgb, var(--color-background-primary-default) 78%, transparent) 38%, transparent 70%); }
+
+/* Squash & stretch + exaggeration — a saved heart lands big and settles. */
+.lf-save[aria-pressed="true"] svg { animation: fx-heart 520ms var(--fx-out); }
+
+/* Containers that move children in container units (bubbles). */
+.lf-cq { container-type: size; }
+
+/* Slow in / out — a hero photo drifts in over twelve seconds and back. */
+.lf-drift { animation: lf-drift 24s var(--fx-in-out) infinite alternate; }
+@keyframes lf-drift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.1) translate3d(-2%, -1%, 0); }
+}
+
+/* Follow-through — a leaf sways after the watering can tips, then settles. */
+.lf-leaf { transform-origin: 50% 100%; }
+.lf-leaf[data-replay] { animation: lf-leaf 1400ms var(--fx-out) 360ms; }
+@keyframes lf-leaf {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(9deg); }
+  42% { transform: rotate(-6deg); }
+  62% { transform: rotate(3deg); }
+  82% { transform: rotate(-1deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Squash & stretch — a drop stretches as it falls and flattens as it lands. */
+.lf-drop { opacity: 0; }
+.lf-drop[data-replay] { animation: lf-drop 520ms cubic-bezier(0.55, 0, 1, 0.45) both; }
+@keyframes lf-drop {
+  0% { opacity: 0; transform: translateY(-30px) scale(0.7, 1.3); }
+  15% { opacity: 1; }
+  80% { opacity: 1; transform: translateY(0) scale(0.8, 1.3); }
+  90% { opacity: 1; transform: translateY(2px) scale(1.6, 0.5); }
+  100% { opacity: 0; transform: translateY(2px) scale(2, 0.2); }
+}
+
+/* Anticipation — the can tips back slightly before it pours. */
+.lf-can { transform-origin: 70% 80%; transition: transform 160ms var(--fx-out); }
+.lf-can[data-replay] { animation: lf-can 700ms var(--fx-out); }
+@keyframes lf-can {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(8deg); }
+  55% { transform: rotate(-28deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Secondary action — bubbles rise in the bath at their own speeds. */
+.lf-bubble {
+  position: absolute;
+  bottom: -1rem;
+  border-radius: 9999px;
+  border: 1.5px solid color-mix(in srgb, var(--color-background-primary-default) 90%, transparent);
+  background: color-mix(in srgb, var(--color-background-primary-default) 30%, transparent);
+  animation: lf-bubble var(--d, 6s) var(--fx-in-out) infinite;
+  animation-delay: calc(var(--i, 0) * -1.1s);
+}
+@keyframes lf-bubble {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(var(--sway, 10px), -45cqh) scale(1); }
+  100% { transform: translate(0, -95cqh) scale(1.1); opacity: 0; }
+}
+
+/* Arcs — the plane flies a curved path, never a straight line. */
+.lf-plane { offset-rotate: auto; offset-distance: 0%; }
+[data-play] .lf-plane { animation: lf-path 4.2s var(--fx-in-out) 500ms infinite; }
+@keyframes lf-path {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  85% { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Secondary action — the sun turns slowly, clouds drift at different rates. */
+.lf-sun-rays { animation: lf-spin 22s linear infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes lf-spin { to { transform: rotate(360deg); } }
+.lf-cloud { animation: lf-cloud var(--d, 9s) var(--fx-in-out) infinite alternate; }
+@keyframes lf-cloud { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+
+/* Squash & stretch — a map pin drops, squashes on impact, stands up. */
+.lf-pin { opacity: 0; transform-origin: 50% 100%; }
+[data-play] .lf-pin { animation: lf-pin 620ms var(--fx-out) both; animation-delay: calc(var(--i, 0) * 140ms + 300ms); }
+@keyframes lf-pin {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.8, 1.2); }
+  55% { opacity: 1; transform: translateY(0) scale(1.3, 0.7); }
+  75% { transform: translateY(-4px) scale(0.92, 1.08); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Squash & stretch + timing — the sneaker floats; its shadow grows as it lands. */
+.lf-float { animation: lf-float 3.2s var(--fx-in-out) infinite; }
+.lf-shadow { animation: lf-shadow 3.2s var(--fx-in-out) infinite; }
+@keyframes lf-float {
+  0%, 100% { transform: translateY(0) rotate(-14deg); }
+  50% { transform: translateY(-14px) rotate(-10deg); }
+}
+@keyframes lf-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.55; }
+  50% { transform: scaleX(0.72); opacity: 0.28; }
+}
+
+/* Secondary action — perfume mist that drifts and thins out. */
+.lf-mist > i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-background-primary-default) 85%, transparent);
+  opacity: 0;
+}
+[data-play] .lf-mist > i { animation: lf-mist 3.4s var(--fx-out) infinite; animation-delay: calc(var(--i, 0) * 280ms); }
+@keyframes lf-mist {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--dx, 40px), var(--dy, -30px)) scale(1.6); }
+}
+
+/* Appeal — sparkles twinkle off-beat, a star scales and turns. */
+.lf-sparkle { animation: lf-sparkle 2.4s var(--fx-in-out) infinite; animation-delay: calc(var(--i, 0) * -0.7s); transform-origin: center; }
+@keyframes lf-sparkle {
+  0%, 100% { transform: scale(0) rotate(0); opacity: 0; }
+  45% { transform: scale(1) rotate(90deg); opacity: 1; }
+  70% { transform: scale(0.3) rotate(140deg); opacity: 0.4; }
+}
+
+/* Timing — a word carousel holds, then rolls up quickly. */
+.lf-words { animation: lf-words 9s var(--fx-in-out) infinite; }
+@keyframes lf-words {
+  0%, 28% { transform: translateY(0); }
+  33%, 61% { transform: translateY(-1lh); }
+  66%, 94% { transform: translateY(-2lh); }
+  100% { transform: translateY(-3lh); }
+}
+
+/* Anticipation — the box lid dips before it lifts on hover. */
+.lf-lid { transform-origin: 0% 100%; transition: transform 520ms var(--fx-spring); }
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .lf-lid { animation: lf-lid 700ms var(--fx-out) forwards; }
+  .fx-card:hover .lf-gift > * { transform: translateY(-18px); }
+}
+.lf-gift > * { transition: transform 600ms var(--fx-spring) 220ms; }
+@keyframes lf-lid {
+  0% { transform: rotate(0) translateY(0); }
+  25% { transform: rotate(0) translateY(3px); }
+  100% { transform: rotate(-24deg) translateY(-14px); }
+}
+
+/* Slow in / out — the record spins up, the tonearm swings in. */
+.lf-record { animation: lf-spin 1.8s linear infinite; animation-play-state: paused; }
+.lf-record[data-on="true"] { animation-play-state: running; }
+.lf-arm { transform-origin: 85% 12%; transform: rotate(-26deg); transition: transform 900ms var(--fx-in-out); }
+.lf-arm[data-on="true"] { transform: rotate(0); }
+
+/* Secondary action — a wheel or a pottery wheel spins under the main action. */
+.lf-wheel { animation: lf-spin var(--d, 2.4s) linear infinite; transform-box: fill-box; transform-origin: center; }
+
+/* Timing — paw prints appear one by one, left-right, like steps. */
+.lf-paw { opacity: 0; }
+[data-play] .lf-paw { animation: lf-paw 3.6s ease infinite; animation-delay: calc(var(--i, 0) * 300ms); }
+@keyframes lf-paw {
+  0% { opacity: 0; transform: scale(0.6); }
+  8% { opacity: 1; transform: scale(1.1); }
+  14% { transform: scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Overlapping action — every letter of a word hops a beat after the last. */
+.lf-letters > span { display: inline-block; }
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .lf-letters > span { animation: fx-hop 620ms var(--fx-in-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+}
+
+/* Timing — story progress segments fill linearly (clock time never eases). */
+.lf-seg-fill { transform-origin: 0 50%; transform: scaleX(0); }
+.lf-seg-fill[data-state="done"] { transform: scaleX(1); }
+.lf-seg-fill[data-state="live"] { animation: lf-seg var(--dur, 4s) linear forwards; }
+@keyframes lf-seg { to { transform: scaleX(1); } }
+[dir="rtl"] .lf-seg-fill { transform-origin: 100% 50%; }
+
+/* Squash & stretch — the empty-state sun bounces and squashes on the line. */
+.lf-bounce { animation: lf-bounce 1.6s infinite; transform-origin: 50% 100%; }
+@keyframes lf-bounce {
+  0%, 100% { transform: translateY(0) scale(1.18, 0.82); animation-timing-function: var(--fx-out); }
+  12% { transform: translateY(-4px) scale(0.9, 1.12); }
+  50% { transform: translateY(-34px) scale(1, 1); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  92% { transform: translateY(-2px) scale(0.95, 1.06); }
+}
+.lf-bounce-shadow { animation: lf-bounce-shadow 1.6s infinite; }
+@keyframes lf-bounce-shadow {
+  0%, 100% { transform: scaleX(1.1); opacity: 0.6; animation-timing-function: var(--fx-out); }
+  50% { transform: scaleX(0.6); opacity: 0.25; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+}
+
+/* Secondary action — a pour-over drip and a slow fill line. */
+.lf-drip { animation: lf-drip 1.2s cubic-bezier(0.55, 0, 1, 0.45) infinite; }
+@keyframes lf-drip {
+  0% { transform: translateY(0) scale(0.8, 1); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(26px) scale(0.6, 1.4); opacity: 0; }
+}
+
+/* Exaggeration — the postcard stamp lands, the postmark rolls over it. */
+.lf-postmark { stroke-dasharray: 220; stroke-dashoffset: 220; }
+[data-flipped="true"] .lf-postmark { animation: lf-postmark 900ms var(--fx-out) 520ms forwards; }
+@keyframes lf-postmark { to { stroke-dashoffset: 0; } }
+
+/* Slow in / out — the dimmer cross-fades warmth over the photo. */
+.lf-warmth { transition: opacity 700ms var(--fx-in-out); mix-blend-mode: multiply; }
+
+/* Follow-through — clock second hand ticks and overshoots a hair. */
+.lf-hand { transform-origin: 50% 100%; transition: transform 380ms var(--fx-spring); }
+
+/* Arcs — polaroids fan out from the bottom on hover. */
+.lf-fan > * { transform-origin: 50% 120%; transition: transform 520ms var(--fx-spring); transition-delay: calc(var(--i, 0) * 40ms); }
+.lf-fan > * { transform: rotate(calc(var(--r, 0) * 0.35deg)); }
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .lf-fan > * { transform: rotate(calc(var(--r, 0) * 1deg)) translateY(-6px); }
+}
+
+/* Squash & stretch — a stem or chip pops in with a boing on add. */
+.lf-boing { animation: fx-boing 520ms var(--fx-out); }
+
+/* Exaggeration — confetti hearts for a follow. */
+.lf-heart-pop { animation: lf-heart-pop 700ms var(--fx-out) forwards; }
+@keyframes lf-heart-pop {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.4); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 0), -46px) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lf-drift,
+  .lf-bubble,
+  .lf-plane,
+  .lf-sun-rays,
+  .lf-cloud,
+  .lf-float,
+  .lf-shadow,
+  .lf-mist > i,
+  .lf-sparkle,
+  .lf-words,
+  .lf-record,
+  .lf-wheel,
+  .lf-paw,
+  .lf-bounce,
+  .lf-bounce-shadow,
+  .lf-drip,
+  .lf-heart-pop,
+  .lf-seg-fill { animation: none !important; }
+  .lf-pin,
+  .lf-paw { opacity: 1; }
+  .lf-postmark { stroke-dashoffset: 0; }
+  .lf-seg-fill[data-state="live"] { transform: scaleX(0.5); }
+  .lf-arm,
+  .lf-fan > *,
+  .lf-lid,
+  .lf-warmth { transition: none !important; }
+}

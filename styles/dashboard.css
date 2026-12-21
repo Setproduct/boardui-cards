@@ -1,0 +1,228 @@
+/* ---------------------------------------------------------------------------
+ * Dashboard family — 109 cards
+ *
+ * Dashboards are looked at all day, so motion here is short and earns its
+ * place. Each rule names the Disney principle it borrows:
+ *
+ *   squash & stretch  — a value lands and the dot/tile squashes (db-land)
+ *   anticipation      — a needle dips back before it sweeps (db-needle)
+ *   staging           — one figure animates at a time; the rest stays still
+ *   follow-through    — bars and needles overshoot, then settle (fx-spring)
+ *   slow in / out     — everything eases; linear only for clocks and flows
+ *   arcs              — orbit dots, radial sweeps, the referral tree
+ *   secondary action  — live pulses and flowing dashes under the main number
+ *   timing            — 160–320ms for feedback, 600–1400ms for data reveals
+ *   exaggeration      — the incident shake, the "Won" stamp, the trophy
+ *
+ * Everything keys off `[data-play]` from FxCard, so nothing moves off-screen.
+ * Reduced motion: fx.css already collapses every animation inside `.fx-page`.
+ * ------------------------------------------------------------------------- */
+
+/* Live dot: secondary action that never competes with the number. */
+.db-live {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+.db-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: db-ping 1.8s var(--fx-out) infinite;
+}
+@keyframes db-ping {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+/* Squash & stretch: a value lands. Re-trigger by changing the React key. */
+.db-land { animation: db-land 460ms var(--fx-out); transform-origin: 50% 100%; }
+@keyframes db-land {
+  0% { transform: translateY(-6px) scale(0.96, 1.06); opacity: 0.4; }
+  45% { transform: translateY(0) scale(1.08, 0.92); opacity: 1; }
+  70% { transform: scale(0.98, 1.03); }
+  100% { transform: none; }
+}
+
+/* Anticipation + follow-through: a gauge needle dips back, sweeps past, settles. */
+.db-needle {
+  transform-origin: var(--ox, 50%) var(--oy, 100%);
+  transform: rotate(var(--from, -90deg));
+}
+[data-play] .db-needle {
+  transition: transform 1500ms cubic-bezier(0.34, 1.4, 0.5, 1) 250ms;
+  transform: rotate(var(--deg, 0deg));
+}
+/* Interactive needles skip the reveal delay. */
+.db-needle[data-live] { transition-delay: 0ms !important; }
+
+/* Pop-in for dots, bubbles and cells (squash & stretch). */
+.db-pop { opacity: 0; transform: scale(0); }
+[data-play] .db-pop {
+  animation: db-pop 520ms var(--fx-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--step, 30ms) + 200ms);
+}
+@keyframes db-pop {
+  0% { opacity: 0; transform: scale(0); }
+  60% { opacity: 1; transform: scale(1.18, 0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+/* SVG needs its box set, or `scale` pivots on the viewBox origin. */
+svg .db-pop { transform-box: fill-box; transform-origin: center; }
+
+/* Cells fade in diagonally (overlapping action) — heatmaps, cohorts, waffles. */
+.db-cell { opacity: 0; }
+[data-play] .db-cell {
+  animation: db-cell 420ms var(--fx-out) both;
+  animation-delay: calc(var(--i, 0) * var(--step, 14ms) + 150ms);
+}
+@keyframes db-cell {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Secondary action: dashes flow along a path (sankey, pipes, network). */
+.db-flow {
+  stroke-dasharray: 4 10;
+  animation: db-flow 1.4s linear infinite;
+}
+@keyframes db-flow { to { stroke-dashoffset: -28; } }
+
+/* Exaggeration: one hard shake, then still. */
+[data-play] .db-shake { animation: db-shake 640ms var(--fx-out) 700ms both; }
+.db-shake[data-replay] { animation: db-shake 640ms var(--fx-out) both; }
+@keyframes db-shake {
+  0%, 100% { transform: none; }
+  15% { transform: translateX(-7px) rotate(-2deg); }
+  30% { transform: translateX(6px) rotate(1.5deg); }
+  45% { transform: translateX(-4px) rotate(-1deg); }
+  60% { transform: translateX(3px); }
+  75% { transform: translateX(-1px); }
+}
+
+/* Arcs: radar sweep and spinning turbines. */
+.db-spin { animation: db-spin var(--dur, 6s) linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes db-spin { to { transform: rotate(360deg); } }
+
+/* Slow in / out: liquid that fills, with a lazy surface wave (secondary). */
+.db-liquid {
+  transform: translateY(100%);
+  transition: transform 1600ms var(--fx-in-out) 200ms;
+}
+[data-play] .db-liquid { transform: translateY(var(--empty, 40%)); }
+.db-wave {
+  animation: db-wave 3.2s ease-in-out infinite alternate;
+}
+@keyframes db-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Arc reveal: radial bars and pie slices grow outward from the centre. */
+.db-grow { transform-box: fill-box; transform-origin: var(--o, center bottom); transform: scale(0); }
+[data-play] .db-grow {
+  animation: db-grow 820ms var(--fx-spring) both;
+  animation-delay: calc(var(--i, 0) * var(--step, 40ms) + 200ms);
+}
+@keyframes db-grow { to { transform: scale(1); } }
+
+/* A feed item enters from the top and pushes the others down. */
+.db-feed-in { animation: db-feed-in 520ms var(--fx-spring) both; }
+@keyframes db-feed-in {
+  from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Rank change: rows travel to their new slot (slow in/out) and squash as they land. */
+.db-rank { transition: transform 700ms var(--fx-in-out); }
+
+/* Skeleton shimmer — loading, not decoration. */
+.db-skel {
+  background: linear-gradient(
+    90deg,
+    var(--color-background-secondary-default) 30%,
+    var(--color-background-tertiary-default) 50%,
+    var(--color-background-secondary-default) 70%
+  ) 0 0 / 300% 100%;
+  animation: db-skel 1.4s ease-in-out infinite;
+}
+@keyframes db-skel { to { background-position: -150% 0; } }
+
+/* Hover tilt: anticipation for "open this". */
+@media (hover: hover) and (pointer: fine) {
+  .db-tilt { transition: transform 420ms var(--fx-spring); }
+  .db-tilt-host:hover .db-tilt { transform: translateY(-6px) rotate(-4deg) scale(1.04); }
+  .db-nudge { transition: transform 300ms var(--fx-spring); }
+  .db-nudge-host:hover .db-nudge { transform: translate(3px, -3px); }
+}
+
+/* Breathe: an idle loop for the one hero element, never more than one per card. */
+.db-breathe { animation: db-breathe 4s ease-in-out infinite; }
+@keyframes db-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+/* Bob: secondary action that lags a beat (orbiting badges, floaters). */
+.db-bob { animation: db-bob 3s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -700ms); }
+@keyframes db-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Scrolling live chart: the polyline slides left one step per tick. */
+.db-scroll { transition: transform 900ms linear; }
+
+/* Balance beam (LTV:CAC) — follow-through on a pivot. */
+.db-beam {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  transform: rotate(0deg);
+}
+[data-play] .db-beam {
+  transition: transform 1600ms cubic-bezier(0.34, 1.5, 0.5, 1) 400ms;
+  transform: rotate(var(--deg, -8deg));
+}
+
+/* Lock wiggle on press (anticipation before "no"). */
+.db-wiggle[data-on="true"] { animation: fx-wiggle 600ms var(--fx-out); }
+
+/* Trophy: exaggerated arrival — drops in from above, squashes, stands. */
+[data-play] .db-drop { animation: db-drop 900ms var(--fx-out) 300ms both; transform-origin: 50% 100%; }
+@keyframes db-drop {
+  0% { opacity: 0; transform: translateY(-60px) scale(0.9, 1.15); }
+  50% { opacity: 1; transform: translateY(0) scale(1.2, 0.8); }
+  70% { transform: translateY(-8px) scale(0.95, 1.06); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Typed text (AI insight). Width animates in `ch`; steps make it read as typing. */
+.db-type { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 0; vertical-align: bottom; }
+[data-play] .db-type { animation: db-type var(--t, 2s) steps(var(--n, 40)) 400ms both; }
+@keyframes db-type { to { max-width: calc(var(--n, 40) * 1ch); } }
+
+/* Tiny marquee for the ticker strip. */
+.db-ticker { animation: fx-marquee 30s linear infinite; }
+
+/* Photo wash in dark mode: the bright photos would glare against dark cards,
+   so they are dimmed a touch. Light mode shows them untouched. */
+:root.dark .db-photo-dim .fx-photo { filter: brightness(0.82) saturate(0.95); }
+
+/* Chips that sit on bright, high-key photos: a smoked glass keeps white
+   text readable without darkening the whole picture with a scrim. */
+.db-chip {
+  background: rgb(15 23 42 / 0.38);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+}
+
+/* Signups area: fades in to a half-transparent fill, so the dashed pace line
+   under it stays readable instead of being covered by a solid shape. */
+[data-play] .db-area-soft { animation: db-area-soft 400ms ease 1300ms both; }
+@keyframes db-area-soft { to { opacity: 0.5; } }

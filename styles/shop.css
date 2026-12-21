@@ -1,0 +1,1248 @@
+/* ---------------------------------------------------------------------------
+ * Storefront card layer — ten ecommerce card formats, one token set.
+ *
+ * Every colour is a var(--color-*) semantic token, so the whole layer flips in
+ * dark mode without a single `dark:` override. Product cut-outs are alpha
+ * transparent, which is why the media well is a token surface rather than a
+ * hard-coded white box: the same PNG sits on white in light and on
+ * background/secondary in dark.
+ *
+ * Numbers:
+ *   264px  minimum width of a gallery tile (below it the price row wraps)
+ *   208px  minimum width of a shelf tile (name clamps to one line)
+ *   560px  container width where a wide row card keeps its 96px thumb
+ *   640px  container width where a feature card spans two tracks
+ * --------------------------------------------------------------------------- */
+
+.shop-scope {
+  --shop-radius: 1.5rem;
+  --shop-radius-sm: 1.25rem;
+  --shop-pad: 0.875rem;
+  --shop-gap: 1.25rem;
+  --shop-min: 16.5rem;
+  --shop-media-pad: 6%;
+  --shop-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --shop-ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+
+  container-type: inline-size;
+}
+
+/* --- Grids --------------------------------------------------------------- */
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--shop-min), 100%), 1fr));
+  gap: var(--shop-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shop-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.shop-grid--tight {
+  --shop-min: 14rem;
+  --shop-gap: 0.875rem;
+}
+
+.shop-grid--wide {
+  --shop-min: 20rem;
+  --shop-gap: 1.5rem;
+}
+
+/* A feature card only spans two tracks once two tracks actually fit. */
+@container (min-width: 40rem) {
+  .shop-span-2 {
+    grid-column: span 2;
+  }
+}
+
+/* Horizontal rail. The cut-off next tile is the affordance that says "more". */
+.shop-shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 70%;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0.25rem 0 1rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.shop-shelf > li {
+  display: flex;
+  scroll-snap-align: start;
+}
+
+@container (min-width: 34rem) {
+  .shop-shelf {
+    grid-auto-columns: 13rem;
+  }
+}
+
+@container (min-width: 52rem) {
+  .shop-shelf {
+    grid-auto-columns: 14.5rem;
+  }
+}
+
+/* --- Base card ----------------------------------------------------------- */
+
+.shop-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: var(--shop-pad);
+  border: 1px solid var(--color-border-button-default);
+  border-radius: var(--shop-radius);
+  background: var(--color-background-primary-default);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 280ms var(--shop-ease),
+    box-shadow 280ms ease,
+    border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shop-card[data-interactive="true"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-border-button-hover);
+  }
+}
+
+/* --- Media well --------------------------------------------------------- */
+
+.shop-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: max(0.75rem, calc(var(--shop-radius) - var(--shop-pad)));
+  background: var(--color-background-secondary-default);
+}
+
+/* Tints are a whisper, not a plate: at 30% the pastel reads as a sticker behind
+   the product, at 18% it reads as a tinted room light. Past that, white wins. */
+.shop-media[data-tone="warm"] {
+  background: color-mix(in oklab, var(--color-status-yellow-background) 22%, var(--color-background-secondary-default));
+}
+
+.shop-media[data-tone="cool"] {
+  background: color-mix(in oklab, var(--color-status-cyan-background) 22%, var(--color-background-secondary-default));
+}
+
+.shop-media[data-tone="sage"] {
+  background: color-mix(in oklab, var(--color-status-lime-background) 22%, var(--color-background-secondary-default));
+}
+
+.shop-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--shop-media-pad);
+  transition: transform 420ms var(--shop-ease);
+}
+
+/* The cut-outs carry their own studio margin, which is right at 260px and far
+   too much at 52px: a 96px thumb would show a product the size of a stamp. The
+   small wells scale the object up instead of re-cropping the source. */
+.shop-row__media img {
+  padding: 0;
+  transform: scale(1.45);
+}
+
+.shop-compare__thumb img {
+  padding: 0;
+  transform: scale(1.85);
+}
+
+.shop-quote__product img {
+  padding: 0;
+  transform: scale(1.25);
+}
+
+.shop-feature__media img {
+  padding: 2%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shop-card:hover .shop-media img {
+    transform: scale(1.035);
+  }
+}
+
+.shop-media--cover img {
+  object-fit: cover;
+  padding: 0;
+}
+
+.shop-media--tall {
+  aspect-ratio: 4 / 5;
+}
+
+.shop-media--wide {
+  aspect-ratio: 16 / 10;
+}
+
+/* Floating controls sit above the stretched link layer. */
+.shop-media__top {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline: 0.5rem;
+  z-index: 12;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.shop-media__top > * {
+  pointer-events: auto;
+}
+
+.shop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.5rem;
+  padding-inline: 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--color-background-primary-default);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.shop-pill--sale {
+  background: var(--color-status-rose-background);
+  color: var(--color-status-rose-text);
+}
+
+.shop-pill--new {
+  background: var(--color-accent-500);
+  color: var(--color-text-white);
+}
+
+/* Glass control: a 36px disc that keeps its own hit area and its own click. */
+.shop-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-border-button-default) 70%, transparent);
+  background: color-mix(in oklab, var(--color-background-primary-default) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  color: var(--color-foreground-icon-primary);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms var(--shop-ease);
+}
+
+.shop-icon-btn:hover {
+  background: var(--color-background-primary-default);
+}
+
+.shop-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.shop-icon-btn[aria-pressed="true"] {
+  color: var(--color-status-rose-text);
+  background: var(--color-status-rose-background);
+  border-color: transparent;
+}
+
+.shop-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-background-primary-default), 0 0 0 4px var(--color-border-focus-ring);
+}
+
+/* Quick add, revealed over the media. Never hidden on touch: there is no
+   hover there, and a control that only exists on hover does not exist. */
+.shop-media__quick {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 12;
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shop-media__quick {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 180ms var(--shop-ease),
+      transform 180ms var(--shop-ease);
+  }
+
+  .shop-card:hover .shop-media__quick,
+  .shop-card:focus-within .shop-media__quick {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Text stack --------------------------------------------------------- */
+
+.shop-stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  padding-block: 0.75rem 0;
+}
+
+.shop-eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.shop-name {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  /* Two lines reserved: prices land on one baseline across a row. */
+  min-height: 2lh;
+  text-wrap: pretty;
+}
+
+.shop-name--single {
+  min-height: auto;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+.shop-link {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+/* Stretched hit area: the anchor names the card, the pseudo-element makes the
+   whole tile clickable. */
+.shop-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+}
+
+.shop-card:has(.shop-link:focus-visible) {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: 2px;
+}
+
+.shop-link:focus-visible {
+  outline: none;
+}
+
+.shop-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--color-text-tertiary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* --- Price -------------------------------------------------------------- */
+
+.shop-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.shop-price {
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-price--lg {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.shop-price--strike {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+.shop-rating b {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Swatches ----------------------------------------------------------- */
+
+.shop-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.shop-swatch {
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--swatch);
+  cursor: pointer;
+  transition: box-shadow 160ms ease, transform 160ms var(--shop-ease);
+}
+
+.shop-swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--color-background-primary-default),
+    0 0 0 3.5px var(--color-text-primary);
+}
+
+.shop-swatch:active {
+  transform: scale(0.92);
+}
+
+.shop-swatch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-background-primary-default), 0 0 0 4px var(--color-border-focus-ring);
+}
+
+/* --- Rows, dividers, footers -------------------------------------------- */
+
+.shop-divider {
+  height: 1px;
+  margin: 0.75rem 0;
+  background: var(--color-separator-border);
+  border: 0;
+}
+
+.shop-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-separator-border);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-text-tertiary);
+}
+
+.shop-footer--plain {
+  border-top: 0;
+  margin-top: 0.5rem;
+  padding-top: 0;
+}
+
+/* Everything interactive that must stay above the stretched link. */
+.shop-above {
+  position: relative;
+  z-index: 10;
+}
+
+/* --- 1. Gallery tile --------------------------------------------------- */
+
+.shop-tile__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  padding-top: 0.75rem;
+}
+
+/* --- 2. Shelf tile ----------------------------------------------------- */
+
+.shop-card--shelf {
+  --shop-pad: 0.625rem;
+  --shop-radius: var(--shop-radius-sm);
+  --shop-media-pad: 8%;
+}
+
+.shop-card--shelf .shop-name {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  min-height: 1.25rem;
+}
+
+.shop-card--shelf .shop-price {
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}
+
+/* --- 3. Row card (search results, cart) -------------------------------- */
+
+.shop-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@container (min-width: 35rem) {
+  .shop-row {
+    grid-template-columns: 6rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+.shop-row__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: max(0.5rem, calc(var(--shop-radius) - var(--shop-pad)));
+  background: var(--color-background-secondary-default);
+}
+
+.shop-row__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4%;
+}
+
+@container (min-width: 35rem) {
+  .shop-row__media {
+    width: 6rem;
+    aspect-ratio: 1;
+  }
+}
+
+/* --- 4. Feature card --------------------------------------------------- */
+
+.shop-feature {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+@container (min-width: 30rem) {
+  .shop-feature {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .shop-feature__media {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.shop-feature__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  border-radius: max(0.75rem, calc(var(--shop-radius) - var(--shop-pad)));
+  background: var(--color-background-secondary-default);
+}
+
+.shop-feature__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5%;
+}
+
+.shop-feature__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.shop-feature__title {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+  text-wrap: balance;
+}
+
+.shop-spec-list {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shop-spec-list > li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.3125rem;
+  border-bottom: 1px dashed var(--color-separator-border);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+.shop-spec-list > li:last-child {
+  border-bottom: 0;
+}
+
+.shop-spec-list dt,
+.shop-spec-list .shop-spec-key {
+  color: var(--color-text-tertiary);
+}
+
+.shop-spec-list dd,
+.shop-spec-list .shop-spec-value {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  text-align: end;
+}
+
+/* --- 5. Bundle --------------------------------------------------------- */
+
+.shop-bundle__stack {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: max(0.75rem, calc(var(--shop-radius) - var(--shop-pad)));
+  background: var(--color-background-secondary-default);
+  overflow: hidden;
+}
+
+/* Three panels overlap on purpose, so the width has to be chosen from the
+   usable span: 3 × 46% with 6/27/48% offsets fills 94% and still reads as a
+   fan. At 52% the third panel hangs 6% past the stack and gets clipped. */
+.shop-bundle__item {
+  position: absolute;
+  inset-block: 10%;
+  width: 46%;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--color-background-primary-default);
+  border: 1px solid var(--color-border-button-default);
+  transition: transform 320ms var(--shop-ease);
+}
+
+.shop-bundle__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.shop-bundle__item:nth-child(1) {
+  inset-inline-start: 4%;
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+
+.shop-bundle__item:nth-child(2) {
+  inset-inline-start: 27%;
+  transform: rotate(0deg);
+  z-index: 2;
+}
+
+.shop-bundle__item:nth-child(3) {
+  inset-inline-start: 50%;
+  transform: rotate(5deg);
+  z-index: 3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shop-card:hover .shop-bundle__item:nth-child(1) {
+    transform: rotate(-7deg) translateX(-4%);
+  }
+
+  .shop-card:hover .shop-bundle__item:nth-child(3) {
+    transform: rotate(7deg) translateX(4%);
+  }
+}
+
+.shop-bundle__parts {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--color-text-secondary);
+}
+
+.shop-bundle__parts li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.shop-bundle__parts::before {
+  content: none;
+}
+
+/* --- 6. Variant / quick buy -------------------------------------------- */
+
+.shop-variants__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.shop-qty {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 0.625rem;
+  background: var(--color-background-primary-default);
+  overflow: hidden;
+}
+
+.shop-qty button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-foreground-icon-secondary);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.shop-qty button:hover:not(:disabled) {
+  background: var(--color-background-secondary-default);
+  color: var(--color-text-primary);
+}
+
+.shop-qty button:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.shop-qty output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- 7. Deal / countdown ---------------------------------------------- */
+
+.shop-card--deal {
+  border-color: color-mix(in oklab, var(--color-status-rose-text) 22%, var(--color-border-button-default));
+}
+
+.shop-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-countdown__digits {
+  display: inline-flex;
+  gap: 0.1875rem;
+}
+
+.shop-countdown__unit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.0625rem;
+  padding: 0.125rem 0.3125rem;
+  border-radius: 0.375rem;
+  background: var(--color-background-secondary-default);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.shop-countdown__unit small {
+  font-size: 0.625rem;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+}
+
+.shop-meter {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-background-tertiary-default);
+  overflow: hidden;
+}
+
+.shop-meter__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-status-rose-text);
+  transition: width 420ms var(--shop-ease-move);
+}
+
+.shop-meter-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- 8. Drop / pre-order ---------------------------------------------- */
+
+.shop-drop {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--shop-radius);
+  background: var(--color-neutral-925);
+  color: var(--color-text-white);
+  padding: 0;
+}
+
+.shop-drop__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 13;
+  padding: 6%;
+}
+
+.shop-drop__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--color-neutral-925) 4%,
+    color-mix(in oklab, var(--color-neutral-925) 55%, transparent) 46%,
+    transparent 82%
+  );
+  pointer-events: none;
+}
+
+.shop-drop__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.45));
+}
+
+.shop-drop__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+  margin-top: -2.5rem;
+}
+
+.shop-drop__title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-text-white);
+}
+
+.shop-drop__caption {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: color-mix(in oklab, var(--color-text-white) 68%, transparent);
+}
+
+.shop-drop__form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* The one place the dark card overrides a field: the input sits on ink, so its
+   shell reads from the white text at low alpha rather than a token surface. */
+.shop-drop__form input {
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.625rem;
+  border: 1px solid color-mix(in oklab, var(--color-text-white) 22%, transparent);
+  background: color-mix(in oklab, var(--color-text-white) 8%, transparent);
+  color: var(--color-text-white);
+  font-size: 0.8125rem;
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.shop-drop__form input::placeholder {
+  color: color-mix(in oklab, var(--color-text-white) 45%, transparent);
+}
+
+.shop-drop__form input:focus-visible {
+  border-color: var(--color-text-white);
+  background: color-mix(in oklab, var(--color-text-white) 14%, transparent);
+}
+
+.shop-drop__count {
+  display: flex;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-drop__count > span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2.75rem;
+  padding: 0.375rem 0.25rem;
+  border-radius: 0.625rem;
+  background: color-mix(in oklab, var(--color-text-white) 10%, transparent);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--color-text-white);
+}
+
+.shop-drop__count small {
+  margin-top: 0.0625rem;
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-text-white) 52%, transparent);
+}
+
+/* --- 9. Compare / spec picker ----------------------------------------- */
+
+.shop-card--compare {
+  background: var(--color-background-secondary-default);
+}
+
+.shop-compare__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.shop-compare__thumb {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--color-background-primary-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5%;
+}
+
+.shop-compare__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.shop-compare__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.shop-compare__cell {
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  background: var(--color-background-primary-default);
+  border: 1px solid var(--color-border-button-default);
+}
+
+.shop-compare__cell dt {
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.shop-compare__cell dd {
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.shop-compare__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-status-lime-text);
+}
+
+/* --- 10. Review / social proof ---------------------------------------- */
+
+.shop-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.shop-quote__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  color: var(--color-status-yellow-text);
+}
+
+.shop-quote__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  color: var(--color-text-primary);
+  text-wrap: pretty;
+}
+
+.shop-quote__text::before {
+  content: "“";
+}
+
+.shop-quote__text::after {
+  content: "”";
+}
+
+.shop-quote__who {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.shop-quote__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--color-accent-100);
+  color: var(--color-accent-800);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.dark .shop-quote__avatar {
+  background: var(--color-accent-900);
+  color: var(--color-accent-200);
+}
+
+.shop-quote__product {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  margin-top: 0.75rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--color-background-secondary-default);
+}
+
+.shop-quote__product img {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* --- Reduced motion --------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-card,
+  .shop-media img,
+  .shop-bundle__item,
+  .shop-media__quick,
+  .shop-icon-btn,
+  .shop-swatch {
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .shop-card[data-interactive="true"]:hover,
+  .shop-card:hover .shop-media img,
+  .shop-card:hover .shop-bundle__item:nth-child(1),
+  .shop-card:hover .shop-bundle__item:nth-child(3),
+  .shop-icon-btn:active,
+  .shop-swatch:active {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Page chrome for the storefront lab. Not part of the card layer.
+ * --------------------------------------------------------------------------- */
+
+.shop-page {
+  min-height: 100vh;
+  background: var(--color-background-full);
+}
+
+.shop-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in oklab, var(--color-background-full) 86%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--color-border-button-default);
+}
+
+.shop-section {
+  padding-block: 2.75rem;
+}
+
+.shop-section + .shop-section {
+  border-top: 1px solid var(--color-border-button-default);
+}
+
+.shop-section__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.375rem;
+  border-radius: 999px;
+  background: var(--color-background-secondary-default);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-section__title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.shop-section__note {
+  margin: 0.25rem 0 1.5rem;
+  max-width: 64ch;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  color: var(--color-text-tertiary);
+}
+
+.shop-note-code {
+  padding: 0.0625rem 0.3125rem;
+  border-radius: 0.3125rem;
+  background: var(--color-background-secondary-default);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.shop-sticky-cart {
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--color-background-primary-default);
+  box-shadow: var(--shadow-lg);
+  animation: shop-cart-in 320ms var(--shop-ease) both;
+}
+
+@keyframes shop-cart-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-sticky-cart {
+    animation: none;
+  }
+}

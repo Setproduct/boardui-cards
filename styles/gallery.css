@@ -1,0 +1,537 @@
+/* ---------------------------------------------------------------------------
+ * Gallery chrome — the frame every card category page shares.
+ *
+ * Two sticky layers: a top bar that never moves, and a category rail below it
+ * that scrolls on its own only when the list outgrows the viewport. Both are
+ * `sticky` rather than `fixed`, so the document keeps one scroll axis and a
+ * phone does not lose a third of the screen to a header.
+ *
+ * Every colour is a semantic token: the frame is identical in light and dark
+ * without a `dark:` override.
+ * --------------------------------------------------------------------------- */
+
+.gallery-shell {
+  --gallery-topbar-h: 3.25rem;
+  --gallery-rail-w: 16.25rem;
+
+  --gallery-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  min-height: 100vh;
+  background: var(--color-background-full);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-card--link {
+    transition: border-color 160ms ease;
+  }
+}
+
+@media (min-width: 640px) {
+  .gallery-shell {
+    --gallery-topbar-h: 3.5rem;
+  }
+}
+
+/* --- Top bar ------------------------------------------------------------- */
+
+.gallery-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in oklab, var(--color-background-full) 82%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid var(--color-border-button-default);
+}
+
+/* The blur needs a backdrop root that is not itself translucent; painting an
+   opaque layer under the translucent one would defeat it. Instead the bar keeps
+   a solid fallback for browsers without backdrop-filter. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .gallery-topbar {
+    background: var(--color-background-full);
+  }
+}
+
+.gallery-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: var(--gallery-topbar-h);
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .gallery-topbar__inner {
+    padding-inline: 1.25rem;
+  }
+}
+
+.gallery-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  border-radius: 0.75rem;
+  outline: none;
+  text-decoration: none;
+  color: inherit;
+}
+
+.gallery-brand:focus-visible {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: 3px;
+}
+
+/* A card glyph rather than a logo: the product is a set of cards, and a
+   literal picture of one is cheaper to read than an abstract mark. */
+.gallery-brand__mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(
+    to bottom,
+    var(--color-accent-500),
+    var(--color-accent-600)
+  );
+  box-shadow: var(--shadow-xs), inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+.gallery-brand__mark-inner {
+  display: block;
+  width: 0.8125rem;
+  height: 0.9375rem;
+  border-radius: 0.1875rem;
+  border: 1.5px solid var(--color-text-white);
+  border-end-start-radius: 0.0625rem;
+  opacity: 0.92;
+}
+
+.gallery-brand__name {
+  font-size: 0.875rem;
+  line-height: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.011em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.gallery-brand__tag {
+  display: none;
+  font-size: 0.6875rem;
+  line-height: 0.9375rem;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .gallery-brand__tag {
+    display: block;
+  }
+}
+
+/* --- Body: rail + content ------------------------------------------------ */
+
+.gallery-shell__body {
+  display: flex;
+  align-items: flex-start;
+  max-width: 96rem;
+  margin-inline: auto;
+}
+
+.gallery-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .gallery-rail {
+    position: sticky;
+    top: var(--gallery-topbar-h);
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--gallery-rail-w);
+    height: calc(100dvh - var(--gallery-topbar-h));
+    /* Top and left are 0.75rem minus the scroller's 1px padding below. */
+    padding: calc(0.75rem - 1px) 0.5rem 1rem calc(0.75rem - 1px);
+    border-inline-end: 1px solid var(--color-separator-border);
+  }
+}
+
+.gallery-rail__scroller {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  /* overflow-y: auto clips the x axis too. The selected row's 1px outer ring
+     (shadow-nav-selected) sat flush on the start edge and lost its left pixel;
+     1px of start padding keeps the ring inside the clip box. */
+  padding-inline-start: 1px;
+  padding-top: 1px;
+  padding-inline-end: 0.25rem;
+  /* The fade below covers the last 2rem; this keeps the end of the list
+     clear of it once the list is scrolled to the bottom. */
+  padding-bottom: 2rem;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  /* The scroller's bottom edge is a hard clip. Near the footer the sticky rail
+     is pushed up with the body, so that edge sits on the curtain and slices a
+     row through its glyphs. Fading the last 2rem makes the cut read as "more
+     below" instead of a broken row. Pure CSS: it moves with the scroll, so
+     nothing lags a frame behind. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+}
+
+@media (min-width: 1024px) {
+  .gallery-main {
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 5rem;
+  }
+}
+
+/* --- Rail contents ------------------------------------------------------- */
+
+.gallery-nav__group {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0.625rem 0.375rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.gallery-nav__group-count {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-placeholder);
+}
+
+.gallery-nav__note {
+  margin: 0;
+  padding: 0 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  text-wrap: pretty;
+  color: var(--color-text-tertiary);
+}
+
+/* --- Index page ---------------------------------------------------------- */
+
+.grid-hero {
+  padding-block: 3rem 2.5rem;
+  border-bottom: 1px solid var(--color-border-button-default);
+}
+
+@media (min-width: 768px) {
+  .grid-hero {
+    padding-block: 4.5rem 3.5rem;
+  }
+}
+
+.grid-hero__eyebrow {
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.grid-hero__title {
+  margin: 0.75rem 0 0;
+  max-width: 22ch;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 768px) {
+  .grid-hero__title {
+    font-size: 3rem;
+    line-height: 3.375rem;
+    letter-spacing: -0.035em;
+  }
+}
+
+.grid-hero__lead {
+  margin: 1rem 0 0;
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  text-wrap: pretty;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .grid-hero__lead {
+    font-size: 1.0625rem;
+    line-height: 1.6875rem;
+  }
+}
+
+.grid-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border-button-default);
+}
+
+@media (min-width: 640px) {
+  .grid-hero__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.grid-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.grid-hero__stat-value {
+  font-size: 1.5rem;
+  line-height: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.grid-hero__stat-label {
+  font-size: 0.75rem;
+  line-height: 1.0625rem;
+  color: var(--color-text-tertiary);
+}
+
+.grid-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 2rem;
+}
+
+.grid-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 2.5rem 1.25rem;
+}
+
+.grid-section-head__title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.grid-section-head__note {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  text-wrap: pretty;
+  color: var(--color-text-tertiary);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 1.25rem;
+  background: var(--color-background-primary-default);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 240ms var(--gallery-ease),
+    box-shadow 240ms ease,
+    border-color 160ms ease;
+}
+
+.cat-card--link {
+  outline: none;
+}
+
+.cat-card--link:focus-visible {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cat-card--link:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-border-button-hover);
+  }
+}
+
+.cat-card--queued {
+  background: var(--color-background-secondary-default);
+  border-style: dashed;
+}
+
+.cat-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.cat-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: var(--color-background-tertiary-default);
+  color: var(--color-foreground-icon-tertiary);
+}
+
+.cat-card__icon--on {
+  background: color-mix(in oklab, var(--color-accent-500) 14%, var(--color-background-primary-default));
+  color: var(--color-accent-600);
+}
+
+.cat-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1875rem 0.375rem;
+  border-radius: 0.375rem;
+  background: var(--color-background-tertiary-default);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--color-text-tertiary);
+}
+
+.cat-card__badge--on {
+  background: var(--color-status-lime-background);
+  color: var(--color-status-lime-text);
+}
+
+.cat-card__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.cat-card__blurb {
+  margin: 0;
+  flex: 1;
+  font-size: 0.8125rem;
+  line-height: 1.1875rem;
+  text-wrap: pretty;
+  color: var(--color-text-tertiary);
+}
+
+.cat-card__foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  margin-top: 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.cat-card--link .cat-card__foot {
+  color: var(--color-accent-600);
+}
+
+.grid-close {
+  padding-block: 0 5rem;
+}
+
+.grid-close__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: 1.5rem;
+  background: var(--color-background-secondary-default);
+}
+
+@media (min-width: 768px) {
+  .grid-close__panel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.75rem 2rem;
+  }
+}
+
+.grid-close__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.grid-close__text {
+  margin: 0.375rem 0 0;
+  max-width: 62ch;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  text-wrap: pretty;
+  color: var(--color-text-tertiary);
+}
+
+/* --- Section anchors ----------------------------------------------------- */
+
+/* Every format section is a jump target. Without the offset the sticky bar
+   covers the heading the reader just navigated to, which reads as a broken
+   anchor rather than a scroll. */
+.gallery-anchor,
+.gallery-shell [id^="s-"] {
+  scroll-margin-top: calc(var(--gallery-topbar-h, 3.5rem) + 1.5rem);
+}

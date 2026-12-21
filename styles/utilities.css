@@ -1,0 +1,217 @@
+/* ---------------------------------------------------------------------------
+ * Utilities card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, stagger, draw, bars) and the finance kit
+ * (odometer, hold). Utilities do one job and get out of the way, so motion
+ * here is functional first: it shows the job being done — a scan beam sweeps,
+ * a radar pings, a gauge needle winds back before it shoots, a bubble finds
+ * level. Every block names the Disney principle it borrows. Everything sits
+ * under `.fx-page`, whose reduced-motion rule collapses to the final frame.
+ * ------------------------------------------------------------------------- */
+
+.fx-page {
+  /* Anticipation curve: pulls back a hair before it goes, overshoots on arrival. */
+  --ut-back: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Slow in / out — the hero phone floats on a long breath. */
+.ut-float { animation: ut-float 6s var(--fx-in-out) infinite alternate; }
+@keyframes ut-float {
+  from { transform: translateY(0) rotate(0); }
+  to { transform: translateY(-1.5%) rotate(-0.6deg); }
+}
+
+/* Staging — a scan beam crosses the card once per run, nothing else moves. */
+.ut-sweep {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 30%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22) 70%, rgb(255 255 255 / 0.55) 96%, transparent);
+  pointer-events: none;
+}
+[data-scanning="true"] .ut-sweep { animation: ut-sweep 1400ms var(--fx-in-out) infinite; }
+@keyframes ut-sweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(340%); opacity: 0; }
+}
+[dir="rtl"] [data-scanning="true"] .ut-sweep { animation-direction: reverse; }
+
+/* Overlapping action — cleaned items shrink out one after another. */
+.ut-chip { transition: opacity 360ms var(--fx-out), transform 420ms var(--fx-out), filter 360ms ease; transition-delay: calc(var(--i, 0) * 70ms); }
+[data-clean="true"] .ut-chip { opacity: 0.35; transform: scale(0.9); filter: grayscale(1); }
+
+/* Follow-through — battery liquid keeps moving after the level settles. */
+.ut-liquid { transition: height 1200ms var(--fx-spring); }
+.ut-slosh {
+  position: absolute;
+  inset-inline: -50%;
+  top: -6px;
+  height: 12px;
+  background: radial-gradient(ellipse at 50% 100%, currentColor 60%, transparent 62%) 0 0 / 24px 12px repeat-x;
+  animation: ut-slosh 2.4s linear infinite;
+}
+@keyframes ut-slosh { to { transform: translateX(24px); } }
+
+/* Anticipation — the bolt crouches before every surge. */
+.ut-bolt { transform-origin: 50% 60%; animation: ut-bolt 1.8s var(--fx-out) infinite; }
+@keyframes ut-bolt {
+  0%, 60%, 100% { transform: scale(1); }
+  70% { transform: scale(0.82, 0.9); }
+  80% { transform: scale(1.18, 1.12); }
+}
+
+/* Squash & stretch — the flashlight button presses flat, then springs. */
+.ut-press { transition: transform 380ms var(--fx-spring); }
+.ut-press:active { transform: scale(1.08, 0.88); }
+.ut-beam { opacity: 0; transition: opacity 500ms var(--fx-out); mix-blend-mode: screen; }
+[data-on="true"] .ut-beam { opacity: var(--level, 1); animation: ut-flicker 420ms steps(1) both; }
+@keyframes ut-flicker {
+  0% { opacity: 0.6; }
+  20% { opacity: 0.1; }
+  35% { opacity: 0.8; }
+  50% { opacity: 0.3; }
+  65% { opacity: var(--level, 1); }
+}
+
+/* Timing — radar rings leave at an even beat and fade as they spread. */
+.ut-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: ut-ping 2.7s var(--fx-out) infinite;
+  animation-delay: calc(var(--i, 0) * 900ms);
+}
+@keyframes ut-ping {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Exaggeration — the tag rings like an old alarm clock, far bigger than real. */
+.ut-ring[data-ringing="true"] { animation: ut-ring 900ms var(--fx-out) 2; }
+@keyframes ut-ring {
+  0%, 100% { transform: rotate(0) scale(1); }
+  10% { transform: rotate(-22deg) scale(1.15); }
+  25% { transform: rotate(20deg) scale(1.15); }
+  40% { transform: rotate(-14deg) scale(1.1); }
+  55% { transform: rotate(10deg) scale(1.05); }
+  70% { transform: rotate(-5deg); }
+}
+
+/* Arcs — duplicate photos fan out on a curve around a low pivot. */
+.ut-fan > * {
+  transform-origin: 50% 160%;
+  transform: rotate(calc(var(--i, 0) * 2deg - 3deg));
+  transition: transform 520ms var(--fx-spring), opacity 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .ut-fan > * { transform: rotate(calc(var(--i, 0) * 14deg - 21deg)); }
+}
+.ut-fan[data-open="true"] > * { transform: rotate(calc(var(--i, 0) * 14deg - 21deg)); }
+
+/* Anticipation — the speed needle winds back below zero before it shoots up. */
+.ut-needle { transition: transform 1600ms var(--ut-back); }
+
+/* Timing — dashes march along a path at the speed of whatever flows. */
+.ut-flow { stroke-dasharray: 2 10; animation: ut-flow var(--d, 1s) linear infinite; }
+@keyframes ut-flow { to { stroke-dashoffset: -12; } }
+.ut-flow[data-reverse] { animation-direction: reverse; }
+
+/* Secondary action — wifi arcs pulse outward behind the main reading. */
+.ut-wave { opacity: 0.25; animation: ut-wave 1.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 180ms); }
+@keyframes ut-wave {
+  0%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+/* Squash & stretch — a copied check lands heavy and springs. */
+.ut-pop { animation: ut-pop 460ms var(--fx-spring); }
+@keyframes ut-pop {
+  0% { transform: scale(0.4, 0.4); }
+  45% { transform: scale(1.25, 0.8); }
+  70% { transform: scale(0.92, 1.1); }
+  100% { transform: none; }
+}
+
+/* Slow in / out — viewfinder corners breathe while searching. */
+.ut-finder { animation: ut-finder 2.2s var(--fx-in-out) infinite alternate; }
+[data-found="true"] .ut-finder { animation: none; transform: scale(0.74); transition: transform 520ms var(--ut-back); }
+@keyframes ut-finder {
+  from { transform: scale(1); }
+  to { transform: scale(0.92); }
+}
+.ut-scanline { animation: ut-scanline 2.4s var(--fx-in-out) infinite alternate; }
+[data-found="true"] .ut-scanline { opacity: 0; }
+@keyframes ut-scanline {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(var(--h, 200px) - 4px)); }
+}
+.ut-sheet { transform: translateY(110%); transition: transform 560ms var(--fx-spring); }
+[data-found="true"] .ut-sheet { transform: none; transition-delay: 260ms; }
+
+/* Squash & stretch — a drop stretches as it falls, squashes as it lands. */
+.ut-drop { transform-origin: 50% 100%; animation: ut-drop 1.8s var(--fx-in-out) infinite; }
+@keyframes ut-drop {
+  0% { transform: translateY(0) scale(0.6, 0.6); opacity: 0; }
+  10% { transform: translateY(0) scale(1, 1); opacity: 1; }
+  48% { transform: translateY(var(--fall, 80px)) scale(0.78, 1.35); opacity: 1; }
+  54% { transform: translateY(var(--fall, 80px)) scale(1.5, 0.45); opacity: 1; }
+  62% { transform: translateY(var(--fall, 80px)) scale(1, 0.2); opacity: 0; }
+  100% { transform: translateY(var(--fall, 80px)) scale(1, 0.2); opacity: 0; }
+}
+.ut-splash { transform: scale(0); opacity: 0; animation: ut-splash 1.8s var(--fx-out) infinite; }
+@keyframes ut-splash {
+  0%, 52% { transform: scale(0.2, 0.2); opacity: 0; }
+  56% { opacity: 1; }
+  90%, 100% { transform: scale(1.6, 0.6); opacity: 0; }
+}
+
+/* Follow-through — a real second hand overshoots each tick and settles back. */
+.ut-hand { transform-box: view-box; transform-origin: 50% 50%; transition: transform 380ms var(--fx-spring); }
+.ut-hand[data-wrap] { transition: none; }
+
+/* Arcs — a backed-up file rises on a curve: x is linear, y eases out. */
+.ut-fly-x { animation: ut-fly-x 1.6s linear infinite; animation-delay: calc(var(--i, 0) * 530ms); }
+.ut-fly-y { animation: ut-fly-y 1.6s var(--fx-out) infinite; animation-delay: calc(var(--i, 0) * 530ms); }
+@keyframes ut-fly-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(var(--dx, 60px)); }
+}
+@keyframes ut-fly-y {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  12% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(var(--dy, -90px)) scale(0.4); opacity: 0; }
+}
+[data-paused="true"] .ut-fly-x,
+[data-paused="true"] .ut-fly-y { animation-play-state: paused; opacity: 0; }
+
+/* Follow-through — the spirit-level bubble overshoots and wobbles to rest. */
+.ut-bubble { transition: transform 900ms var(--fx-spring); }
+.ut-compass { transition: transform 1100ms var(--fx-spring); }
+
+/* Slow in / out — scenes dim or warm the whole room over a long ease. */
+.ut-room { transition: filter 1400ms var(--fx-in-out); }
+
+/* Staging — uptime bars stand up left to right; the incident stays red. */
+.ut-bars > * { transform-origin: 50% 100%; transform: scaleY(0); }
+[data-play] .ut-bars > * { animation: fx-grow-y 600ms var(--fx-spring) both; animation-delay: calc(var(--i, 0) * 14ms + 200ms); }
+
+/* Exaggeration — the blocked stamp slams in oversized. */
+.ut-slam { opacity: 0; }
+[data-play] .ut-slam { animation: ut-slam 520ms var(--fx-spring) 1300ms both; }
+@keyframes ut-slam {
+  0% { opacity: 0; transform: scale(2.4) rotate(-18deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ut-sweep, .ut-ping, .ut-slosh, .ut-flow, .ut-fly-x, .ut-fly-y, .ut-splash, .ut-drop { animation: none !important; }
+  .ut-slam, .ut-bars > * { opacity: 1; transform: none; }
+}

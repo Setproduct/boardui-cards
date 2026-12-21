@@ -1,0 +1,267 @@
+/* ---------------------------------------------------------------------------
+ * Education card family — motion layer
+ *
+ * Builds on fx.css (curves, reveal, bars, draw, stagger). Each block names the
+ * Disney principle it borrows. Everything lives under `.fx-page`, so the
+ * reduced-motion rule in fx.css collapses it to the final frame.
+ * ------------------------------------------------------------------------- */
+
+/* Arcs · 3D — the book cover swings open on a spine hinge. --------------- */
+.edu-book { perspective: 1100px; }
+.edu-book-cover {
+  transform-origin: left center;
+  transition: transform 760ms var(--fx-spring), box-shadow 760ms var(--fx-out);
+  box-shadow: 8px 10px 30px -12px rgb(0 0 0 / 0.45);
+}
+@media (hover: hover) and (pointer: fine) {
+  .edu-book:hover .edu-book-cover { transform: rotateY(-72deg); box-shadow: 2px 10px 30px -16px rgb(0 0 0 / 0.5); }
+}
+.edu-book:focus-visible .edu-book-cover { transform: rotateY(-72deg); }
+
+/* Solid drawing — poster tilts toward the cursor (set via --rx/--ry). ----- */
+.edu-tilt {
+  transform: perspective(900px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+  transition: transform 420ms var(--fx-out);
+}
+.edu-tilt-glare {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.28), transparent 55%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .edu-tilt:hover .edu-tilt-glare { opacity: 1; }
+}
+
+/* Secondary action — hearts rise on arcs over a live stream. ------------- */
+.edu-heart {
+  position: absolute;
+  bottom: 5.5rem;
+  inset-inline-end: 1.5rem;
+  animation: edu-heart 2.4s var(--fx-out) forwards;
+  pointer-events: none;
+}
+@keyframes edu-heart {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  12% { opacity: 1; transform: translate(-4px, -16px) scale(1.15); }
+  20% { transform: translate(-6px, -28px) scale(1); }
+  50% { transform: translate(calc(var(--dx, 10px) * -1), -110px) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx, 10px), -230px) scale(0.8); }
+}
+
+/* Follow-through — accordion content lands after the header. ------------- */
+.edu-acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--fx-out); }
+.edu-acc[data-open="true"] { grid-template-rows: 1fr; }
+.edu-acc > div { overflow: hidden; }
+.edu-acc[data-open="true"] > div > * { animation: fx-slide 420ms var(--fx-out) both; animation-delay: calc(var(--i, 0) * 50ms + 80ms); }
+.edu-chev { transition: transform 420ms var(--fx-spring); }
+[data-open="true"] > .edu-chev, .edu-chev[data-open="true"] { transform: rotate(180deg); }
+
+/* Squash & stretch — numbers drop into place when the price changes. ----- */
+.edu-drop { display: inline-block; animation: edu-drop 520ms var(--fx-spring) both; }
+@keyframes edu-drop {
+  0% { opacity: 0; transform: translateY(-60%) scale(1, 1.2); }
+  60% { opacity: 1; transform: translateY(6%) scale(1.08, 0.92); }
+  100% { transform: none; }
+}
+
+/* Answers: right squashes with joy, wrong shakes its head. --------------- */
+.edu-right { animation: fx-boing 520ms var(--fx-out); }
+.edu-wrong { animation: edu-shake 460ms var(--fx-out); }
+@keyframes edu-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(2px); }
+}
+
+/* Secondary action — the streak flame never stands still. ---------------- */
+.edu-flame { transform-origin: 50% 90%; animation: edu-flame 1.6s ease-in-out infinite; }
+.edu-flame-inner { transform-origin: 50% 90%; animation: edu-flame 1.1s ease-in-out infinite reverse; }
+@keyframes edu-flame {
+  0%, 100% { transform: scale(1, 1) skewX(0); }
+  25% { transform: scale(0.96, 1.06) skewX(-3deg); }
+  50% { transform: scale(1.03, 0.97) skewX(2deg); }
+  75% { transform: scale(0.98, 1.04) skewX(-1deg); }
+}
+
+/* Exaggeration — the level badge punches out, overshoots, settles. -------- */
+.edu-levelup { opacity: 0; }
+[data-play] .edu-levelup { animation: edu-levelup 720ms var(--fx-spring) 1150ms both; }
+.edu-levelup[data-replay] { animation: edu-levelup 720ms var(--fx-spring) both; }
+@keyframes edu-levelup {
+  0% { opacity: 0; transform: scale(0.2) rotate(-30deg); }
+  50% { opacity: 1; transform: scale(1.35) rotate(8deg); }
+  75% { transform: scale(0.92) rotate(-3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.edu-rays { animation: edu-spin 14s linear infinite; }
+@keyframes edu-spin { to { transform: rotate(360deg); } }
+
+/* Squash & stretch — badges fall in and land with weight. ---------------- */
+.edu-land { opacity: 0; }
+[data-play] .edu-land {
+  animation: edu-land 760ms var(--fx-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 200ms);
+}
+@keyframes edu-land {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.9, 1.1); }
+  55% { opacity: 1; transform: translateY(0) scale(1.18, 0.82); }
+  75% { transform: translateY(-6px) scale(0.95, 1.05); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* The learning-path field is 300×270 in px because `offset-path` takes px, so
+   the walker, the SVG and the stop dots must share one coordinate space. On a
+   320px screen the card's content box is 248px: narrower than the drawing, and
+   it was being cut by the card's `overflow: hidden`. `zoom` is the right tool
+   rather than `transform: scale()` — zoom scales layout as well, so the walker's
+   `offset-path` px and the absolutely-positioned dots follow the same shrink
+   instead of staying at their original coordinates. */
+@media (max-width: 399px) {
+  .edu-path-frame { zoom: 0.82; }
+}
+
+/* Arcs — a learner travels the path along a real curve (offset-path). ---- */
+.edu-walker {
+  offset-path: var(--path);
+  offset-rotate: 0deg;
+  offset-distance: var(--at, 0%);
+  transition: offset-distance 1100ms var(--fx-in-out);
+}
+.edu-walker > span { display: block; }
+.edu-walker[data-moving="true"] > span { animation: edu-hop 1100ms var(--fx-in-out); }
+@keyframes edu-hop {
+  0% { transform: scale(1); }
+  10% { transform: scale(1.2, 0.8); }
+  30%, 70% { transform: scale(0.9, 1.1); }
+  92% { transform: scale(1.2, 0.8); }
+  100% { transform: scale(1); }
+}
+
+/* Overlapping action — the highlighter sweeps a beat after the line. ----- */
+.edu-mark {
+  background: linear-gradient(var(--edu-mark, var(--color-status-yellow-background)), var(--edu-mark, var(--color-status-yellow-background))) no-repeat 0 85% / 0% 55%;
+  border-radius: 2px;
+}
+[data-play] .edu-mark {
+  animation: edu-mark 700ms var(--fx-in-out) both;
+  animation-delay: calc(var(--i, 0) * 420ms + 600ms);
+}
+@keyframes edu-mark { to { background-size: 100% 55%; } }
+
+/* Follow-through — bubbles rise and wobble out of the flask. ------------- */
+.edu-bubble {
+  position: absolute;
+  bottom: 12%;
+  inset-inline-start: var(--x);
+  width: var(--s, 8px);
+  height: var(--s, 8px);
+  border-radius: 9999px;
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  animation: edu-bubble var(--d, 2.6s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+@keyframes edu-bubble {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15% { opacity: 1; }
+  50% { transform: translate(6px, -60px) scale(1); }
+  100% { opacity: 0; transform: translate(-4px, -130px) scale(1.15); }
+}
+.edu-liquid { transition: height 900ms var(--fx-spring); }
+.edu-wave { animation: edu-wave 2.2s linear infinite; }
+@keyframes edu-wave { to { transform: translateX(-50%); } }
+
+/* Pose to pose — the algebra solves itself one key pose at a time. ------- */
+.edu-step { opacity: 0; transform: translateY(6px); transition: opacity 360ms var(--fx-out), transform 360ms var(--fx-out); }
+.edu-step[data-on="true"] { opacity: 1; transform: none; }
+
+/* Typing dots — three beats with overlapping timing. --------------------- */
+.edu-typing > span { animation: edu-typing 1.2s var(--fx-in-out) infinite; animation-delay: calc(var(--i, 0) * 160ms); }
+@keyframes edu-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Anticipation + follow-through — the ticket stub tears and falls. ------- */
+.edu-stub { transform-origin: 0% 0%; transition: transform 200ms var(--fx-out); }
+@media (hover: hover) and (pointer: fine) {
+  .edu-stub:hover { transform: rotate(-2deg); }
+}
+.edu-stub[data-torn="true"] { animation: edu-tear 1100ms var(--fx-in-out) forwards; }
+@keyframes edu-tear {
+  0% { transform: rotate(0); }
+  18% { transform: rotate(-4deg); }           /* anticipation */
+  45% { transform: rotate(14deg) translateY(6px); }
+  100% { transform: rotate(28deg) translate(20px, 240px); opacity: 0; }
+}
+
+/* Timing — the "now" line breathes; past rows dim. ----------------------- */
+.edu-now::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -5px;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: edu-breathe 1.8s ease-in-out infinite;
+}
+@keyframes edu-breathe { 50% { transform: scale(1.5); opacity: 0.5; } }
+
+/* Follow-through — the cohort runners overshoot their lane mark. --------- */
+.edu-runner { transition: inset-inline-start 1200ms var(--fx-spring); }
+
+/* Radar — polygon grows from the centre with a spring. ------------------- */
+.edu-radar { transform: scale(0); }
+[data-play] .edu-radar { animation: edu-radar 1100ms var(--fx-spring) 300ms both; }
+@keyframes edu-radar { to { transform: scale(1); } }
+
+/* Pomodoro — the ring is driven by JS; the tomato squashes on start. ----- */
+.edu-ring { transition: stroke-dashoffset 1000ms linear; }
+.edu-squish { animation: fx-boing 520ms var(--fx-out); }
+
+/* Flashcard bounce hint: the card nods once to say "flip me". ------------ */
+[data-play] .edu-nod { animation: edu-nod 900ms var(--fx-out) 900ms both; transform-origin: 50% 100%; }
+@keyframes edu-nod {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-2.5deg); }
+  60% { transform: rotate(1.5deg); }
+}
+
+/* Chapter scrubber — hovered chapter rises (the button is the hit area). - */
+.edu-chapter { transition: transform 260ms var(--fx-spring), background-color 200ms ease; }
+.edu-chapter-btn:focus-visible .edu-chapter { transform: scaleY(2.2); }
+@media (hover: hover) and (pointer: fine) {
+  .edu-chapter-btn:hover .edu-chapter { transform: scaleY(2.2); }
+}
+
+/* Follow-through — the bookmark ribbon drops, overshoots, swings back. --- */
+.edu-ribbon {
+  height: 3.5rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  transition: height 620ms var(--fx-spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fx-card:hover .edu-ribbon { height: 6.5rem; }
+}
+
+/* Squash on impact — a titration drop falls and splashes. ---------------- */
+.edu-droplet { animation: edu-droplet 520ms var(--fx-in-out) both; }
+@keyframes edu-droplet {
+  0% { opacity: 1; transform: translateY(0) scale(0.8, 1.2); }
+  80% { opacity: 1; transform: translateY(var(--fall, 48px)) scale(0.9, 1.15); }
+  100% { opacity: 0; transform: translateY(var(--fall, 48px)) scale(1.8, 0.4); }
+}
+
+/* Flame & radar keep their own origin. */
+.edu-flame, .edu-flame-inner { transform-box: fill-box; }
+
+/* Play button — anticipation squeeze on press, ring echo on idle. -------- */
+.edu-play { transition: transform 200ms var(--fx-out); }
+.edu-play:active { transform: scale(0.88); }
+@media (hover: hover) and (pointer: fine) {
+  .edu-play:hover { transform: scale(1.08); }
+}
