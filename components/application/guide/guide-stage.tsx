@@ -1,16 +1,14 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiCheckLine,
-  RiHeartLine,
-  RiInboxLine,
-  RiMoreFill,
-  RiPauseLine,
-  RiPlayLine,
-} from "@remixicon/react";
+import { RiArrowLeftSLine } from "@/components/foundations/icons/remix/RiArrowLeftSLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiInboxLine } from "@/components/foundations/icons/remix/RiInboxLine";
+import { RiMoreFill } from "@/components/foundations/icons/remix/RiMoreFill";
+import { RiPauseLine } from "@/components/foundations/icons/remix/RiPauseLine";
+import { RiPlayLine } from "@/components/foundations/icons/remix/RiPlayLine";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { CardScene } from "@/components/application/cards/illustrations";
 import type { StageScene } from "@/components/application/guide/guide-content";

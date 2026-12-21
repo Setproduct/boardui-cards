@@ -2,13 +2,11 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
-import {
-  RiAddLine,
-  RiArrowLeftSLine,
-  RiArrowRightLine,
-  RiArrowRightSLine,
-  RiShoppingBagLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowLeftSLine } from "@/components/foundations/icons/remix/RiArrowLeftSLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiShoppingBagLine } from "@/components/foundations/icons/remix/RiShoppingBagLine";
 import { Button } from "@/components/base/buttons/button";
 import { useCountUp } from "@/hooks/use-count-up";
 import { cx } from "@/utils/cx";
@@ -18,6 +16,7 @@ import {
   shoppingMoney,
   type ShoppingProduct,
 } from "@/components/application/shopping/shopping-catalog";
+import { Img } from "@/components/foundations/image/img";
 
 /**
  * Campaign — the lifestyle family. Every card here sells a moment first and a
@@ -97,7 +96,7 @@ export function ShoppableScene({ onAdd }: { onAdd: AddHandler }) {
                   below ? "top-5 origin-top" : "bottom-5 origin-bottom",
                 )}
               >
-                <img src={spot.product.image} alt="" className="size-12 shrink-0 rounded-xl bg-background-secondary-default object-contain p-1" />
+                <Img src={spot.product.image} alt="" className="size-12 shrink-0 rounded-xl bg-background-secondary-default object-contain p-1" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-caption-1-semibold">{spot.product.name}</p>
                   <p className="text-caption-1-medium tabular-nums text-text-secondary">{shoppingMoney(spot.product.price)}</p>
@@ -138,7 +137,7 @@ export function Lookbook({ onAdd }: { onAdd: AddHandler }) {
   return (
     <FxCard label="Lookbook" className="aspect-[3/4] text-text-white">
       {LOOKS.map((entry, i) => (
-        <img
+        <Img
           key={entry.scene}
           src={SCENE(entry.scene)}
           alt=""

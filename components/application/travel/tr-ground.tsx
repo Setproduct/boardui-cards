@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiArrowRightLine,
-  RiBikeLine,
-  RiBusLine,
-  RiChargingPile2Line,
-  RiFlashlightFill,
-  RiLeafLine,
-  RiMapPinLine,
-  RiNavigationFill,
-  RiShipLine,
-  RiSteering2Line,
-  RiSubwayLine,
-  RiTaxiLine,
-  RiTrainLine,
-  RiWindyLine,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBikeLine } from "@/components/foundations/icons/remix/RiBikeLine";
+import { RiBusLine } from "@/components/foundations/icons/remix/RiBusLine";
+import { RiChargingPile2Line } from "@/components/foundations/icons/remix/RiChargingPile2Line";
+import { RiFlashlightFill } from "@/components/foundations/icons/remix/RiFlashlightFill";
+import { RiLeafLine } from "@/components/foundations/icons/remix/RiLeafLine";
+import { RiMapPinLine } from "@/components/foundations/icons/remix/RiMapPinLine";
+import { RiNavigationFill } from "@/components/foundations/icons/remix/RiNavigationFill";
+import { RiShipLine } from "@/components/foundations/icons/remix/RiShipLine";
+import { RiSteering2Line } from "@/components/foundations/icons/remix/RiSteering2Line";
+import { RiSubwayLine } from "@/components/foundations/icons/remix/RiSubwayLine";
+import { RiTaxiLine } from "@/components/foundations/icons/remix/RiTaxiLine";
+import { RiTrainLine } from "@/components/foundations/icons/remix/RiTrainLine";
+import { RiWindyLine } from "@/components/foundations/icons/remix/RiWindyLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Switch } from "@/components/base/switch/switch";

@@ -18,20 +18,18 @@
  */
 
 import { useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiBookmarkLine,
-  RiCheckLine,
-  RiErrorWarningLine,
-  RiHeartFill,
-  RiHeartLine,
-  RiInboxLine,
-  RiShoppingBagLine,
-  RiStarFill,
-  RiSubtractLine,
-  RiTimeLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBookmarkLine } from "@/components/foundations/icons/remix/RiBookmarkLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiErrorWarningLine } from "@/components/foundations/icons/remix/RiErrorWarningLine";
+import { RiHeartFill } from "@/components/foundations/icons/remix/RiHeartFill";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiInboxLine } from "@/components/foundations/icons/remix/RiInboxLine";
+import { RiShoppingBagLine } from "@/components/foundations/icons/remix/RiShoppingBagLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiSubtractLine } from "@/components/foundations/icons/remix/RiSubtractLine";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 
 import { Avatar } from "@/components/base/avatar/avatar";
 import { Button } from "@/components/base/buttons/button";
@@ -43,6 +41,7 @@ import {
   type ShoppingProduct,
 } from "@/components/application/shopping/shopping-catalog";
 import { cx } from "@/utils/cx";
+import { Img } from "@/components/foundations/image/img";
 
 /** Quantity is optional: only the stepper format commits more than one. */
 type AddHandler = (product: ShoppingProduct, quantity?: number) => void;
@@ -67,7 +66,7 @@ function Art({
 }) {
   return (
     <div className={cx("shopx-art", `shopx-art--${ratio}`, className)}>
-      <img src={product.image} alt="" loading="lazy" decoding="async" />
+      <Img src={product.image} alt="" loading="lazy" decoding="async" />
     </div>
   );
 }
@@ -87,7 +86,7 @@ function Thumb({
 }) {
   return (
     <div className={cx("shopx-art shopx-art--square shopx-art--thumb", className)}>
-      <img src={product.image} alt="" loading="lazy" decoding="async" />
+      <Img src={product.image} alt="" loading="lazy" decoding="async" />
     </div>
   );
 }

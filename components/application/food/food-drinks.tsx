@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiArrowRightLine,
-  RiArrowUpLine,
-  RiCheckLine,
-  RiCupLine,
-  RiDropLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiRestartLine,
-  RiSparkling2Line,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCupLine } from "@/components/foundations/icons/remix/RiCupLine";
+import { RiDropLine } from "@/components/foundations/icons/remix/RiDropLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRestartLine } from "@/components/foundations/icons/remix/RiRestartLine";
+import { RiSparkling2Line } from "@/components/foundations/icons/remix/RiSparkling2Line";
 import { Button } from "@/components/base/buttons/button";
 import { Slider } from "@/components/base/slider/slider";
 import { cx } from "@/utils/cx";

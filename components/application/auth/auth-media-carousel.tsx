@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { cx } from "@/utils/cx";
+import { Img } from "@/components/foundations/image/img";
 
 /**
  * Auto-advancing artwork for the auth card's `media` slot.
@@ -152,7 +153,7 @@ export function AuthMediaCarousel({
           // Deliberate: this file installs into other projects and should not
           // require next/image. Swap it for your own loader if you have one.
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Img
             key={slide.src}
             src={slide.src}
             alt={slide.alt ?? ""}

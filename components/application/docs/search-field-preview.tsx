@@ -1,6 +1,6 @@
 "use client";
 
-import { RiSearchLine } from "@remixicon/react";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { InputBase } from "@/components/base/input/input";
 

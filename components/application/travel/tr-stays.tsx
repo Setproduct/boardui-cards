@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiCheckLine,
-  RiHeartFill,
-  RiHeartLine,
-  RiMoonClearLine,
-  RiShuffleLine,
-  RiStarFill,
-  RiSubtractLine,
-  RiSunLine,
-  RiTempColdLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiHeartFill } from "@/components/foundations/icons/remix/RiHeartFill";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiMoonClearLine } from "@/components/foundations/icons/remix/RiMoonClearLine";
+import { RiShuffleLine } from "@/components/foundations/icons/remix/RiShuffleLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiSubtractLine } from "@/components/foundations/icons/remix/RiSubtractLine";
+import { RiSunLine } from "@/components/foundations/icons/remix/RiSunLine";
+import { RiTempColdLine } from "@/components/foundations/icons/remix/RiTempColdLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";

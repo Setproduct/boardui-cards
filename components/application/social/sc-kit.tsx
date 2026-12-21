@@ -1,9 +1,15 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { RiAddLine, RiCheckLine, RiHeart3Fill, RiHeart3Line, RiVerifiedBadgeFill } from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiHeart3Line } from "@/components/foundations/icons/remix/RiHeart3Line";
+import { RiVerifiedBadgeFill } from "@/components/foundations/icons/remix/RiVerifiedBadgeFill";
 import { cx } from "@/utils/cx";
+import { ShotImg } from "@/components/application/gallery/fx-kit";
 import { FOCUS, vars } from "@/components/application/finance/fin-kit";
+import { Img } from "@/components/foundations/image/img";
 
 export {
   AVATARS,
@@ -45,7 +51,7 @@ export const compact = (value: number) =>
 
 /* eslint-disable @next/next/no-img-element */
 export function Shot({ slug, className, alt = "" }: { slug: string; className?: string; alt?: string }) {
-  return <img src={img(slug)} alt={alt} loading="lazy" decoding="async" className={cx("fx-photo", className)} />;
+  return <ShotImg src={img(slug)} alt={alt} className={cx("fx-photo", className)} />;
 }
 
 export function Media({ slug, ratio, className, children, alt }: { slug: string; ratio: string; className?: string; children?: ReactNode; alt?: string }) {
@@ -59,7 +65,7 @@ export function Media({ slug, ratio, className, children, alt }: { slug: string;
 
 /** Round portrait. `ring` draws the story gradient around it. */
 export function Face({ who, size = "size-10", ring, className }: { who: PersonKey; size?: string; ring?: boolean; className?: string }) {
-  const face = <img src={PEOPLE[who].src} alt="" className={cx(size, "shrink-0 rounded-full object-cover", ring && "ring-2 ring-background-primary-default", className)} />;
+  const face = <Img src={PEOPLE[who].src} alt="" className={cx(size, "shrink-0 rounded-full object-cover", ring && "ring-2 ring-background-primary-default", className)} />;
   return ring ? <span className="sc-ring inline-flex shrink-0 rounded-full p-[2px]">{face}</span> : face;
 }
 

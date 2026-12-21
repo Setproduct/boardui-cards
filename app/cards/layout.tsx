@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+
+import "@/styles/cards.css";
+import "@/styles/guide.css";
 import { CHAPTERS, FAQ } from "@/components/application/guide/guide-content";
 import { JsonLd } from "@/components/foundations/seo/json-ld";
 import { SITE_NAME, SITE_URL, SOURCE_ARTICLE, categoryMetadata, categorySeo } from "@/utils/site";

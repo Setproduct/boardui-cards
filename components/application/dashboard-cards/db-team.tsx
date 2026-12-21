@@ -2,20 +2,18 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
-import {
-  RiArrowUpLine,
-  RiAwardLine,
-  RiCalendarCheckLine,
-  RiChat3Line,
-  RiCheckLine,
-  RiCustomerService2Line,
-  RiFireLine,
-  RiHandCoinLine,
-  RiStarFill,
-  RiTeamLine,
-  RiTimeLine,
-  RiTrophyLine,
-} from "@remixicon/react";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiAwardLine } from "@/components/foundations/icons/remix/RiAwardLine";
+import { RiCalendarCheckLine } from "@/components/foundations/icons/remix/RiCalendarCheckLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCustomerService2Line } from "@/components/foundations/icons/remix/RiCustomerService2Line";
+import { RiFireLine } from "@/components/foundations/icons/remix/RiFireLine";
+import { RiHandCoinLine } from "@/components/foundations/icons/remix/RiHandCoinLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiTeamLine } from "@/components/foundations/icons/remix/RiTeamLine";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
+import { RiTrophyLine } from "@/components/foundations/icons/remix/RiTrophyLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -41,6 +39,7 @@ import {
   useTick,
   vars,
 } from "@/components/application/dashboard-cards/db-kit";
+import { Img } from "@/components/foundations/image/img";
 
 const P = AVATARS;
 
@@ -71,7 +70,7 @@ export function Leaderboard() {
           return (
             <li key={x.n} className="db-rank absolute inset-x-0 flex items-center gap-3" style={{ height: ROW, transform: `translateY(${rank * ROW}px)` }}>
               <span className={cx("grid size-7 shrink-0 place-items-center rounded-lg text-caption-1-bold", rank === 0 ? "bg-status-yellow-background text-status-yellow-text" : "bg-background-secondary-default text-text-secondary")}>{rank + 1}</span>
-              <img src={x.a} alt="" className={cx("size-9 shrink-0 rounded-full object-cover", rank === 0 && "db-land")} key={`${x.n}-${p}-${rank}`} />
+              <Img src={x.a} alt="" className={cx("size-9 shrink-0 rounded-full object-cover", rank === 0 && "db-land")} key={`${x.n}-${p}-${rank}`} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-body-2-semibold text-text-primary">{x.n}</p>
                 <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-chart-track">
@@ -197,7 +196,7 @@ export function Workload() {
       <ul className="grid gap-3">
         {team.map(([n, a, v], i) => (
           <li key={n} className="grid grid-cols-[auto_4rem_1fr_3rem] items-center gap-3">
-            <img src={a} alt="" className="size-7 rounded-full object-cover" />
+            <Img src={a} alt="" className="size-7 rounded-full object-cover" />
             <span className="text-caption-1-semibold text-text-primary">{n}</span>
             <span className="relative block h-3 rounded-full bg-chart-track">
               <span className="fx-bar absolute inset-y-0 start-0 rounded-full" style={{ ...vars({ "--i": i }), width: `${Math.min(v, 100) * 0.83}%`, background: chart(1) }} />
@@ -306,7 +305,7 @@ export function HiringPipeline() {
           <div key={s} className="flex flex-col items-center gap-2 rounded-2xl bg-background-secondary-default p-2 pb-3">
             <span className="text-caption-2-semibold text-text-tertiary">{s}</span>
             <div className="flex min-h-16 flex-wrap content-start justify-center gap-1">
-              {pos.map((p, i) => (p === si ? <img key={`${i}-${p}`} src={Object.values(P)[i]} alt="" className="fx-token-dot size-7 rounded-full object-cover ring-2 ring-background-primary-default" style={{ animation: "fx-hop 520ms var(--fx-in-out)" }} /> : null))}
+              {pos.map((p, i) => (p === si ? <Img key={`${i}-${p}`} src={Object.values(P)[i]} alt="" className="fx-token-dot size-7 rounded-full object-cover ring-2 ring-background-primary-default" style={{ animation: "fx-hop 520ms var(--fx-in-out)" }} /> : null))}
             </div>
           </div>
         ))}

@@ -3,7 +3,17 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useEffect, useRef, useState } from "react";
-import { RiAddLine, RiArrowRightSLine, RiCheckboxCircleFill, RiDeleteBinLine, RiFileTextLine, RiFolder3Line, RiHome5Line, RiMailLine, RiSearchLine, RiSettings3Line, RiUserLine } from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCheckboxCircleFill } from "@/components/foundations/icons/remix/RiCheckboxCircleFill";
+import { RiDeleteBinLine } from "@/components/foundations/icons/remix/RiDeleteBinLine";
+import { RiFileTextLine } from "@/components/foundations/icons/remix/RiFileTextLine";
+import { RiFolder3Line } from "@/components/foundations/icons/remix/RiFolder3Line";
+import { RiHome5Line } from "@/components/foundations/icons/remix/RiHome5Line";
+import { RiMailLine } from "@/components/foundations/icons/remix/RiMailLine";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
+import { RiSettings3Line } from "@/components/foundations/icons/remix/RiSettings3Line";
+import { RiUserLine } from "@/components/foundations/icons/remix/RiUserLine";
 import { AgentThinkingPreview, DataTablePreview, DropdownPreview, FileUploadPreview, MeetingSchedulePreview, SidebarPreview } from "@/components/application/docs/free-landing-previews";
 import type { PreviewHref } from "@/components/application/docs/component-preview-hrefs";
 import { AgentChat } from "@/components/application/agent-chat/agent-chat";
@@ -61,6 +71,7 @@ import { ColorPickerPreviewCard } from "@/components/application/docs/color-pick
 import { DataGridExample } from "@/components/application/docs/examples/data-grid-example";
 import { TOOLTIP_CARETS } from "@/components/base/tooltip/tooltip";
 import { cx } from "@/utils/cx";
+import { Img } from "@/components/foundations/image/img";
 
 /**
  * Live previews of the free components, for the docs index and the starter's
@@ -518,7 +529,7 @@ function CarouselPreviewCard() {
           {["kitchen", "space-squid", "sunrise"].map((name) => (
             <CarouselItem key={name}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Img
                 src={`/carousel/${name}.webp`}
                 alt=""
                 className="h-[110px] w-full rounded-2lg object-cover"

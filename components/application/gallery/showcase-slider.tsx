@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import { RiArrowLeftSLine } from "@/components/foundations/icons/remix/RiArrowLeftSLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
 
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { useDirection } from "@/components/foundations/direction/direction";

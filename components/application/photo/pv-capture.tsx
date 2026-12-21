@@ -1,14 +1,12 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import {
-  RiArrowRightLine,
-  RiCameraFill,
-  RiCameraLensLine,
-  RiFlashlightLine,
-  RiMapPinLine,
-  RiSunLine,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCameraFill } from "@/components/foundations/icons/remix/RiCameraFill";
+import { RiCameraLensLine } from "@/components/foundations/icons/remix/RiCameraLensLine";
+import { RiFlashlightLine } from "@/components/foundations/icons/remix/RiFlashlightLine";
+import { RiMapPinLine } from "@/components/foundations/icons/remix/RiMapPinLine";
+import { RiSunLine } from "@/components/foundations/icons/remix/RiSunLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Switch } from "@/components/base/switch/switch";
@@ -29,6 +27,7 @@ import {
   useTicker,
   vars,
 } from "@/components/application/photo/pv-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 01 · Workshop hero · 21:9. Slow in / slow out: the cliff creeps in on a
    26-second Ken Burns so the frame feels alive without ever moving "at" you. */
@@ -193,7 +192,7 @@ export function FilmRoll() {
           <div className="pv-sprockets h-2.5" />
           <div className="pv-film flex gap-1.5 px-1.5" style={{ transform: `translateX(calc(${-offset} * (4.5rem + 0.375rem)))` }}>
             {[...ROLL, ...ROLL].map((s, i) => (
-              <img key={i} src={img(s)} alt="" className={cx("h-12 w-[4.5rem] shrink-0 rounded-sm object-cover", i === offset ? "opacity-100" : "opacity-45 saturate-50")} />
+              <Img key={i} src={img(s)} alt="" className={cx("h-12 w-[4.5rem] shrink-0 rounded-sm object-cover", i === offset ? "opacity-100" : "opacity-45 saturate-50")} />
             ))}
           </div>
           <div className="pv-sprockets h-2.5" />
@@ -245,7 +244,7 @@ export function LightingSetup() {
           </span>
         ))}
         <div className="absolute start-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2">
-          <img
+          <Img
             src={img("autumn-portrait")}
             alt="Preview of the lit portrait"
             className="pv-grade size-24 rounded-full object-cover ring-4 ring-background-primary-default"
@@ -478,7 +477,7 @@ export function InstantPrint() {
       </div>
       <figure key={shake} className="pv-shake w-[72%] -rotate-3 rounded-sm bg-background-primary-default p-3 pb-10 shadow-[0_24px_40px_-24px_rgb(0_0_0/0.5)]" data-replay={shake ? "" : undefined}>
         <div className="relative aspect-square overflow-hidden">
-          <img src={img("family-picnic")} alt="Picnic at sunset" className="pv-develop absolute inset-0 size-full object-cover" data-replay={shake ? "" : undefined} />
+          <Img src={img("family-picnic")} alt="Picnic at sunset" className="pv-develop absolute inset-0 size-full object-cover" data-replay={shake ? "" : undefined} />
         </div>
         <figcaption className="mt-3 text-center text-body-medium italic text-text-secondary">picnic, june ’26</figcaption>
       </figure>

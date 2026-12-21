@@ -1,22 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiBookmarkFill,
-  RiBookmarkLine,
-  RiCompass3Line,
-  RiCupLine,
-  RiDirectionLine,
-  RiHeartFill,
-  RiHeartLine,
-  RiMapPin2Fill,
-  RiRestaurantLine,
-  RiStarFill,
-  RiTimeLine,
-  RiWalkLine,
-} from "@remixicon/react";
+import { RiArrowLeftSLine } from "@/components/foundations/icons/remix/RiArrowLeftSLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiBookmarkFill } from "@/components/foundations/icons/remix/RiBookmarkFill";
+import { RiBookmarkLine } from "@/components/foundations/icons/remix/RiBookmarkLine";
+import { RiCompass3Line } from "@/components/foundations/icons/remix/RiCompass3Line";
+import { RiCupLine } from "@/components/foundations/icons/remix/RiCupLine";
+import { RiDirectionLine } from "@/components/foundations/icons/remix/RiDirectionLine";
+import { RiHeartFill } from "@/components/foundations/icons/remix/RiHeartFill";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiMapPin2Fill } from "@/components/foundations/icons/remix/RiMapPin2Fill";
+import { RiRestaurantLine } from "@/components/foundations/icons/remix/RiRestaurantLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
+import { RiWalkLine } from "@/components/foundations/icons/remix/RiWalkLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -35,6 +33,7 @@ import {
   tint,
   vars,
 } from "@/components/application/maps/mp-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 08 · Place detail · 3:4. Squash & stretch: the save heart lands big and
    settles; the "open now" dot breathes so the one live fact reads first. */
@@ -223,7 +222,7 @@ export function StreetView() {
     <FxCard label="Street view, Rua das Flores" className="relative aspect-[4/3] sm:aspect-[21/9]">
       <div className="absolute inset-0 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Img
           src="/maps/street-pano.webp"
           alt=""
           className="mp-pano absolute inset-y-0 h-full w-[140%] max-w-none object-cover"

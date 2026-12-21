@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { RiArrowRightLine, RiArrowRightUpLine } from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
 
 import { GalleryShell } from "@/components/application/gallery/gallery-shell";
 import { cardShotSrc } from "@/components/application/gallery/families";
 import { JsonLd } from "@/components/foundations/seo/json-ld";
-import { ALL_FAMILIES, cardName, familyDescription, familyTitle, findFamily, ogPath } from "@/utils/families";
+import { FAMILY_COPY } from "@/utils/family-copy";
+import { ALL_FAMILIES, cardName, categoryKindLower, familyDescription, familyTitle, findFamily, ogPath } from "@/utils/families";
 import { SITE_NAME, SITE_URL, fitTitle } from "@/utils/site";
 
 type Params = { category: string; family: string };
@@ -47,7 +49,8 @@ export default async function FamilyPage({ params }: { params: Promise<Params> }
   const liveHref = `${category.href}#${family.section}`;
   const url = `${SITE_URL}${path}`;
   const principles = [...new Set(family.cards.flatMap((c) => c.motion.split(/\s*·\s*/)).filter(Boolean))];
-  const kind = category.label.toLowerCase();
+  const kind = categoryKindLower(category);
+  const familyCopy = FAMILY_COPY[`${category.id}/${family.slug}`];
 
   const data = {
     "@context": "https://schema.org",
@@ -112,7 +115,7 @@ export default async function FamilyPage({ params }: { params: Promise<Params> }
 
         <header className="mt-4 flex flex-col gap-3">
           <h1 className="max-w-[24ch] text-title-1-semibold text-balance text-text-primary sm:text-display-4-semibold">
-            {family.title}: {family.cards.length} {category.label.toLowerCase()} card designs
+            {`${family.title}: ${family.cards.length} ${kind} card designs`}
           </h1>
           <p className="max-w-[64ch] text-body-regular text-pretty text-text-secondary">{family.note}</p>
           <Link
@@ -175,6 +178,9 @@ export default async function FamilyPage({ params }: { params: Promise<Params> }
             <h2 id="about-title" className="text-headline-semibold text-text-primary">
               About these {kind} card designs
             </h2>
+            {familyCopy ? (
+              <p className="max-w-[64ch] text-body-2-regular text-pretty text-text-secondary">{familyCopy}</p>
+            ) : null}
             <p className="max-w-[64ch] text-body-2-regular text-pretty text-text-secondary">
               {category.blurb} This set holds {family.cards.length} of the {category.count} {kind} cards in the
               gallery. Each one is a live React component styled with Tailwind CSS on semantic color tokens, so the
@@ -206,7 +212,7 @@ export default async function FamilyPage({ params }: { params: Promise<Params> }
 
         <section aria-labelledby="more-title" className="mt-12 border-t border-separator-border pt-8">
           <h2 id="more-title" className="text-headline-semibold text-text-primary">
-            More {category.label.toLowerCase()} card designs
+            More {kind} card designs
           </h2>
           <ul role="list" className="mt-4 flex flex-wrap gap-2">
             {siblings.map((s) => (

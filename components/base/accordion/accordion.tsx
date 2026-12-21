@@ -2,15 +2,14 @@
 
 import { createContext, useContext } from "react";
 import type { ComponentType, ReactNode } from "react";
-import {
-  Button as AriaButton,
-  Disclosure as AriaDisclosure,
-  DisclosureGroup as AriaDisclosureGroup,
-  DisclosurePanel as AriaDisclosurePanel,
-  Heading as AriaHeading,
-} from "react-aria-components";
-import type { DisclosureGroupProps as AriaDisclosureGroupProps, DisclosureProps as AriaDisclosureProps } from "react-aria-components";
-import { RiAddLine, RiArrowDownSLine } from "@remixicon/react";
+import { Button as AriaButton } from "react-aria-components/Button";
+import { Disclosure as AriaDisclosure, DisclosurePanel as AriaDisclosurePanel } from "react-aria-components/Disclosure";
+import { DisclosureGroup as AriaDisclosureGroup } from "react-aria-components/DisclosureGroup";
+import { Heading as AriaHeading } from "react-aria-components/Heading";
+import type { DisclosureGroupProps as AriaDisclosureGroupProps } from "react-aria-components/DisclosureGroup";
+import type { DisclosureProps as AriaDisclosureProps } from "react-aria-components/Disclosure";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowDownSLine } from "@/components/foundations/icons/remix/RiArrowDownSLine";
 import { cx, sortCx } from "@/utils/cx";
 
 /**

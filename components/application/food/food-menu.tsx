@@ -1,21 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiAlertLine,
-  RiArrowRightLine,
-  RiFireFill,
-  RiHeart3Fill,
-  RiHeart3Line,
-  RiLeafLine,
-  RiShieldCheckLine,
-  RiShoppingBag3Line,
-  RiTimeLine,
-} from "@remixicon/react";
+import { RiAlertLine } from "@/components/foundations/icons/remix/RiAlertLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiFireFill } from "@/components/foundations/icons/remix/RiFireFill";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiHeart3Line } from "@/components/foundations/icons/remix/RiHeart3Line";
+import { RiLeafLine } from "@/components/foundations/icons/remix/RiLeafLine";
+import { RiShieldCheckLine } from "@/components/foundations/icons/remix/RiShieldCheckLine";
+import { RiShoppingBag3Line } from "@/components/foundations/icons/remix/RiShoppingBag3Line";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import { FxCard, Photo, vars } from "@/components/application/gallery/fx-kit";
 import { FOCUS, FOOD, Steam, Stepper, at, money, useCount, useNow } from "./food-kit";
+import { Img } from "@/components/foundations/image/img";
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -205,8 +204,8 @@ export function PizzaSlices() {
         {whole ? <span className="fd-boing rounded-full bg-text-primary px-2 py-0.5 text-caption-1-bold text-background-primary-default">−15%</span> : null}
       </div>
       <div className="relative my-auto aspect-square w-[62%]" aria-hidden>
-        <img src={FOOD.pizza} alt="" className="absolute inset-0 size-full rounded-full object-cover opacity-15 grayscale" />
-        <img src={FOOD.pizza} alt="" className="fd-pizza absolute inset-0 size-full rounded-full object-cover" style={vars({ "--fd-cut": `${slices * 45}deg` })} />
+        <Img src={FOOD.pizza} alt="" className="absolute inset-0 size-full rounded-full object-cover opacity-15 grayscale" />
+        <Img src={FOOD.pizza} alt="" className="fd-pizza absolute inset-0 size-full rounded-full object-cover" style={vars({ "--fd-cut": `${slices * 45}deg` })} />
         <svg viewBox="-50 -50 100 100" className="absolute inset-0 size-full">
           {Array.from({ length: 8 }, (_, i) => (
             <line key={i} x1="0" y1="0" x2="0" y2="-50" transform={`rotate(${i * 45})`} strokeWidth="0.8" className="stroke-background-primary-default" />
@@ -250,7 +249,7 @@ export function PokeBuilder() {
   return (
     <FxCard label="Build a poke bowl" className="flex flex-col p-5">
       <div className="flex items-center gap-4">
-        <img key={`${base}${protein}`} src={FOOD.poke} alt="" className="fd-spin-in size-20 shrink-0 rounded-full object-cover" />
+        <Img key={`${base}${protein}`} src={FOOD.poke} alt="" className="fd-spin-in size-20 shrink-0 rounded-full object-cover" />
         <div className="min-w-0">
           <p className="text-headline-semibold text-text-primary">Your poke bowl</p>
           <p className="text-body-2-medium text-text-tertiary tabular-nums"><span key={kcal} className="fd-drop text-text-primary">{kcal}</span> kcal · {money(12.9 + protein * 0.8)}</p>
@@ -508,7 +507,7 @@ export function AllergenCheck() {
   return (
     <FxCard label="Allergen check: Greek salad" className="flex flex-col p-5">
       <div className="flex items-center gap-3">
-        <img src={FOOD.salad} alt="" className="size-14 shrink-0 rounded-2xl object-cover" />
+        <Img src={FOOD.salad} alt="" className="size-14 shrink-0 rounded-2xl object-cover" />
         <div>
           <p className="text-headline-semibold text-text-primary">Greek salad, walnut crumb</p>
           <p className="text-caption-1-medium text-text-tertiary">Contains {CONTAINS.join(" · ").toLowerCase()}</p>

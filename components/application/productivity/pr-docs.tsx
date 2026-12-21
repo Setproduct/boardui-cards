@@ -1,23 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiArrowRightSLine,
-  RiCheckLine,
-  RiCodeLine,
-  RiFileCopyLine,
-  RiFolder3Fill,
-  RiH1,
-  RiImageLine,
-  RiLink,
-  RiListCheck2,
-  RiLockLine,
-  RiPushpinLine,
-  RiQuoteText,
-  RiSearchLine,
-  RiStarFill,
-  RiStarLine,
-} from "@remixicon/react";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCodeLine } from "@/components/foundations/icons/remix/RiCodeLine";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiFolder3Fill } from "@/components/foundations/icons/remix/RiFolder3Fill";
+import { RiH1 } from "@/components/foundations/icons/remix/RiH1";
+import { RiImageLine } from "@/components/foundations/icons/remix/RiImageLine";
+import { RiLink } from "@/components/foundations/icons/remix/RiLink";
+import { RiListCheck2 } from "@/components/foundations/icons/remix/RiListCheck2";
+import { RiLockLine } from "@/components/foundations/icons/remix/RiLockLine";
+import { RiPushpinLine } from "@/components/foundations/icons/remix/RiPushpinLine";
+import { RiQuoteText } from "@/components/foundations/icons/remix/RiQuoteText";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiStarLine } from "@/components/foundations/icons/remix/RiStarLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Kbd } from "@/components/base/kbd/kbd";
@@ -34,6 +32,7 @@ import {
   Tick,
   vars,
 } from "@/components/application/productivity/pr-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 25 · Doc cover · 3:2 editorial. Slow in / slow out: the cover settles from
    a slight zoom on hover, like a page being brought closer. */
@@ -266,7 +265,7 @@ export function WikiArticle() {
           ][at]}
         </p>
         <div className="mt-auto flex items-center gap-2 pt-2 text-caption-1-medium text-text-tertiary">
-          <img src={AVATARS.michael} alt="" className="size-6 rounded-full object-cover" />
+          <Img src={AVATARS.michael} alt="" className="size-6 rounded-full object-cover" />
           Michael Ekström · updated Oct 2 · 4 min read
         </div>
       </article>
@@ -348,7 +347,7 @@ export function VersionHistory() {
               data-checked={sel === i}
             >
               <span className={cx("fx-check-box relative z-10 ms-1 size-4 shrink-0 rounded-full border-2 transition-colors", sel === i ? "border-accent-500 bg-accent-500" : "border-border-checkbox-default bg-background-primary-default")} />
-              <img src={v.who} alt="" className="size-7 rounded-full object-cover" />
+              <Img src={v.who} alt="" className="size-7 rounded-full object-cover" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-body-2-semibold text-text-primary">{v.d}</span>
                 <span className="block text-caption-2-medium text-text-tertiary">{v.n} · {v.at}</span>
@@ -386,7 +385,7 @@ export function ShareDoc() {
           [AVATARS.ann, "Ann Press", "Can comment"],
         ].map(([src, n, r]) => (
           <li key={n} className="flex items-center gap-3">
-            <img src={src} alt="" className="size-8 rounded-full object-cover" />
+            <Img src={src} alt="" className="size-8 rounded-full object-cover" />
             <span className="flex-1 text-body-2-semibold text-text-primary">{n}</span>
             <span className="text-caption-1-medium text-text-tertiary">{r}</span>
           </li>
@@ -454,7 +453,7 @@ export function TemplateShelf() {
           <li key={t.n} style={vars({ "--i": i })} className="w-48 shrink-0 snap-start">
             <button type="button" className={cx("flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-border-button-default bg-background-primary-default text-start", FOCUS)}>
               <span className="relative block aspect-[4/3] overflow-hidden">
-                <img src={`/productivity/${t.slug}.webp`} alt="" className="size-full object-cover" />
+                <Img src={`/productivity/${t.slug}.webp`} alt="" className="size-full object-cover" />
                 <span className="absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-background-primary-default/90"><RiFileCopyLine className="size-3.5 text-foreground-icon-secondary" aria-hidden /></span>
               </span>
               <span className="block p-3">

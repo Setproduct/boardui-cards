@@ -1,27 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiCheckLine,
-  RiHeadphoneLine,
-  RiHeart3Fill,
-  RiHeart3Line,
-  RiMicFill,
-  RiPauseFill,
-  RiPlayFill,
-  RiRepeatLine,
-  RiShuffleLine,
-  RiSkipBackFill,
-  RiSkipForwardFill,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowLeftSLine } from "@/components/foundations/icons/remix/RiArrowLeftSLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiHeadphoneLine } from "@/components/foundations/icons/remix/RiHeadphoneLine";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiHeart3Line } from "@/components/foundations/icons/remix/RiHeart3Line";
+import { RiMicFill } from "@/components/foundations/icons/remix/RiMicFill";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRepeatLine } from "@/components/foundations/icons/remix/RiRepeatLine";
+import { RiShuffleLine } from "@/components/foundations/icons/remix/RiShuffleLine";
+import { RiSkipBackFill } from "@/components/foundations/icons/remix/RiSkipBackFill";
+import { RiSkipForwardFill } from "@/components/foundations/icons/remix/RiSkipForwardFill";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Faces, Photo, vars } from "@/components/application/gallery/fx-kit";
 import { ENT } from "./ent-art";
 import { FOCUS } from "./ent-screen";
+import { Img } from "@/components/foundations/image/img";
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
@@ -346,7 +345,7 @@ export function DjSet() {
         <div className="flex items-center gap-3">
           <span className="relative grid size-12 place-items-center">
             <span className="ent-beat-ring absolute inset-0 rounded-full border-2 border-text-white" aria-hidden />
-            <img src={AVATARS.jaydon} alt="" className="size-12 rounded-full object-cover" />
+            <Img src={AVATARS.jaydon} alt="" className="size-12 rounded-full object-cover" />
           </span>
           <div>
             <p className="text-title-3-semibold">Okto — Warehouse sessions</p>

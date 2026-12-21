@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiArrowLeftRightLine,
-  RiCheckLine,
-  RiContrast2Line,
-  RiCropLine,
-  RiMagicLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiScissorsCutLine,
-  RiSearchLine,
-} from "@remixicon/react";
+import { RiArrowLeftRightLine } from "@/components/foundations/icons/remix/RiArrowLeftRightLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiContrast2Line } from "@/components/foundations/icons/remix/RiContrast2Line";
+import { RiCropLine } from "@/components/foundations/icons/remix/RiCropLine";
+import { RiMagicLine } from "@/components/foundations/icons/remix/RiMagicLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiScissorsCutLine } from "@/components/foundations/icons/remix/RiScissorsCutLine";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -29,6 +27,7 @@ import {
   useTicker,
   vars,
 } from "@/components/application/photo/pv-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 11 · Before / after · 4:3. Follow-through: on reveal the handle nudges right,
    swings back past centre and settles, so you learn it moves before you touch
@@ -100,7 +99,7 @@ export function ColorGrade() {
                 FOCUS,
               )}
             >
-              <img src={img("city-dusk")} alt="" className="size-full object-cover" style={{ filter: LOOKS[k].f }} />
+              <Img src={img("city-dusk")} alt="" className="size-full object-cover" style={{ filter: LOOKS[k].f }} />
             </button>
           ))}
         </div>
@@ -127,7 +126,7 @@ export function CropTool() {
         <Shot slug="skater" className="opacity-40" />
         <div className="absolute inset-0 grid place-items-center">
           <div className="pv-crop relative overflow-hidden rounded-sm outline outline-2 outline-text-white" style={{ width: `${w}%`, height: `${h}%` }}>
-            <img src={img("skater")} alt="" className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 object-cover" style={{ width: `${(100 / w) * 100}%`, height: `${(100 / h) * 100}%` }} />
+            <Img src={img("skater")} alt="" className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-1/2 object-cover" style={{ width: `${(100 / w) * 100}%`, height: `${(100 / h) * 100}%` }} />
             <span className="pv-thirds absolute inset-0" aria-hidden />
             {["left-0 top-0 border-l-4 border-t-4", "right-0 top-0 border-r-4 border-t-4", "left-0 bottom-0 border-l-4 border-b-4", "right-0 bottom-0 border-r-4 border-b-4"].map((c) => (
               <span key={c} className={cx("absolute size-5 border-text-white", c)} aria-hidden />
@@ -254,7 +253,7 @@ export function PresetDeck() {
                 className={cx("absolute inset-0 overflow-hidden rounded-2xl border-4 border-background-primary-default shadow-[0_18px_30px_-18px_rgb(0_0_0/0.45)]", depth === 0 && tossing && "pv-toss")}
                 style={{ transform: `translateY(${depth * -10}px) scale(${1 - depth * 0.05}) rotate(${depth === 0 ? 0 : depth % 2 ? 3 : -3}deg)`, zIndex: 3 - depth }}
               >
-                <img src={img("lone-beach")} alt="" className="size-full object-cover" style={{ filter: PRESETS[p].f }} />
+                <Img src={img("lone-beach")} alt="" className="size-full object-cover" style={{ filter: PRESETS[p].f }} />
                 <span className="absolute bottom-2 start-2 rounded-md pv-ink-60 px-1.5 py-0.5 text-caption-2-semibold text-text-white">{PRESETS[p].by}</span>
               </div>
             );
@@ -352,7 +351,7 @@ export function VideoTimeline() {
             <div className="flex h-14 gap-1">
               {CLIPS.map((c, i) => (
                 <div key={c.s} className="pv-clip relative overflow-hidden rounded-lg ring-1 ring-text-white/20" style={{ flexBasis: `${c.w}%`, ...vars({ "--i": i }) }}>
-                  <img src={img(c.s)} alt="" className="size-full object-cover" />
+                  <Img src={img(c.s)} alt="" className="size-full object-cover" />
                   <span className="absolute bottom-1 left-1.5 text-caption-2-semibold text-text-white drop-shadow">{c.label}</span>
                 </div>
               ))}

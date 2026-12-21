@@ -25,7 +25,8 @@ import type {
   MenuProps as AriaMenuProps,
   MenuSectionProps as AriaMenuSectionProps,
 } from "react-aria-components";
-import { RiArrowRightSLine, RiCheckLine } from "@remixicon/react";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
 import { MENU_ITEM, MENU_ITEM_ACTIVE } from "@/components/base/dropdown/menu-styles";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";

@@ -2,21 +2,19 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
-import {
-  RiAlertLine,
-  RiArrowRightLine,
-  RiBankLine,
-  RiCheckLine,
-  RiCloseLine,
-  RiFileList3Line,
-  RiFingerprintLine,
-  RiInboxLine,
-  RiRefreshLine,
-  RiShieldCheckLine,
-  RiSmartphoneLine,
-  RiUmbrellaLine,
-  RiWifiOffLine,
-} from "@remixicon/react";
+import { RiAlertLine } from "@/components/foundations/icons/remix/RiAlertLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBankLine } from "@/components/foundations/icons/remix/RiBankLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiFileList3Line } from "@/components/foundations/icons/remix/RiFileList3Line";
+import { RiFingerprintLine } from "@/components/foundations/icons/remix/RiFingerprintLine";
+import { RiInboxLine } from "@/components/foundations/icons/remix/RiInboxLine";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiShieldCheckLine } from "@/components/foundations/icons/remix/RiShieldCheckLine";
+import { RiSmartphoneLine } from "@/components/foundations/icons/remix/RiSmartphoneLine";
+import { RiUmbrellaLine } from "@/components/foundations/icons/remix/RiUmbrellaLine";
+import { RiWifiOffLine } from "@/components/foundations/icons/remix/RiWifiOffLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Switch } from "@/components/base/switch/switch";
@@ -37,6 +35,7 @@ import {
   money,
   vars,
 } from "@/components/application/finance/fin-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 96 — Business account hero · 21:9. Revenue this month over the team photo. */
 export function BusinessHero() {
@@ -108,7 +107,7 @@ export function ExpenseQueue() {
               gone[c.id] === "no" && "pointer-events-none -translate-x-8 opacity-0",
             )}
           >
-            <img src={c.who} alt="" className="size-9 rounded-full object-cover" />
+            <Img src={c.who} alt="" className="size-9 rounded-full object-cover" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-body-2-semibold text-text-primary">{c.what}</p>
               <p className="text-caption-1-regular text-text-tertiary">{c.n} · {money(c.v, { cents: true })}</p>
@@ -305,7 +304,12 @@ export function BiometricSignIn() {
       <Shot slug="biometric-fingerprint" className="opacity-70" />
       <div className="fin-veil-b absolute inset-0" />
       <div className="relative flex flex-col items-center gap-3 p-5 text-center">
-        <HoldButton onDone={() => setOk(true)} className="size-20 rounded-full !p-0" fillClassName={ok ? "bg-status-lime-text" : "bg-accent-500"}>
+        <HoldButton
+          onDone={() => setOk(true)}
+          ariaLabel={ok ? "Transfer confirmed" : "Hold to confirm $2,000 transfer"}
+          className="size-20 rounded-full !p-0"
+          fillClassName={ok ? "bg-status-lime-text" : "bg-accent-500"}
+        >
           {ok ? <RiCheckLine className="fin-pop size-9" /> : <RiFingerprintLine className="size-9" />}
         </HoldButton>
         <p className="text-body-semibold text-text-primary">{ok ? "Transfer confirmed" : "Hold to confirm $2,000"}</p>

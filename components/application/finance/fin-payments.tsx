@@ -2,21 +2,19 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import {
-  RiArrowLeftRightLine,
-  RiArrowRightLine,
-  RiArrowRightSLine,
-  RiCheckLine,
-  RiCloseLine,
-  RiDeleteBack2Line,
-  RiFileCopyLine,
-  RiGiftLine,
-  RiMapPin2Fill,
-  RiPlaneLine,
-  RiQrScan2Line,
-  RiRefreshLine,
-  RiSendPlaneFill,
-} from "@remixicon/react";
+import { RiArrowLeftRightLine } from "@/components/foundations/icons/remix/RiArrowLeftRightLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiDeleteBack2Line } from "@/components/foundations/icons/remix/RiDeleteBack2Line";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiGiftLine } from "@/components/foundations/icons/remix/RiGiftLine";
+import { RiMapPin2Fill } from "@/components/foundations/icons/remix/RiMapPin2Fill";
+import { RiPlaneLine } from "@/components/foundations/icons/remix/RiPlaneLine";
+import { RiQrScan2Line } from "@/components/foundations/icons/remix/RiQrScan2Line";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSendPlaneFill } from "@/components/foundations/icons/remix/RiSendPlaneFill";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -37,6 +35,7 @@ import {
   money,
   vars,
 } from "@/components/application/finance/fin-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 20 — Transaction feed. Grouped by day; rows slide in (overlapping action). */
 const FEED = [
@@ -144,7 +143,7 @@ export function SwipeToSend() {
   return (
     <FxCard label="Send money to Aspen" className="flex flex-col p-5">
       <div className="flex items-center gap-3">
-        <img src={AVATARS.aspen} alt="" className="size-11 rounded-full object-cover" />
+        <Img src={AVATARS.aspen} alt="" className="size-11 rounded-full object-cover" />
         <div className="flex-1">
           <p className="text-body-semibold text-text-primary">Aspen Lubin</p>
           <p className="text-caption-1-regular text-text-tertiary">@aspen · Concert tickets</p>
@@ -370,7 +369,7 @@ export function RequestKeypad() {
   return (
     <FxCard label="Request money" className="flex flex-col p-5">
       <div className="flex items-center gap-2">
-        <img src={AVATARS.michael} alt="" className="size-7 rounded-full object-cover" />
+        <Img src={AVATARS.michael} alt="" className="size-7 rounded-full object-cover" />
         <p className="text-body-2-medium text-text-secondary">Request from Michael</p>
       </div>
       <p className="my-4 text-center text-display-2-semibold text-text-primary tabular-nums" aria-live="polite">
@@ -493,7 +492,7 @@ export function AtmFinder() {
             <RiMapPin2Fill className="size-7 drop-shadow" />
           </button>
         ))}
-        <span className="absolute start-[48%] top-[60%] size-3 rounded-full border-2 border-background-primary-default bg-status-blue-text" aria-label="You" />
+        <span role="img" className="absolute start-[48%] top-[60%] size-3 rounded-full border-2 border-background-primary-default bg-status-blue-text" aria-label="You" />
       </div>
       <div className="flex items-center gap-3 p-4">
         <Media slug="atm-light" ratio="1/1" className="w-14 shrink-0 rounded-xl" />
@@ -581,7 +580,7 @@ export function QuickSend() {
       <div className="flex justify-between" role="radiogroup" aria-label="Recipient">
         {PEOPLE.map(([name, src], i) => (
           <button key={name} type="button" role="radio" aria-checked={who === i} onClick={() => setWho(i)} className={cx("flex cursor-pointer flex-col items-center gap-1 rounded-xl p-1", FOCUS)}>
-            <img src={src} alt="" data-picked={who === i} className={cx("fx-face size-11 rounded-full object-cover ring-2 ring-offset-2 ring-offset-background-primary-default", who === i ? "ring-accent-500" : "ring-transparent")} />
+            <Img src={src} alt="" data-picked={who === i} className={cx("fx-face size-11 rounded-full object-cover ring-2 ring-offset-2 ring-offset-background-primary-default", who === i ? "ring-accent-500" : "ring-transparent")} />
             <span className={cx("text-caption-1-medium", who === i ? "text-text-primary" : "text-text-tertiary")}>{name}</span>
           </button>
         ))}

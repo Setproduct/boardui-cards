@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiArrowRightUpLine,
-  RiCloseLine,
-  RiGlobalLine,
-  RiLinkM,
-  RiMapPin2Line,
-  RiMore2Fill,
-  RiQrCodeLine,
-  RiShareForwardLine,
-  RiSparkling2Fill,
-  RiTrophyLine,
-  RiUserAddLine,
-} from "@remixicon/react";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiGlobalLine } from "@/components/foundations/icons/remix/RiGlobalLine";
+import { RiLinkM } from "@/components/foundations/icons/remix/RiLinkM";
+import { RiMapPin2Line } from "@/components/foundations/icons/remix/RiMapPin2Line";
+import { RiMore2Fill } from "@/components/foundations/icons/remix/RiMore2Fill";
+import { RiQrCodeLine } from "@/components/foundations/icons/remix/RiQrCodeLine";
+import { RiShareForwardLine } from "@/components/foundations/icons/remix/RiShareForwardLine";
+import { RiSparkling2Fill } from "@/components/foundations/icons/remix/RiSparkling2Fill";
+import { RiTrophyLine } from "@/components/foundations/icons/remix/RiTrophyLine";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -35,6 +33,7 @@ import {
   vars,
   type PersonKey,
 } from "@/components/application/social/sc-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 01 · Profile hero, 21:9. The cover settles while the stats roll up from
    zero — slow in / slow out on both, at two speeds so the eye reads numbers. */
@@ -65,7 +64,7 @@ export function ProfileHero() {
           <div className="relative flex min-w-0 flex-col gap-4 px-5 pb-5 sm:flex-row sm:items-end sm:px-8 sm:pb-7">
             <div className="-mt-12 shrink-0 sm:-mt-16">
               <span className="sc-ring sc-ring--spin inline-flex rounded-full p-1">
-                <img src={PEOPLE.maya.src} alt="" className="size-24 rounded-full object-cover ring-4 ring-background-primary-default sm:size-32" />
+                <Img src={PEOPLE.maya.src} alt="" className="size-24 rounded-full object-cover ring-4 ring-background-primary-default sm:size-32" />
               </span>
             </div>
             <div className="min-w-0 flex-1">
@@ -198,7 +197,7 @@ export function MutualFriends() {
       <div className="flex items-center gap-3 p-4">
         <span className="fx-fan flex">
           {faces.map((who, i) => (
-            <img key={who} src={PEOPLE[who].src} alt="" className={cx("size-9 rounded-full object-cover ring-2 ring-background-primary-default", i > 0 && "-ms-3")} style={vars({ "--i": i, "--arc": [0, 6, 9, 6, 0][i], "--tilt": [-8, -4, 0, 4, 8][i] })} />
+            <Img key={who} src={PEOPLE[who].src} alt="" className={cx("size-9 rounded-full object-cover ring-2 ring-background-primary-default", i > 0 && "-ms-3")} style={vars({ "--i": i, "--arc": [0, 6, 9, 6, 0][i], "--tilt": [-8, -4, 0, 4, 8][i] })} />
           ))}
         </span>
         <p className="min-w-0 flex-1 text-body-2-medium text-text-secondary"><span className="text-text-primary">Zara, Leo</span> and 3 others you know were here.</p>

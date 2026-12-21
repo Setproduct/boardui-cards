@@ -1,11 +1,9 @@
 "use client";
 
-import {
-  RiDownloadCloud2Line,
-  RiGitPullRequestLine,
-  RiShieldCheckLine,
-  RiUserAddLine,
-} from "@remixicon/react";
+import { RiDownloadCloud2Line } from "@/components/foundations/icons/remix/RiDownloadCloud2Line";
+import { RiGitPullRequestLine } from "@/components/foundations/icons/remix/RiGitPullRequestLine";
+import { RiShieldCheckLine } from "@/components/foundations/icons/remix/RiShieldCheckLine";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
 import {
   NotificationCenter,
   type NotificationCenterItem,

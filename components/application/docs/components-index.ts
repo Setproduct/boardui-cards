@@ -1,4 +1,5 @@
-import { RiFontSize, RiPaletteLine } from "@remixicon/react";
+import { RiFontSize } from "@/components/foundations/icons/remix/RiFontSize";
+import { RiPaletteLine } from "@/components/foundations/icons/remix/RiPaletteLine";
 
 /**
  * The catalogue behind boardui.com/components: every component, block, chart

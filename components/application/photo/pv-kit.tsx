@@ -2,6 +2,8 @@
 
 import type { ReactNode } from "react";
 import { cx } from "@/utils/cx";
+import { ShotImg } from "@/components/application/gallery/fx-kit";
+import { Img } from "@/components/foundations/image/img";
 
 export {
   AVATARS,
@@ -24,7 +26,7 @@ export const img = (slug: string) => `/photo/${slug}.webp`;
 /* eslint-disable @next/next/no-img-element */
 /** Full-bleed photo that fills its positioned parent. */
 export function Shot({ slug, className, alt = "", style }: { slug: string; className?: string; alt?: string; style?: React.CSSProperties }) {
-  return <img src={img(slug)} alt={alt} loading="lazy" decoding="async" className={cx("fx-photo", className)} style={style} />;
+  return <ShotImg src={img(slug)} alt={alt} className={cx("fx-photo", className)} style={style} />;
 }
 
 /** A photo block with its own aspect ratio, for cards that stack media over text. */
@@ -39,7 +41,7 @@ export function Media({ slug, ratio, className, children }: { slug: string; rati
 
 /** Square thumbnail for rows, grids and queues. */
 export function Thumb({ slug, className }: { slug: string; className?: string }) {
-  return <img src={img(slug)} alt="" loading="lazy" decoding="async" className={cx("size-10 shrink-0 rounded-lg object-cover", className)} />;
+  return <Img src={img(slug)} alt="" loading="lazy" decoding="async" className={cx("size-10 shrink-0 rounded-lg object-cover", className)} />;
 }
 
 /** Monospace-ish camera readout: tabular digits on a dark glass pill. */

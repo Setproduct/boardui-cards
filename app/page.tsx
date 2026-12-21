@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { RiArrowRightLine, RiArrowRightUpLine, RiPushpin2Fill } from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiPushpin2Fill } from "@/components/foundations/icons/remix/RiPushpin2Fill";
 
 import { ButtonLink } from "@/components/base/buttons/button";
 import { GalleryShell } from "@/components/application/gallery/gallery-shell";
@@ -18,6 +20,7 @@ import {
 } from "@/components/application/gallery/site-config";
 import { CHAPTERS } from "@/components/application/guide/guide-content";
 import { ShowcaseFan, ShowcaseMore } from "@/components/application/gallery/showcase-more";
+import { Img } from "@/components/foundations/image/img";
 import { cx } from "@/utils/cx";
 import { JsonLd } from "@/components/foundations/seo/json-ld";
 import { HOME_DESCRIPTION, SITE_NAME, SITE_URL } from "@/utils/site";
@@ -200,20 +203,23 @@ function ShowcaseRow({ category, eager = false }: { category: GalleryCategory; e
                   style={{ height: SLIDE_H }}
                 >
                   {/* Both themes ship; CSS picks one, so the toggle never waits on a fetch. */}
-                  <img
+                  <Img
                     src={shotSrc(category.id, shot.n, "light")}
                     alt={alt}
                     width={shot.w}
                     height={shot.h}
+                    sizes={`${width}px`}
                     loading={loading}
+                    fetchPriority={eager && index === 0 ? "high" : undefined}
                     decoding="async"
                     className="size-full object-cover dark:hidden"
                   />
-                  <img
+                  <Img
                     src={shotSrc(category.id, shot.n, "dark")}
                     alt={`${alt}, dark mode`}
                     width={shot.w}
                     height={shot.h}
+                    sizes={`${width}px`}
                     loading="lazy"
                     decoding="async"
                     className="hidden size-full object-cover dark:block"

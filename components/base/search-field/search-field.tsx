@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 import { SearchField as AriaSearchField } from "react-aria-components";
 import type { SearchFieldProps as AriaSearchFieldProps } from "react-aria-components";
-import { RiSearchLine } from "@remixicon/react";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { HintText } from "@/components/base/input/hint-text";
 import { InputBase } from "@/components/base/input/input";

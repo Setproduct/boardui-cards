@@ -1,22 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiCheckLine,
-  RiCloseLine,
-  RiFullscreenLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiRestartLine,
-  RiStarFill,
-  RiVolumeUpLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiFullscreenLine } from "@/components/foundations/icons/remix/RiFullscreenLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRestartLine } from "@/components/foundations/icons/remix/RiRestartLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiVolumeUpLine } from "@/components/foundations/icons/remix/RiVolumeUpLine";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, FxReveal, Photo, vars } from "@/components/application/gallery/fx-kit";
 import { ENT } from "./ent-art";
+import { Img } from "@/components/foundations/image/img";
 
 export const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring";
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -402,7 +401,7 @@ export function Documentary() {
         <h3 className="text-title-1-bold">Leviathan Blue</h3>
         <p className="mt-1 text-body-2-medium opacity-85">Episode 3 · The Long Song</p>
         <div className="mt-3 flex items-center gap-2">
-          <img src={AVATARS.michael} alt="" className="size-6 rounded-full object-cover" />
+          <Img src={AVATARS.michael} alt="" className="size-6 rounded-full object-cover" />
           <p className="text-caption-1-medium opacity-80">Narrated by Michael Ekström</p>
         </div>
         <ol className="mt-4 flex gap-1" aria-label="Episode 3 of 6">

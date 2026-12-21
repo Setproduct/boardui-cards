@@ -1,23 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiCalendarLine,
-  RiMailOpenLine,
-  RiMailSendLine,
-  RiMicLine,
-  RiMicOffLine,
-  RiPhoneFill,
-  RiPhoneLine,
-  RiSparkling2Fill,
-  RiStickyNoteLine,
-  RiVideoOnLine,
-} from "@remixicon/react";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiMailOpenLine } from "@/components/foundations/icons/remix/RiMailOpenLine";
+import { RiMailSendLine } from "@/components/foundations/icons/remix/RiMailSendLine";
+import { RiMicLine } from "@/components/foundations/icons/remix/RiMicLine";
+import { RiMicOffLine } from "@/components/foundations/icons/remix/RiMicOffLine";
+import { RiPhoneFill } from "@/components/foundations/icons/remix/RiPhoneFill";
+import { RiPhoneLine } from "@/components/foundations/icons/remix/RiPhoneLine";
+import { RiSparkling2Fill } from "@/components/foundations/icons/remix/RiSparkling2Fill";
+import { RiStickyNoteLine } from "@/components/foundations/icons/remix/RiStickyNoteLine";
+import { RiVideoOnLine } from "@/components/foundations/icons/remix/RiVideoOnLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Faces, Photo, usePrefersReducedMotion, vars } from "@/components/application/gallery/fx-kit";
 import { ART } from "./crm-art";
+import { Img } from "@/components/foundations/image/img";
 
 /* 20 — Live call, dark 9:16 phone-ish card. Waveform is the secondary action. */
 export function LiveCall() {
@@ -242,7 +241,7 @@ export function NpsPulse() {
   return (
     <FxCard label="Customer sentiment survey" className="flex flex-col p-5 text-center">
       <div className="mx-auto">
-        <img src={AVATARS.aspen} alt="" className="mx-auto size-12 rounded-full object-cover" />
+        <Img src={AVATARS.aspen} alt="" className="mx-auto size-12 rounded-full object-cover" />
         <p className="mt-3 text-headline-semibold text-text-primary">How was onboarding with Aspen?</p>
         <p className="text-body-2-regular text-text-tertiary">Bloom &amp; Stem · sent 2h ago</p>
       </div>
@@ -315,7 +314,7 @@ export function SegmentMarquee() {
         <ul className="fx-marquee flex w-max gap-3" role="list">
           {[...tiles, ...tiles].map((tile, i) => (
             <li key={i} aria-hidden={i >= tiles.length || undefined} className="relative h-40 w-56 shrink-0 overflow-hidden rounded-2xl text-text-white">
-              <img src={tile.src} alt="" className="absolute inset-0 size-full object-cover" />
+              <Img src={tile.src} alt="" className="absolute inset-0 size-full object-cover" />
               <div className="fx-scrim-b absolute inset-0" />
               <div className="absolute inset-x-3 bottom-3 flex items-end justify-between">
                 <p className="text-headline-semibold">{tile.label}</p>

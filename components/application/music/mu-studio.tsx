@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiAddLine,
-  RiCheckLine,
-  RiMicFill,
-  RiPauseFill,
-  RiPlayFill,
-  RiShoppingBag3Line,
-  RiStopFill,
-  RiSubtractLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiMicFill } from "@/components/foundations/icons/remix/RiMicFill";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiShoppingBag3Line } from "@/components/foundations/icons/remix/RiShoppingBag3Line";
+import { RiStopFill } from "@/components/foundations/icons/remix/RiStopFill";
+import { RiSubtractLine } from "@/components/foundations/icons/remix/RiSubtractLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";

@@ -3,20 +3,18 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useState, type ComponentType } from "react";
-import {
-  RiArrowDownCircleFill,
-  RiArrowUpCircleFill,
-  RiBox3Line,
-  RiChatSmile2Line,
-  RiCoinsFill,
-  RiGroupFill,
-  RiGroupLine,
-  RiIndeterminateCircleFill,
-  RiInformationFill,
-  RiRefund2Fill,
-  RiShoppingBasket2Fill,
-  RiShoppingBasketLine,
-} from "@remixicon/react";
+import { RiArrowDownCircleFill } from "@/components/foundations/icons/remix/RiArrowDownCircleFill";
+import { RiArrowUpCircleFill } from "@/components/foundations/icons/remix/RiArrowUpCircleFill";
+import { RiBox3Line } from "@/components/foundations/icons/remix/RiBox3Line";
+import { RiChatSmile2Line } from "@/components/foundations/icons/remix/RiChatSmile2Line";
+import { RiCoinsFill } from "@/components/foundations/icons/remix/RiCoinsFill";
+import { RiGroupFill } from "@/components/foundations/icons/remix/RiGroupFill";
+import { RiGroupLine } from "@/components/foundations/icons/remix/RiGroupLine";
+import { RiIndeterminateCircleFill } from "@/components/foundations/icons/remix/RiIndeterminateCircleFill";
+import { RiInformationFill } from "@/components/foundations/icons/remix/RiInformationFill";
+import { RiRefund2Fill } from "@/components/foundations/icons/remix/RiRefund2Fill";
+import { RiShoppingBasket2Fill } from "@/components/foundations/icons/remix/RiShoppingBasket2Fill";
+import { RiShoppingBasketLine } from "@/components/foundations/icons/remix/RiShoppingBasketLine";
 import { Focusable } from "react-aria-components";
 import { Chip } from "@/components/base/badges/chip";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";

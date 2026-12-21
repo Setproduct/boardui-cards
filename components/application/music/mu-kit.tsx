@@ -2,7 +2,9 @@
 
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { cx } from "@/utils/cx";
+import { ShotImg } from "@/components/application/gallery/fx-kit";
 import { FOCUS, vars } from "@/components/application/finance/fin-kit";
+import { Img } from "@/components/foundations/image/img";
 
 export {
   AVATARS,
@@ -24,7 +26,7 @@ export const img = (slug: string) => `/music/${slug}.webp`;
 /* eslint-disable @next/next/no-img-element */
 /** Full-bleed photo that fills its positioned parent. */
 export function Shot({ slug, className, alt = "" }: { slug: string; className?: string; alt?: string }) {
-  return <img src={img(slug)} alt={alt} loading="lazy" decoding="async" className={cx("fx-photo", className)} />;
+  return <ShotImg src={img(slug)} alt={alt} className={cx("fx-photo", className)} />;
 }
 
 /** A photo block with its own aspect ratio, for cards that stack media over text. */
@@ -39,7 +41,7 @@ export function Media({ slug, ratio, className, children }: { slug: string; rati
 
 /** Small square cover, for queues and rows. */
 export function Cover({ slug, className }: { slug: string; className?: string }) {
-  return <img src={img(slug)} alt="" loading="lazy" decoding="async" className={cx("size-10 shrink-0 rounded-lg object-cover", className)} />;
+  return <Img src={img(slug)} alt="" loading="lazy" decoding="async" className={cx("size-10 shrink-0 rounded-lg object-cover", className)} />;
 }
 
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;

@@ -1,6 +1,7 @@
 "use client";
 
-import { RiCheckLine, RiSearchLine } from "@remixicon/react";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
 import { Avatar } from "@/components/base/avatar/avatar";
 import {
   MENU_ITEM,

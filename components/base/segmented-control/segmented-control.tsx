@@ -3,14 +3,10 @@
 import { useDirection } from "@/components/foundations/direction/direction";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
-import {
-  ToggleButton as AriaToggleButton,
-  ToggleButtonGroup as AriaToggleButtonGroup,
-} from "react-aria-components";
-import type {
-  ToggleButtonGroupProps as AriaToggleButtonGroupProps,
-  ToggleButtonProps as AriaToggleButtonProps,
-} from "react-aria-components";
+import { ToggleButton as AriaToggleButton } from "react-aria-components/ToggleButton";
+import { ToggleButtonGroup as AriaToggleButtonGroup } from "react-aria-components/ToggleButtonGroup";
+import type { ToggleButtonGroupProps as AriaToggleButtonGroupProps } from "react-aria-components/ToggleButtonGroup";
+import type { ToggleButtonProps as AriaToggleButtonProps } from "react-aria-components/ToggleButton";
 import { cx } from "@/utils/cx";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;

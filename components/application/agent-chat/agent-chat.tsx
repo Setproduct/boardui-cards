@@ -3,7 +3,8 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useChat } from "@ai-sdk/react";
-import { RiCloseLine, RiMenuLine } from "@remixicon/react";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiMenuLine } from "@/components/foundations/icons/remix/RiMenuLine";
 import { DefaultChatTransport, type UIMessage } from "ai";
 
 import { Button } from "@/components/base/buttons/button";

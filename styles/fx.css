@@ -71,6 +71,14 @@
 .fx-reveal:not([data-play]) { opacity: 0; }
 .fx-reveal[data-play] { animation: fx-rise 520ms var(--fx-out) backwards; }
 
+/* The first tile of a category page is the mobile LCP. It paints on the first
+   frame from SSR, so neither the rise nor a hidden start can delay it. */
+.fx-card[data-instant],
+.fx-reveal[data-instant] {
+  opacity: 1;
+  animation: none;
+}
+
 /* Photo media ---------------------------------------------------------- */
 
 .fx-photo {

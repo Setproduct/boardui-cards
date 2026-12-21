@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import type { TextProps as AriaTextProps } from "react-aria-components";
-import { Text as AriaText } from "react-aria-components";
+import type { TextProps as AriaTextProps } from "react-aria-components/Text";
+import { Text as AriaText } from "react-aria-components/Text";
 import { cx } from "@/utils/cx";
 
 /**

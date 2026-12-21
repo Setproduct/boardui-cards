@@ -2,7 +2,9 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import { RiCheckLine, RiMoreFill, RiUploadLine } from "@remixicon/react";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiMoreFill } from "@/components/foundations/icons/remix/RiMoreFill";
+import { RiUploadLine } from "@/components/foundations/icons/remix/RiUploadLine";
 import { useEffect, useState } from "react";
 
 import {

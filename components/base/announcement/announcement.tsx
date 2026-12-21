@@ -3,7 +3,7 @@
 import type { ComponentType, HTMLAttributes, ReactNode, Ref } from "react";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { RiShieldStarFill } from "@remixicon/react";
+import { RiShieldStarFill } from "@/components/foundations/icons/remix/RiShieldStarFill";
 import { Button } from "@/components/base/buttons/button";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { cx, sortCx } from "@/utils/cx";

@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAwardLine,
-  RiBookmarkFill,
-  RiBookmarkLine,
-  RiChat3Line,
-  RiCheckLine,
-  RiFileCopyLine,
-  RiHeart3Fill,
-  RiHeart3Line,
-  RiMapPinLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiSendPlaneLine,
-  RiStarFill,
-  RiUserAddLine,
-} from "@remixicon/react";
+import { RiAwardLine } from "@/components/foundations/icons/remix/RiAwardLine";
+import { RiBookmarkFill } from "@/components/foundations/icons/remix/RiBookmarkFill";
+import { RiBookmarkLine } from "@/components/foundations/icons/remix/RiBookmarkLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiHeart3Line } from "@/components/foundations/icons/remix/RiHeart3Line";
+import { RiMapPinLine } from "@/components/foundations/icons/remix/RiMapPinLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiSendPlaneLine } from "@/components/foundations/icons/remix/RiSendPlaneLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -35,6 +33,7 @@ import {
   img,
   vars,
 } from "@/components/application/photo/pv-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 21 · Photographer profile · 3:4. Overlapping action: the portfolio strip
    arrives one thumbnail after another; follow and the button squashes as
@@ -73,7 +72,7 @@ export function PhotographerProfile() {
             <ul className="fx-stagger grid grid-cols-4 gap-1.5" aria-label="Recent work">
               {(["neon-street", "tokyo-story", "autumn-portrait", "studio-portrait"] as const).map((s, i) => (
                 <li key={s} style={vars({ "--i": i })}>
-                  <img src={img(s)} alt="" className="aspect-square w-full rounded-lg object-cover" />
+                  <Img src={img(s)} alt="" className="aspect-square w-full rounded-lg object-cover" />
                 </li>
               ))}
             </ul>
@@ -108,7 +107,7 @@ export function StoryCard() {
   return (
     <FxCard label="Story: Night walk" className="relative aspect-[9/16] pv-dark">
       {STORY.map((st, k) => (
-        <img key={st.s} src={img(st.s)} alt="" className={cx("fx-look fx-photo", k === i && "!opacity-100")} data-active={k === i} />
+        <Img key={st.s} src={img(st.s)} alt="" className={cx("fx-look fx-photo", k === i && "!opacity-100")} data-active={k === i} />
       ))}
       <div className="fx-scrim-call absolute inset-0" />
       <div className="absolute inset-x-3 top-3 flex gap-1" aria-hidden>
@@ -126,7 +125,7 @@ export function StoryCard() {
         ))}
       </div>
       <div className="absolute inset-x-3 top-6 flex items-center gap-2">
-        <img src={AVATARS.kianna} alt="" className="size-8 rounded-full object-cover ring-2 ring-text-white/70" />
+        <Img src={AVATARS.kianna} alt="" className="size-8 rounded-full object-cover ring-2 ring-text-white/70" />
         <p className="text-body-2-semibold text-text-white">kianna.frames</p>
         <span className="text-caption-1-medium text-text-white/60">2h</span>
       </div>
@@ -162,7 +161,7 @@ export function FeedPost() {
   return (
     <FxCard label="Feed post by Aspen Lubin" className="flex aspect-[4/5] flex-col">
       <div className="flex items-center gap-3 p-4">
-        <img src={AVATARS.aspen} alt="" className="size-9 rounded-full object-cover" />
+        <Img src={AVATARS.aspen} alt="" className="size-9 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-body-2-semibold text-text-primary">aspen.lubin</p>
           <p className="flex items-center gap-1 truncate text-caption-1-medium text-text-tertiary"><RiMapPinLine className="size-3" aria-hidden />Hallstatt, Austria</p>
@@ -309,7 +308,7 @@ export function WallPrint() {
           className={cx("pv-print aspect-[3/4] border-[6px] bg-background-primary-default p-[6%]", ring)}
           style={{ width: `${SIZES[sz].w}cqw`, boxShadow: `0 ${SIZES[sz].w / 2}px ${SIZES[sz].w}px -6px rgb(0 0 0 / 0.35)` }}
         >
-          <img src={img("hiker-ridge")} alt="Hiker above the clouds, the print being previewed" className="size-full object-cover" />
+          <Img src={img("hiker-ridge")} alt="Hiker above the clouds, the print being previewed" className="size-full object-cover" />
         </div>
       </div>
       <div className="absolute inset-x-3 bottom-3">
@@ -379,7 +378,7 @@ export function ClientProofing() {
                 }
                 className={cx("relative block size-full cursor-pointer overflow-hidden rounded-lg", FOCUS)}
               >
-                <img src={img(s)} alt="" className={cx("absolute inset-0 size-full object-cover transition-[filter,transform] duration-300", on ? "scale-[0.96]" : "brightness-90")} />
+                <Img src={img(s)} alt="" className={cx("absolute inset-0 size-full object-cover transition-[filter,transform] duration-300", on ? "scale-[0.96]" : "brightness-90")} />
                 <span className={cx("pv-pick absolute end-1.5 top-1.5 grid size-6 place-items-center rounded-full border-2 border-text-white", on ? "bg-accent-500" : "pv-ink-30")} data-on={on}>
                   {on ? <RiCheckLine className="size-4 text-text-white" /> : null}
                 </span>
@@ -406,7 +405,7 @@ export function ShareLink() {
       <div className="flex items-center gap-3">
         <div className="flex -space-x-3 rtl:space-x-reverse" aria-hidden>
           {(["family-picnic", "sunflower", "wedding"] as const).map((s, i) => (
-            <img key={s} src={img(s)} alt="" className="size-12 rounded-xl border-2 border-background-primary-default object-cover" style={{ rotate: `${(i - 1) * 6}deg` }} />
+            <Img key={s} src={img(s)} alt="" className="size-12 rounded-xl border-2 border-background-primary-default object-cover" style={{ rotate: `${(i - 1) * 6}deg` }} />
           ))}
         </div>
         <div className="min-w-0">
@@ -485,7 +484,7 @@ export function Testimonial() {
           “She made our awkward teenager laugh in the first five minutes. Every frame looks like him.”
         </blockquote>
         <figcaption className="flex items-center gap-3">
-          <img src={AVATARS.michael} alt="" className="size-10 rounded-full object-cover" />
+          <Img src={AVATARS.michael} alt="" className="size-10 rounded-full object-cover" />
           <div>
             <p className="text-body-2-semibold text-text-white">Michael Ekström</p>
             <p className="text-caption-1-medium text-text-white/60">Family session · Oct 2026</p>

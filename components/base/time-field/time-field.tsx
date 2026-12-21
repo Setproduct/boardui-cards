@@ -7,7 +7,7 @@ import {
   TimeField as AriaTimeField,
 } from "react-aria-components";
 import type { TimeFieldProps as AriaTimeFieldProps, TimeValue } from "react-aria-components";
-import { RiTimeLine } from "@remixicon/react";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 import { HintText } from "@/components/base/input/hint-text";
 import { inputFieldClassName } from "@/components/base/input/input";
 import type { InputSize } from "@/components/base/input/input";

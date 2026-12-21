@@ -3,23 +3,21 @@
 import { useDirection } from "@/components/foundations/direction/direction";
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import {
-  RiBankCardLine,
-  RiBookOpenLine,
-  RiCheckboxCircleFill,
-  RiCloseLine,
-  RiCodeBlock,
-  RiDatabase2Line,
-  RiGitMergeLine,
-  RiOrganizationChart,
-  RiPaletteLine,
-  RiPlugLine,
-  RiSchoolLine,
-  RiSettings6Line,
-  RiSettingsLine,
-  RiToolsFill,
-  RiStore2Line,
-} from "@remixicon/react";
+import { RiBankCardLine } from "@/components/foundations/icons/remix/RiBankCardLine";
+import { RiBookOpenLine } from "@/components/foundations/icons/remix/RiBookOpenLine";
+import { RiCheckboxCircleFill } from "@/components/foundations/icons/remix/RiCheckboxCircleFill";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiCodeBlock } from "@/components/foundations/icons/remix/RiCodeBlock";
+import { RiDatabase2Line } from "@/components/foundations/icons/remix/RiDatabase2Line";
+import { RiGitMergeLine } from "@/components/foundations/icons/remix/RiGitMergeLine";
+import { RiOrganizationChart } from "@/components/foundations/icons/remix/RiOrganizationChart";
+import { RiPaletteLine } from "@/components/foundations/icons/remix/RiPaletteLine";
+import { RiPlugLine } from "@/components/foundations/icons/remix/RiPlugLine";
+import { RiSchoolLine } from "@/components/foundations/icons/remix/RiSchoolLine";
+import { RiSettings6Line } from "@/components/foundations/icons/remix/RiSettings6Line";
+import { RiSettingsLine } from "@/components/foundations/icons/remix/RiSettingsLine";
+import { RiToolsFill } from "@/components/foundations/icons/remix/RiToolsFill";
+import { RiStore2Line } from "@/components/foundations/icons/remix/RiStore2Line";
 import { cx } from "@/utils/cx";
 import { SettingsGeneral } from "./settings-general";
 import { SettingsProfile } from "./settings-profile";

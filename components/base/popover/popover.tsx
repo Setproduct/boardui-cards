@@ -2,15 +2,13 @@
 
 import { Children, createContext, isValidElement, useContext, useRef, useState } from "react";
 import type { ReactElement, ReactNode, RefObject } from "react";
-import {
-  Dialog as AriaDialog,
-  DialogTrigger as AriaDialogTrigger,
-  Heading as AriaHeading,
-  OverlayArrow as AriaOverlayArrow,
-  Popover as AriaPopover,
-  Pressable,
-} from "react-aria-components";
-import type { DialogRenderProps, PopoverProps as AriaPopoverProps } from "react-aria-components";
+import { Dialog as AriaDialog, DialogTrigger as AriaDialogTrigger } from "react-aria-components/Dialog";
+import { Heading as AriaHeading } from "react-aria-components/Heading";
+import { OverlayArrow as AriaOverlayArrow } from "react-aria-components/Popover";
+import { Popover as AriaPopover } from "react-aria-components/Popover";
+import { Pressable } from "react-aria-components/Pressable";
+import type { DialogRenderProps } from "react-aria-components/Dialog";
+import type { PopoverProps as AriaPopoverProps } from "react-aria-components/Popover";
 import { TOOLTIP_CARETS } from "@/components/base/tooltip/tooltip";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { cx } from "@/utils/cx";

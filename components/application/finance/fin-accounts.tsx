@@ -1,18 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiBankLine,
-  RiCheckLine,
-  RiDownload2Line,
-  RiEyeLine,
-  RiEyeOffLine,
-  RiFileCopyLine,
-  RiHandCoinLine,
-  RiSafe2Line,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBankLine } from "@/components/foundations/icons/remix/RiBankLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiDownload2Line } from "@/components/foundations/icons/remix/RiDownload2Line";
+import { RiEyeLine } from "@/components/foundations/icons/remix/RiEyeLine";
+import { RiEyeOffLine } from "@/components/foundations/icons/remix/RiEyeOffLine";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiHandCoinLine } from "@/components/foundations/icons/remix/RiHandCoinLine";
+import { RiSafe2Line } from "@/components/foundations/icons/remix/RiSafe2Line";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";

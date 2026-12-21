@@ -1,9 +1,9 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import { RiInformationFill } from "@remixicon/react";
-import type { LabelProps as AriaLabelProps } from "react-aria-components";
-import { Label as AriaLabel } from "react-aria-components";
+import { RiInformationFill } from "@/components/foundations/icons/remix/RiInformationFill";
+import type { LabelProps as AriaLabelProps } from "react-aria-components/Label";
+import { Label as AriaLabel } from "react-aria-components/Label";
 import { cx } from "@/utils/cx";
 
 /**

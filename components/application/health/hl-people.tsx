@@ -1,25 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiArrowRightLine,
-  RiBluetoothLine,
-  RiCalendarLine,
-  RiChat3Line,
-  RiCheckLine,
-  RiHeartFill,
-  RiLock2Line,
-  RiMedalFill,
-  RiQrCodeLine,
-  RiRefreshLine,
-  RiRunLine,
-  RiSendPlane2Fill,
-  RiShareLine,
-  RiStarFill,
-  RiStethoscopeLine,
-  RiUserAddLine,
-  RiWifiOffLine,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBluetoothLine } from "@/components/foundations/icons/remix/RiBluetoothLine";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiHeartFill } from "@/components/foundations/icons/remix/RiHeartFill";
+import { RiLock2Line } from "@/components/foundations/icons/remix/RiLock2Line";
+import { RiMedalFill } from "@/components/foundations/icons/remix/RiMedalFill";
+import { RiQrCodeLine } from "@/components/foundations/icons/remix/RiQrCodeLine";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiRunLine } from "@/components/foundations/icons/remix/RiRunLine";
+import { RiSendPlane2Fill } from "@/components/foundations/icons/remix/RiSendPlane2Fill";
+import { RiShareLine } from "@/components/foundations/icons/remix/RiShareLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiStethoscopeLine } from "@/components/foundations/icons/remix/RiStethoscopeLine";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
+import { RiWifiOffLine } from "@/components/foundations/icons/remix/RiWifiOffLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -37,6 +35,7 @@ import {
   Stat,
   vars,
 } from "@/components/application/health/hl-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* Coach profile · 1:1 portrait over a booking row. Arcs: client faces fan on hover. */
 export function CoachProfile() {
@@ -68,7 +67,7 @@ export function CoachChat() {
   return (
     <FxCard label="Message from your coach" className="flex flex-col p-5">
       <div className="flex items-center gap-3">
-        <img src="/health/coach-female.webp" alt="" className="size-10 rounded-full object-cover" />
+        <Img src="/health/coach-female.webp" alt="" className="size-10 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
           <p className="text-body-semibold text-text-primary">Ana · your coach</p>
           <p className="text-caption-1-medium text-status-lime-text">Online</p>
@@ -117,7 +116,7 @@ export function Leaderboard() {
         {BOARD.map((r, i) => (
           <li key={r.n} className={cx("flex items-center gap-3 rounded-xl px-2 py-2", r.me && "bg-background-secondary-default ring-1 ring-border-focus-ring")} style={vars({ "--i": i })}>
             <span className={cx("w-5 text-center text-body-2-bold tabular-nums", i === 0 ? "text-chart-8-active" : "text-text-tertiary")}>{i + 1}</span>
-            <img src={r.a} alt="" className="size-8 rounded-full object-cover" />
+            <Img src={r.a} alt="" className="size-8 rounded-full object-cover" />
             <span className={cx("flex-1 text-body-medium", r.me ? "text-body-semibold text-text-primary" : "text-text-primary")}>{r.n}</span>
             <span className="text-body-semibold text-text-primary tabular-nums">{r.km} km</span>
           </li>
@@ -158,7 +157,7 @@ export function KudosFeed() {
   return (
     <FxCard label="Friend's activity" className="flex flex-col p-5">
       <div className="flex items-center gap-3">
-        <img src={AVATARS.maria} alt="" className="size-10 rounded-full object-cover" />
+        <Img src={AVATARS.maria} alt="" className="size-10 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-body-semibold text-text-primary">Maria Lubin</p>
           <p className="truncate text-caption-1-medium text-text-tertiary">Morning run · 7:12 · Lisbon</p>

@@ -1,20 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiCloseLine,
-  RiEyeLine,
-  RiGift2Line,
-  RiHeart3Fill,
-  RiMagicLine,
-  RiMicLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiSendPlane2Fill,
-  RiShoppingBag3Line,
-  RiSparkling2Fill,
-  RiUserVoiceLine,
-} from "@remixicon/react";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiEyeLine } from "@/components/foundations/icons/remix/RiEyeLine";
+import { RiGift2Line } from "@/components/foundations/icons/remix/RiGift2Line";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiMagicLine } from "@/components/foundations/icons/remix/RiMagicLine";
+import { RiMicLine } from "@/components/foundations/icons/remix/RiMicLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiSendPlane2Fill } from "@/components/foundations/icons/remix/RiSendPlane2Fill";
+import { RiShoppingBag3Line } from "@/components/foundations/icons/remix/RiShoppingBag3Line";
+import { RiSparkling2Fill } from "@/components/foundations/icons/remix/RiSparkling2Fill";
+import { RiUserVoiceLine } from "@/components/foundations/icons/remix/RiUserVoiceLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -34,6 +32,7 @@ import {
   vars,
   type PersonKey,
 } from "@/components/application/social/sc-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /** Red "Live" pill with a breathing dot. */
 function LivePill({ viewers }: { viewers?: number }) {
@@ -70,7 +69,7 @@ export function StoriesTray() {
           return (
             <li key={w} className="sc-pop flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5" style={vars({ "--i": i })}>
               <button type="button" onClick={() => setSeen((s) => (isSeen ? s.filter((x) => x !== w) : [...s, w]))} aria-label={`${PEOPLE[w].name}'s story${isSeen ? ", seen" : ""}`} className={cx("sc-ring inline-flex cursor-pointer rounded-full p-[3px] transition-transform active:scale-90", isSeen ? "sc-ring--seen" : "sc-ring--spin", FOCUS)}>
-                <img src={PEOPLE[w].src} alt="" className="size-[3.75rem] rounded-full object-cover ring-[3px] ring-background-primary-default" />
+                <Img src={PEOPLE[w].src} alt="" className="size-[3.75rem] rounded-full object-cover ring-[3px] ring-background-primary-default" />
               </button>
               <span className={cx("w-full truncate text-center text-caption-2-semibold", isSeen ? "text-text-tertiary" : "text-text-primary")}>{PEOPLE[w].handle}</span>
             </li>
@@ -395,7 +394,7 @@ export function LensPicker() {
         {LENSES.map(([name, f], i) => (
           <button key={name} type="button" role="radio" aria-checked={lens === i} aria-label={name} onClick={() => setLens(i)} className={cx("relative grid cursor-pointer place-items-center rounded-full transition-[width,height] duration-300 [transition-timing-function:var(--fx-spring)]", lens === i ? "size-16 ring-4 ring-text-white" : "size-11 ring-2 ring-text-white/50", FOCUS)}>
             <span key={lens === i ? "on" : "off"} className={cx("block size-full overflow-hidden rounded-full", lens === i && "sc-boop")}>
-              <img src="/social/lens-face.webp" alt="" className="size-full object-cover" style={{ filter: f }} />
+              <Img src="/social/lens-face.webp" alt="" className="size-full object-cover" style={{ filter: f }} />
             </span>
           </button>
         ))}

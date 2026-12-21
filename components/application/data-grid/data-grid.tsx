@@ -2,7 +2,18 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ClipboardEvent, CSSProperties, KeyboardEvent, ReactNode } from "react";
-import { RiArrowDownLine, RiArrowGoBackLine, RiArrowGoForwardLine, RiArrowUpLine, RiCheckLine, RiDeleteBinLine, RiDownload2Line, RiFileCopyLine, RiFilter3Line, RiLayoutColumnLine, RiLayoutRowLine, RiSearchLine } from "@remixicon/react";
+import { RiArrowDownLine } from "@/components/foundations/icons/remix/RiArrowDownLine";
+import { RiArrowGoBackLine } from "@/components/foundations/icons/remix/RiArrowGoBackLine";
+import { RiArrowGoForwardLine } from "@/components/foundations/icons/remix/RiArrowGoForwardLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiDeleteBinLine } from "@/components/foundations/icons/remix/RiDeleteBinLine";
+import { RiDownload2Line } from "@/components/foundations/icons/remix/RiDownload2Line";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiFilter3Line } from "@/components/foundations/icons/remix/RiFilter3Line";
+import { RiLayoutColumnLine } from "@/components/foundations/icons/remix/RiLayoutColumnLine";
+import { RiLayoutRowLine } from "@/components/foundations/icons/remix/RiLayoutRowLine";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
 import { Focusable } from "react-aria-components";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { Button, buttonStyles } from "@/components/base/buttons/button";

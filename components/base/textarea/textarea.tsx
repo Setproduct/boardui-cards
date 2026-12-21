@@ -8,8 +8,9 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { Group as AriaGroup, TextArea as AriaTextArea } from "react-aria-components";
-import type { TextAreaProps as AriaTextAreaProps } from "react-aria-components";
+import { Group as AriaGroup } from "react-aria-components/Group";
+import { TextArea as AriaTextArea } from "react-aria-components/TextArea";
+import type { TextAreaProps as AriaTextAreaProps } from "react-aria-components/TextArea";
 import { HintText } from "@/components/base/input/hint-text";
 import { Label } from "@/components/base/input/label";
 import {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RiRestartLine } from "@remixicon/react";
+import { RiRestartLine } from "@/components/foundations/icons/remix/RiRestartLine";
 import { DataGrid } from "@/components/application/data-grid/data-grid";
 import type { DataGridColumn } from "@/components/application/data-grid/data-grid";
 import { Button } from "@/components/base/buttons/button";

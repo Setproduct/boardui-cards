@@ -2,25 +2,23 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useState } from "react";
-import {
-  RiAlertLine,
-  RiArrowRightSLine,
-  RiCalendarCloseLine,
-  RiChat3Line,
-  RiCheckDoubleLine,
-  RiCloudOffLine,
-  RiDropboxFill,
-  RiFigmaFill,
-  RiGithubFill,
-  RiGoogleFill,
-  RiInboxLine,
-  RiMapPinLine,
-  RiNotionFill,
-  RiRefreshLine,
-  RiSendPlane2Line,
-  RiSlackFill,
-  RiTrelloFill,
-} from "@remixicon/react";
+import { RiAlertLine } from "@/components/foundations/icons/remix/RiAlertLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCalendarCloseLine } from "@/components/foundations/icons/remix/RiCalendarCloseLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiCheckDoubleLine } from "@/components/foundations/icons/remix/RiCheckDoubleLine";
+import { RiCloudOffLine } from "@/components/foundations/icons/remix/RiCloudOffLine";
+import { RiDropboxFill } from "@/components/foundations/icons/remix/RiDropboxFill";
+import { RiFigmaFill } from "@/components/foundations/icons/remix/RiFigmaFill";
+import { RiGithubFill } from "@/components/foundations/icons/remix/RiGithubFill";
+import { RiGoogleFill } from "@/components/foundations/icons/remix/RiGoogleFill";
+import { RiInboxLine } from "@/components/foundations/icons/remix/RiInboxLine";
+import { RiMapPinLine } from "@/components/foundations/icons/remix/RiMapPinLine";
+import { RiNotionFill } from "@/components/foundations/icons/remix/RiNotionFill";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSendPlane2Line } from "@/components/foundations/icons/remix/RiSendPlane2Line";
+import { RiSlackFill } from "@/components/foundations/icons/remix/RiSlackFill";
+import { RiTrelloFill } from "@/components/foundations/icons/remix/RiTrelloFill";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Skeleton } from "@/components/base/skeleton/skeleton";
@@ -38,6 +36,7 @@ import {
   Tick,
   vars,
 } from "@/components/application/productivity/pr-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 36 · Daily standup · 3:2 photo over text. Staging: the photo sets the
    room, then the three questions arrive one after another (overlapping). */
@@ -63,7 +62,7 @@ export function StandupCard() {
       <ul className="fx-stagger flex flex-col divide-y divide-separator-border px-5 pb-3">
         {STANDUP.map((s, i) => (
           <li key={s.name} className="flex gap-3 py-3" style={vars({ "--i": i })}>
-            <img src={s.who} alt="" className="size-8 shrink-0 rounded-full object-cover" />
+            <Img src={s.who} alt="" className="size-8 shrink-0 rounded-full object-cover" />
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-2 text-body-2-semibold text-text-primary">
                 {s.name}
@@ -90,7 +89,7 @@ export function MentionThread() {
         <Chip variant="subtle" color="purple" className="gap-1"><RiChat3Line className="size-3.5" aria-hidden />3</Chip>
       </div>
       <div className="flex gap-3">
-        <img src={AVATARS.livia} alt="" className="size-8 shrink-0 rounded-full object-cover" />
+        <Img src={AVATARS.livia} alt="" className="size-8 shrink-0 rounded-full object-cover" />
         <div className="min-w-0 rounded-2xl rounded-ss-md bg-background-secondary-default px-3.5 py-2.5">
           <p className="text-caption-1-semibold text-text-primary">Livia <span className="text-text-tertiary">· 10m</span></p>
           <p className="mt-0.5 text-body-2-regular text-text-secondary">
@@ -263,7 +262,7 @@ export function TeamWorkload() {
           const over = p.h > CAP;
           return (
             <div key={p.name} className="grid grid-cols-[5.5rem_1fr_2.5rem] items-center gap-0">
-              <span className="flex items-center gap-2 text-body-2-medium text-text-primary"><img src={p.who} alt="" className="size-6 rounded-full object-cover" />{p.name}</span>
+              <span className="flex items-center gap-2 text-body-2-medium text-text-primary"><Img src={p.who} alt="" className="size-6 rounded-full object-cover" />{p.name}</span>
               <span className="h-3 overflow-visible rounded-full bg-background-tertiary-default">
                 <span className="pr-strain block h-full" data-over={over} style={{ width: `${(p.h / MAX) * 100}%` }}>
                   <span className={cx("fx-bar block h-full rounded-full", over ? "bg-status-rose-text" : "bg-chart-1")} style={vars({ "--i": i })} />

@@ -2,7 +2,7 @@
 
 import type { FormEvent, ReactNode } from "react";
 import { useState } from "react";
-import { RiMailCheckLine } from "@remixicon/react";
+import { RiMailCheckLine } from "@/components/foundations/icons/remix/RiMailCheckLine";
 import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { Divider } from "@/components/base/divider/divider";

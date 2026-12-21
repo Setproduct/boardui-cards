@@ -1,27 +1,11 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./typography.css";
-@import "./cards.css";
-@import "./guide.css";
-@import "./shop.css";
-@import "./shopping.css";
 @import "./gallery.css";
-@import "./fx.css";
-@import "./edu.css";
-@import "./ent.css";
-@import "./fin.css";
-@import "./food.css";
-@import "./health.css";
-@import "./lifestyle.css";
-@import "./travel.css";
-@import "./music.css";
-@import "./maps.css";
-@import "./news.css";
-@import "./photo.css";
-@import "./productivity.css";
-@import "./social.css";
-@import "./utilities.css";
-@import "./dashboard.css";
+
+/* Card-family CSS is imported per route (see app/<category>/layout.tsx) so a
+   family page does not download the other sixteen motion layers. Keep each
+   layout's import order the historical order from this file (fx.css first). */
 
 /* ---------------------------------------------------------------------------
  * Dark mode strategy

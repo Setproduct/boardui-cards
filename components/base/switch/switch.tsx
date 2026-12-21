@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import { Switch as AriaSwitch } from "react-aria-components";
-import type { SwitchProps as AriaSwitchProps } from "react-aria-components";
+import { Switch as AriaSwitch } from "react-aria-components/Switch";
+import type { SwitchProps as AriaSwitchProps } from "react-aria-components/Switch";
 import { cx, sortCx } from "@/utils/cx";
 
 /**

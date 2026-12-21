@@ -1,20 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiBoxingFill,
-  RiCheckLine,
-  RiFlag2Fill,
-  RiHeartFill,
-  RiPauseFill,
-  RiPlayFill,
-  RiRefreshLine,
-  RiSkipForwardFill,
-  RiSubtractLine,
-  RiTimerLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBoxingFill } from "@/components/foundations/icons/remix/RiBoxingFill";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiFlag2Fill } from "@/components/foundations/icons/remix/RiFlag2Fill";
+import { RiHeartFill } from "@/components/foundations/icons/remix/RiHeartFill";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSkipForwardFill } from "@/components/foundations/icons/remix/RiSkipForwardFill";
+import { RiSubtractLine } from "@/components/foundations/icons/remix/RiSubtractLine";
+import { RiTimerLine } from "@/components/foundations/icons/remix/RiTimerLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";

@@ -1,21 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiArrowRightUpLine,
-  RiChat3Line,
-  RiFlashlightFill,
-  RiMailLine,
-  RiMapPin2Line,
-  RiPhoneLine,
-  RiRepeatLine,
-  RiStarFill,
-} from "@remixicon/react";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiFlashlightFill } from "@/components/foundations/icons/remix/RiFlashlightFill";
+import { RiMailLine } from "@/components/foundations/icons/remix/RiMailLine";
+import { RiMapPin2Line } from "@/components/foundations/icons/remix/RiMapPin2Line";
+import { RiPhoneLine } from "@/components/foundations/icons/remix/RiPhoneLine";
+import { RiRepeatLine } from "@/components/foundations/icons/remix/RiRepeatLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Faces, Photo, vars } from "@/components/application/gallery/fx-kit";
 import { ART } from "./crm-art";
+import { Img } from "@/components/foundations/image/img";
 
 /* 01 — Portrait contact, 3:4. The photo is the card; facts ride on glass. */
 export function ContactPortrait() {
@@ -151,7 +150,7 @@ export function LeadScore() {
     <FxCard label="Lead score 87 for Kianna Vaccaro" className="aspect-square p-5">
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-2.5">
-          <img src={AVATARS.kianna} alt="" className="size-9 rounded-full object-cover" />
+          <Img src={AVATARS.kianna} alt="" className="size-9 rounded-full object-cover" />
           <div className="min-w-0">
             <p className="truncate text-headline-semibold text-text-primary">Kianna Vaccaro</p>
             <p className="truncate text-caption-1-regular text-text-tertiary">Lumen Health · Inbound</p>
@@ -209,7 +208,7 @@ export function TeamRoster() {
       <ul className="fx-stagger mt-4 flex flex-col divide-y divide-separator-border" role="list">
         {people.map((person, index) => (
           <li key={person.name} className="flex items-center gap-3 py-2.5" style={vars({ "--i": index })}>
-            <img src={person.src} alt="" className="size-8 rounded-full object-cover" />
+            <Img src={person.src} alt="" className="size-8 rounded-full object-cover" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-body-medium text-text-primary">{person.name}</p>
               <p className="text-caption-1-regular text-text-tertiary">{person.role}</p>

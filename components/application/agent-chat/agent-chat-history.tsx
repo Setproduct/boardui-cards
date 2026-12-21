@@ -5,16 +5,14 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 import { useRouter } from "next/navigation";
 
 import { useStarterBase } from "@/components/application/app-shell/app-shell";
-import {
-  RiAddLine,
-  RiDownloadLine,
-  RiGlobalLine,
-  RiLogoutBoxRLine,
-  RiMore2Fill,
-  RiSendPlaneLine,
-  RiSettings3Line,
-  RiSpeedUpLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiDownloadLine } from "@/components/foundations/icons/remix/RiDownloadLine";
+import { RiGlobalLine } from "@/components/foundations/icons/remix/RiGlobalLine";
+import { RiLogoutBoxRLine } from "@/components/foundations/icons/remix/RiLogoutBoxRLine";
+import { RiMore2Fill } from "@/components/foundations/icons/remix/RiMore2Fill";
+import { RiSendPlaneLine } from "@/components/foundations/icons/remix/RiSendPlaneLine";
+import { RiSettings3Line } from "@/components/foundations/icons/remix/RiSettings3Line";
+import { RiSpeedUpLine } from "@/components/foundations/icons/remix/RiSpeedUpLine";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import { Avatar } from "@/components/base/avatar/avatar";

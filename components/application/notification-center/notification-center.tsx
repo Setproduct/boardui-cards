@@ -4,13 +4,11 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 
 import type { ComponentType, HTMLAttributes, Ref } from "react";
 import { useMemo, useState } from "react";
-import {
-  RiCheckboxCircleFill,
-  RiErrorWarningFill,
-  RiInformationFill,
-  RiNotification3Fill,
-  RiNotificationOffLine,
-} from "@remixicon/react";
+import { RiCheckboxCircleFill } from "@/components/foundations/icons/remix/RiCheckboxCircleFill";
+import { RiErrorWarningFill } from "@/components/foundations/icons/remix/RiErrorWarningFill";
+import { RiInformationFill } from "@/components/foundations/icons/remix/RiInformationFill";
+import { RiNotification3Fill } from "@/components/foundations/icons/remix/RiNotification3Fill";
+import { RiNotificationOffLine } from "@/components/foundations/icons/remix/RiNotificationOffLine";
 import { Avatar, type AvatarProps } from "@/components/base/avatar/avatar";
 import { Button, type ButtonProps } from "@/components/base/buttons/button";
 import {

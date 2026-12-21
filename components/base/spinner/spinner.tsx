@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { ProgressBar as AriaProgressBar } from "react-aria-components";
+import { ProgressBar as AriaProgressBar } from "react-aria-components/ProgressBar";
 import { cx } from "@/utils/cx";
 
 /**

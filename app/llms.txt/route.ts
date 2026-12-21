@@ -19,6 +19,7 @@ export function GET() {
     "",
     "## Guide and categories",
     "",
+    `- [${SITE_NAME}](${SITE_URL}/): ${HOME_DESCRIPTION}`,
     ...categories.map((c) => {
       const seo = categorySeo(c.id);
       return `- [${seo?.title ?? c.label}](${SITE_URL}${c.href}): ${seo?.description ?? c.blurb}`;

@@ -1,23 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiArrowRightLine,
-  RiArrowUpLine,
-  RiCameraLine,
-  RiCloseLine,
-  RiCornerUpLeftLine,
-  RiCornerUpRightLine,
-  RiCupLine,
-  RiHotelBedLine,
-  RiNavigationFill,
-  RiPhoneLine,
-  RiRestaurantLine,
-  RiShareLine,
-  RiSubwayLine,
-  RiTrainLine,
-  RiWalkLine,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiCameraLine } from "@/components/foundations/icons/remix/RiCameraLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiCornerUpLeftLine } from "@/components/foundations/icons/remix/RiCornerUpLeftLine";
+import { RiCornerUpRightLine } from "@/components/foundations/icons/remix/RiCornerUpRightLine";
+import { RiCupLine } from "@/components/foundations/icons/remix/RiCupLine";
+import { RiHotelBedLine } from "@/components/foundations/icons/remix/RiHotelBedLine";
+import { RiNavigationFill } from "@/components/foundations/icons/remix/RiNavigationFill";
+import { RiPhoneLine } from "@/components/foundations/icons/remix/RiPhoneLine";
+import { RiRestaurantLine } from "@/components/foundations/icons/remix/RiRestaurantLine";
+import { RiShareLine } from "@/components/foundations/icons/remix/RiShareLine";
+import { RiSubwayLine } from "@/components/foundations/icons/remix/RiSubwayLine";
+import { RiTrainLine } from "@/components/foundations/icons/remix/RiTrainLine";
+import { RiWalkLine } from "@/components/foundations/icons/remix/RiWalkLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -41,6 +39,7 @@ import {
   usePrefersReducedMotion,
   vars,
 } from "@/components/application/maps/mp-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 01 · City hero · 21:9. Slow in / out: the aerial drifts for 24 seconds,
    two place labels bob out of phase so the city feels alive, not busy. */
@@ -271,7 +270,7 @@ export function LiveEta() {
         <div className="fx-glass-solid rounded-2xl p-4">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={AVATARS.michael} alt="" className="size-11 rounded-full object-cover" />
+            <Img src={AVATARS.michael} alt="" className="size-11 rounded-full object-cover" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-headline-semibold text-text-primary">Michael is on the way</p>
               <p className="truncate text-caption-1-medium text-text-tertiary">

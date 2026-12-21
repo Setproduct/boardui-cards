@@ -3,21 +3,19 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  RiAsterisk,
-  RiCalendarCheckFill,
-  RiCapsuleFill,
-  RiDropFill,
-  RiHeartPulseFill,
-  RiLungsFill,
-  RiMedicineBottleFill,
-  RiMoonClearFill,
-  RiPulseFill,
-  RiSyringeFill,
-  RiTempHotFill,
-  RiTestTubeFill,
-  RiWalkFill,
-} from "@remixicon/react";
+import { RiAsterisk } from "@/components/foundations/icons/remix/RiAsterisk";
+import { RiCalendarCheckFill } from "@/components/foundations/icons/remix/RiCalendarCheckFill";
+import { RiCapsuleFill } from "@/components/foundations/icons/remix/RiCapsuleFill";
+import { RiDropFill } from "@/components/foundations/icons/remix/RiDropFill";
+import { RiHeartPulseFill } from "@/components/foundations/icons/remix/RiHeartPulseFill";
+import { RiLungsFill } from "@/components/foundations/icons/remix/RiLungsFill";
+import { RiMedicineBottleFill } from "@/components/foundations/icons/remix/RiMedicineBottleFill";
+import { RiMoonClearFill } from "@/components/foundations/icons/remix/RiMoonClearFill";
+import { RiPulseFill } from "@/components/foundations/icons/remix/RiPulseFill";
+import { RiSyringeFill } from "@/components/foundations/icons/remix/RiSyringeFill";
+import { RiTempHotFill } from "@/components/foundations/icons/remix/RiTempHotFill";
+import { RiTestTubeFill } from "@/components/foundations/icons/remix/RiTestTubeFill";
+import { RiWalkFill } from "@/components/foundations/icons/remix/RiWalkFill";
 import type { ComponentType, CSSProperties } from "react";
 import { MONTHS, hash, weekLabel, weekStart } from "@/components/application/medical/medical-data";
 import { WeekRangePill } from "@/components/application/medical/week-range-pill";

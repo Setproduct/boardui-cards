@@ -4,7 +4,8 @@ import { useTemplateCopy, useTemplateLanguageSelector } from "@/components/found
 
 import { useDirection } from "@/components/foundations/direction/direction";
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import { RiAddFill, RiEqualizer3Line } from "@remixicon/react";
+import { RiAddFill } from "@/components/foundations/icons/remix/RiAddFill";
+import { RiEqualizer3Line } from "@/components/foundations/icons/remix/RiEqualizer3Line";
 import {
   Button as AriaButton,
   Dialog as AriaDialog,

@@ -1,21 +1,19 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import {
-  RiArrowDownLine,
-  RiArrowUpLine,
-  RiAttachmentLine,
-  RiCalendarEventLine,
-  RiDraggable,
-  RiDownloadLine,
-  RiEditLine,
-  RiHeartFill,
-  RiHeartLine,
-  RiMoreFill,
-  RiShareLine,
-  RiStarFill,
-  RiDeleteBinLine,
-} from "@remixicon/react";
+import { RiArrowDownLine } from "@/components/foundations/icons/remix/RiArrowDownLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiAttachmentLine } from "@/components/foundations/icons/remix/RiAttachmentLine";
+import { RiCalendarEventLine } from "@/components/foundations/icons/remix/RiCalendarEventLine";
+import { RiDraggable } from "@/components/foundations/icons/remix/RiDraggable";
+import { RiDownloadLine } from "@/components/foundations/icons/remix/RiDownloadLine";
+import { RiEditLine } from "@/components/foundations/icons/remix/RiEditLine";
+import { RiHeartFill } from "@/components/foundations/icons/remix/RiHeartFill";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiMoreFill } from "@/components/foundations/icons/remix/RiMoreFill";
+import { RiShareLine } from "@/components/foundations/icons/remix/RiShareLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiDeleteBinLine } from "@/components/foundations/icons/remix/RiDeleteBinLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import {
@@ -549,17 +547,19 @@ export function HorizontalCard({
   meta,
   src,
   href = "#",
+  priority,
 }: {
   title: string;
   body: string;
   meta: string;
   src: string;
   href?: string;
+  priority?: boolean;
 }) {
   return (
     <article className="card card-horizontal" data-interactive="true">
       <div className="card__media-wrap">
-        <CardMedia src={src} className="card-horizontal__media" />
+        <CardMedia src={src} priority={priority} className="card-horizontal__media" />
       </div>
       <div className="flex min-w-0 flex-col">
         <p className="card__meta !mt-0">{meta}</p>

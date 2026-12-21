@@ -1,22 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiArrowUpLine,
-  RiBarChart2Line,
-  RiBookmarkFill,
-  RiBookmarkLine,
-  RiChat3Line,
-  RiHeart3Fill,
-  RiMapPin2Fill,
-  RiMore2Fill,
-  RiPushpin2Fill,
-  RiRepeat2Line,
-  RiShareForwardLine,
-  RiUser3Line,
-} from "@remixicon/react";
+import { RiArrowLeftSLine } from "@/components/foundations/icons/remix/RiArrowLeftSLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiBarChart2Line } from "@/components/foundations/icons/remix/RiBarChart2Line";
+import { RiBookmarkFill } from "@/components/foundations/icons/remix/RiBookmarkFill";
+import { RiBookmarkLine } from "@/components/foundations/icons/remix/RiBookmarkLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiMapPin2Fill } from "@/components/foundations/icons/remix/RiMapPin2Fill";
+import { RiMore2Fill } from "@/components/foundations/icons/remix/RiMore2Fill";
+import { RiPushpin2Fill } from "@/components/foundations/icons/remix/RiPushpin2Fill";
+import { RiRepeat2Line } from "@/components/foundations/icons/remix/RiRepeat2Line";
+import { RiShareForwardLine } from "@/components/foundations/icons/remix/RiShareForwardLine";
+import { RiUser3Line } from "@/components/foundations/icons/remix/RiUser3Line";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 import {
@@ -36,6 +34,7 @@ import {
   vars,
   type PersonKey,
 } from "@/components/application/social/sc-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /** Bookmark toggle with the same squash as the like. */
 function SaveToggle({ light }: { light?: boolean }) {
@@ -242,7 +241,7 @@ export function ReelPost() {
           <p className="mt-1 truncate text-caption-1-medium text-text-white/80">♪ Night Drive — Neon Hours</p>
         </div>
         <span className="sc-spin grid size-10 shrink-0 place-items-center rounded-full bg-text-primary ring-4 ring-text-white/20" data-paused={!playing}>
-          <img src={PEOPLE.kenji.src} alt="" className="size-5 rounded-full object-cover" />
+          <Img src={PEOPLE.kenji.src} alt="" className="size-5 rounded-full object-cover" />
         </span>
       </div>
       {!playing ? <span className="pointer-events-none absolute inset-0 m-auto grid size-16 place-items-center rounded-full fx-glass fx-pop text-title-2-semibold text-text-white">▶</span> : null}
@@ -307,7 +306,7 @@ export function PanoramaPost() {
   return (
     <FxCard label="Panorama post" className="relative aspect-[21/9] min-h-56">
       <div className="absolute inset-0 overflow-hidden">
-        <img src={img("golden-field")} alt="Friends jumping in a golden field" className="sc-pan h-full object-cover" />
+        <Img src={img("golden-field")} alt="Friends jumping in a golden field" className="sc-pan h-full object-cover" />
       </div>
       <div className="fx-scrim-s absolute inset-0" />
       <div className="relative flex h-full flex-col justify-between p-5 sm:p-8">
@@ -331,7 +330,7 @@ export function BeforeAfter() {
       <div className="relative aspect-[4/5] select-none">
         <Shot slug="portrait-grade" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - x}% 0 0)` }}>
-          <img src={img("portrait-grade")} alt="" className="fx-photo" style={{ filter: "grayscale(1) contrast(1.15)" }} />
+          <Img src={img("portrait-grade")} alt="" className="fx-photo" style={{ filter: "grayscale(1) contrast(1.15)" }} />
         </div>
         <span className="fx-glass absolute start-3 top-3 rounded-full px-2 py-0.5 text-caption-2-semibold text-text-white">Before</span>
         <span className="fx-glass absolute end-3 top-3 rounded-full px-2 py-0.5 text-caption-2-semibold text-text-white">After</span>

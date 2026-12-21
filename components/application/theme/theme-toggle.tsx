@@ -4,8 +4,9 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
-import { RiMoonLine, RiSunLine } from "@remixicon/react";
-import { Switch as AriaSwitch } from "react-aria-components";
+import { RiMoonLine } from "@/components/foundations/icons/remix/RiMoonLine";
+import { RiSunLine } from "@/components/foundations/icons/remix/RiSunLine";
+import { Switch as AriaSwitch } from "react-aria-components/Switch";
 import { SwitchTrack } from "@/components/base/switch/switch";
 import { cx } from "@/utils/cx";
 

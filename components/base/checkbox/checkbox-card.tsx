@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode, Ref } from "react";
-import { Checkbox as AriaCheckbox } from "react-aria-components";
-import type { CheckboxProps as AriaCheckboxProps } from "react-aria-components";
+import { Checkbox as AriaCheckbox } from "react-aria-components/Checkbox";
+import type { CheckboxProps as AriaCheckboxProps } from "react-aria-components/Checkbox";
 import { cx } from "@/utils/cx";
 import { CheckboxGlyph } from "./checkbox-glyph";
 

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { RiHeartLine, RiShoppingBagLine } from "@remixicon/react";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiShoppingBagLine } from "@/components/foundations/icons/remix/RiShoppingBagLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
-import { Toaster } from "@/components/base/toast/toast";
 import { GalleryShell } from "@/components/application/gallery/gallery-shell";
 import { useActiveSection } from "@/components/application/gallery/gallery-nav";
 import { SHOPPING_NAV } from "@/components/application/gallery/site-config";
@@ -571,8 +571,6 @@ export default function ShopPage() {
           </Button>
         </div>
       ) : null}
-
-      <Toaster />
     </GalleryShell>
   );
 }

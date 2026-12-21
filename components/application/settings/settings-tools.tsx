@@ -3,7 +3,8 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useState, type ReactNode } from "react";
-import { RiAddLine, RiMoreFill } from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiMoreFill } from "@/components/foundations/icons/remix/RiMoreFill";
 import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import { PillTab, PillTabList } from "@/components/base/tabs/pill-tab";

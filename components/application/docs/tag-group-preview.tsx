@@ -1,6 +1,8 @@
 "use client";
 
-import { RiBugLine, RiCloseLine, RiSparklingLine } from "@remixicon/react";
+import { RiBugLine } from "@/components/foundations/icons/remix/RiBugLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiSparklingLine } from "@/components/foundations/icons/remix/RiSparklingLine";
 import { CHIP_COLORS } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 

@@ -16,12 +16,10 @@ import {
   useSyncExternalStore,
 } from "react";
 import { createPortal } from "react-dom";
-import {
-  RiCheckboxCircleFill,
-  RiErrorWarningFill,
-  RiInformationFill,
-  RiNotification3Fill,
-} from "@remixicon/react";
+import { RiCheckboxCircleFill } from "@/components/foundations/icons/remix/RiCheckboxCircleFill";
+import { RiErrorWarningFill } from "@/components/foundations/icons/remix/RiErrorWarningFill";
+import { RiInformationFill } from "@/components/foundations/icons/remix/RiInformationFill";
+import { RiNotification3Fill } from "@/components/foundations/icons/remix/RiNotification3Fill";
 import { AnimatePresence, motion } from "motion/react";
 import { Avatar, type AvatarProps } from "@/components/base/avatar/avatar";
 import { Button, type ButtonProps } from "@/components/base/buttons/button";

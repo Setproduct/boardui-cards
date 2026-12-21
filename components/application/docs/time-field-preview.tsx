@@ -1,6 +1,6 @@
 "use client";
 
-import { RiTimeLine } from "@remixicon/react";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 import { inputFieldClassName } from "@/components/base/input/input";
 import { cx } from "@/utils/cx";
 

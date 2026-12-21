@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { RiCursorLine, RiMoreFill, RiRefreshLine } from "@remixicon/react";
+import { RiCursorLine } from "@/components/foundations/icons/remix/RiCursorLine";
+import { RiMoreFill } from "@/components/foundations/icons/remix/RiMoreFill";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
 import { Card, CardSkeleton } from "@/components/application/cards/card";
 import { HorizontalCard } from "@/components/application/cards/card-variants";
 import { SceneMedia } from "@/components/application/cards/illustrations";
@@ -201,6 +203,7 @@ function TryHorizontal() {
               title="Why horizontal cards break in narrow sidebars"
               body="The viewport is the same in both places, so a media query cannot tell them apart."
               src="/cards/thumb-desk.svg"
+              priority
             />
           </div>
         </div>

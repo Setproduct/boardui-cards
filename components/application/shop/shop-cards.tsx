@@ -1,26 +1,25 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiCheckLine,
-  RiHeartFill,
-  RiHeartLine,
-  RiScalesLine,
-  RiShieldCheckLine,
-  RiShoppingBagLine,
-  RiStarFill,
-  RiSubtractLine,
-  RiTimerLine,
-  RiTruckLine,
-  RiVerifiedBadgeFill,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiHeartFill } from "@/components/foundations/icons/remix/RiHeartFill";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiScalesLine } from "@/components/foundations/icons/remix/RiScalesLine";
+import { RiShieldCheckLine } from "@/components/foundations/icons/remix/RiShieldCheckLine";
+import { RiShoppingBagLine } from "@/components/foundations/icons/remix/RiShoppingBagLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiSubtractLine } from "@/components/foundations/icons/remix/RiSubtractLine";
+import { RiTimerLine } from "@/components/foundations/icons/remix/RiTimerLine";
+import { RiTruckLine } from "@/components/foundations/icons/remix/RiTruckLine";
+import { RiVerifiedBadgeFill } from "@/components/foundations/icons/remix/RiVerifiedBadgeFill";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Input } from "@/components/base/input/input";
 import { discount, money, type ShopProduct } from "@/components/application/shop/shop-data";
 import { cx } from "@/utils/cx";
+import { Img } from "@/components/foundations/image/img";
 
 /* ---------------------------------------------------------------------------
  * Shared pieces
@@ -157,7 +156,7 @@ export function GalleryTile({
   return (
     <article className="shop-card" data-interactive="true">
       <div className="shop-media" data-tone={tone}>
-        <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+        <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
         <div className="shop-media__top">
           <span className="flex flex-wrap gap-1.5">
             {off > 0 ? <span className="shop-pill shop-pill--sale">−{off}%</span> : null}
@@ -216,7 +215,7 @@ export function ShelfTile({
   return (
     <article className="shop-card shop-card--shelf" data-interactive="true">
       <div className="shop-media">
-        <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+        <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
         {discount(product) > 0 ? (
           <span className="shop-pill shop-pill--sale absolute start-1.5 top-1.5 z-10">
             −{discount(product)}%
@@ -269,7 +268,7 @@ export function RowCard({
       data-interactive="true"
     >
       <div className="shop-row__media">
-        <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+        <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
       </div>
 
       <div className="flex min-w-0 flex-col gap-1">
@@ -317,7 +316,7 @@ export function FeatureCard({
   return (
     <article className="shop-card shop-feature" data-interactive="true">
       <div className="shop-feature__media">
-        <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+        <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
         {product.badge ? (
           <span className="shop-pill absolute start-2 top-2 z-10">{product.badge}</span>
         ) : null}
@@ -403,7 +402,7 @@ export function BundleCard({
       <div className="shop-bundle__stack">
         {items.slice(0, 3).map((item) => (
           <div key={item.id} className="shop-bundle__item">
-            <img src={item.images[0]} alt="" loading="lazy" decoding="async" />
+            <Img src={item.images[0]} alt="" loading="lazy" decoding="async" />
           </div>
         ))}
         <span className="shop-pill shop-pill--new absolute end-2 top-2 z-10">Save 18%</span>
@@ -466,7 +465,7 @@ export function QuickBuyCard({
   return (
     <article className="shop-card" data-interactive="true">
       <div className="shop-media">
-        <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+        <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
         {discount(product) > 0 ? (
           <span className="shop-pill shop-pill--sale absolute start-2 top-2 z-10">
             −{discount(product)}%
@@ -572,7 +571,7 @@ export function DealCard({
   return (
     <article className="shop-card shop-card--deal" data-interactive="true">
       <div className="shop-media shop-media--wide">
-        <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+        <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
         <div className="shop-media__top">
           <span className="shop-pill shop-pill--sale">Flash deal</span>
           <span className="shop-pill">−{off}%</span>
@@ -657,7 +656,7 @@ export function DropCard({
   return (
     <article className="shop-drop">
       <div className="shop-drop__art">
-        <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+        <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
       </div>
 
       <div className="shop-drop__body">
@@ -740,7 +739,7 @@ export function CompareCard({
     <article className="shop-card shop-card--compare" data-interactive="true">
       <div className="shop-compare__head">
         <span className="shop-compare__thumb">
-          <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+          <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="shop-eyebrow">{product.brand}</p>
@@ -839,7 +838,7 @@ export function ReviewCard({
       </div>
 
       <div className="shop-quote__product shop-above">
-        <img src={product.images[0]} alt="" loading="lazy" decoding="async" />
+        <Img src={product.images[0]} alt="" loading="lazy" decoding="async" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-caption-1-medium text-text-primary">
             {product.name}

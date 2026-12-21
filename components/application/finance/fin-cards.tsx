@@ -1,19 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiEyeLine,
-  RiEyeOffLine,
-  RiFlashlightLine,
-  RiGlobalLine,
-  RiLockLine,
-  RiLockUnlockLine,
-  RiRefreshLine,
-  RiShoppingBag3Line,
-  RiSnowflakeLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiEyeLine } from "@/components/foundations/icons/remix/RiEyeLine";
+import { RiEyeOffLine } from "@/components/foundations/icons/remix/RiEyeOffLine";
+import { RiFlashlightLine } from "@/components/foundations/icons/remix/RiFlashlightLine";
+import { RiGlobalLine } from "@/components/foundations/icons/remix/RiGlobalLine";
+import { RiLockLine } from "@/components/foundations/icons/remix/RiLockLine";
+import { RiLockUnlockLine } from "@/components/foundations/icons/remix/RiLockUnlockLine";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiShoppingBag3Line } from "@/components/foundations/icons/remix/RiShoppingBag3Line";
+import { RiSnowflakeLine } from "@/components/foundations/icons/remix/RiSnowflakeLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";

@@ -1,23 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiAlarmWarningLine,
-  RiCheckLine,
-  RiCpuLine,
-  RiDatabase2Line,
-  RiFlashlightLine,
-  RiGitBranchLine,
-  RiGitMergeLine,
-  RiLoopRightLine,
-  RiRadarLine,
-  RiServerLine,
-  RiShieldCheckLine,
-  RiSunLine,
-  RiTempHotLine,
-  RiTruckLine,
-  RiWindyLine,
-} from "@remixicon/react";
+import { RiAlarmWarningLine } from "@/components/foundations/icons/remix/RiAlarmWarningLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCpuLine } from "@/components/foundations/icons/remix/RiCpuLine";
+import { RiDatabase2Line } from "@/components/foundations/icons/remix/RiDatabase2Line";
+import { RiFlashlightLine } from "@/components/foundations/icons/remix/RiFlashlightLine";
+import { RiGitBranchLine } from "@/components/foundations/icons/remix/RiGitBranchLine";
+import { RiGitMergeLine } from "@/components/foundations/icons/remix/RiGitMergeLine";
+import { RiLoopRightLine } from "@/components/foundations/icons/remix/RiLoopRightLine";
+import { RiRadarLine } from "@/components/foundations/icons/remix/RiRadarLine";
+import { RiServerLine } from "@/components/foundations/icons/remix/RiServerLine";
+import { RiShieldCheckLine } from "@/components/foundations/icons/remix/RiShieldCheckLine";
+import { RiSunLine } from "@/components/foundations/icons/remix/RiSunLine";
+import { RiTempHotLine } from "@/components/foundations/icons/remix/RiTempHotLine";
+import { RiTruckLine } from "@/components/foundations/icons/remix/RiTruckLine";
+import { RiWindyLine } from "@/components/foundations/icons/remix/RiWindyLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Switch } from "@/components/base/switch/switch";
@@ -45,6 +43,7 @@ import {
   useTick,
   vars,
 } from "@/components/application/dashboard-cards/db-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 37 · Server room · 16:9 photo. Secondary action: rack status lights
    breathe off-beat over the photo while the numbers hold still. */
@@ -431,7 +430,7 @@ export function OnCall() {
   return (
     <FxCard label="On-call rotation" className="flex flex-col gap-4 p-6">
       <div className="flex items-center gap-3">
-        <img src={AVATARS.jaydon} alt="" className="size-12 rounded-2xl object-cover" />
+        <Img src={AVATARS.jaydon} alt="" className="size-12 rounded-2xl object-cover" />
         <div className="min-w-0 flex-1">
           <Eyebrow>Primary on-call</Eyebrow>
           <p className="text-body-semibold text-text-primary">Jaydon Aminoff</p>

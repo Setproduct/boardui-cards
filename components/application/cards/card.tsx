@@ -2,6 +2,7 @@
 
 import type { ReactNode, Ref } from "react";
 import { cx } from "@/utils/cx";
+import { Img } from "@/components/foundations/image/img";
 
 /**
  * Card primitive for the lab.
@@ -180,6 +181,7 @@ export function CardMedia({
   alt = "",
   variant = "cover",
   flush,
+  priority,
   className,
 }: {
   src: string;
@@ -187,14 +189,17 @@ export function CardMedia({
   alt?: string;
   variant?: "cover" | "product";
   flush?: boolean;
+  /** Above-the-fold media: skip lazy loading and fetch at high priority. */
+  priority?: boolean;
   className?: string;
 }) {
   return (
     /* eslint-disable-next-line @next/next/no-img-element */
-    <img
+    <Img
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
       decoding="async"
       className={cx(
         "card__media",

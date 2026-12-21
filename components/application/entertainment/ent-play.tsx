@@ -1,24 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import {
-  RiCoinFill,
-  RiFireFill,
-  RiFlashlightFill,
-  RiGamepadFill,
-  RiGiftFill,
-  RiHeart3Fill,
-  RiShieldFill,
-  RiSwordFill,
-  RiTrophyFill,
-  RiUserAddLine,
-  RiVipCrownFill,
-} from "@remixicon/react";
+import { RiCoinFill } from "@/components/foundations/icons/remix/RiCoinFill";
+import { RiFireFill } from "@/components/foundations/icons/remix/RiFireFill";
+import { RiFlashlightFill } from "@/components/foundations/icons/remix/RiFlashlightFill";
+import { RiGamepadFill } from "@/components/foundations/icons/remix/RiGamepadFill";
+import { RiGiftFill } from "@/components/foundations/icons/remix/RiGiftFill";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiShieldFill } from "@/components/foundations/icons/remix/RiShieldFill";
+import { RiSwordFill } from "@/components/foundations/icons/remix/RiSwordFill";
+import { RiTrophyFill } from "@/components/foundations/icons/remix/RiTrophyFill";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
+import { RiVipCrownFill } from "@/components/foundations/icons/remix/RiVipCrownFill";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Photo, vars } from "@/components/application/gallery/fx-kit";
 import { ENT } from "./ent-art";
 import { FOCUS } from "./ent-screen";
+import { Img } from "@/components/foundations/image/img";
 
 /* 19 — Game key art, 3:4. Solid drawing: three depth layers (sky, art, title) move at
    different rates under the cursor, so a flat card reads as a volume. */
@@ -203,7 +202,7 @@ export function Leaderboard() {
             <span className={cx("grid size-6 place-items-center rounded-full text-caption-1-bold tabular-nums", rank === 0 ? "bg-chart-8 text-text-primary" : "text-text-tertiary")}>
               {rank === 0 ? <RiVipCrownFill className="size-3.5" aria-hidden /> : rank + 1}
             </span>
-            <img src={p.src} alt="" className="size-8 rounded-full object-cover" />
+            <Img src={p.src} alt="" className="size-8 rounded-full object-cover" />
             <span className={cx("flex-1 text-body-2-semibold", p.id === "you" ? "text-accent-600" : "text-text-primary")}>{p.name}</span>
             <span key={p.score} className="ent-drop text-body-2-bold text-text-primary tabular-nums">{p.score.toLocaleString("en-US")}</span>
           </li>
@@ -246,7 +245,7 @@ export function LiveStream() {
       <Photo src={ENT.streamer} alt="A streamer reacting at his desk" />
       <div className="fx-scrim-call absolute inset-0" />
       <div className="relative flex items-center gap-2 p-4">
-        <img src={AVATARS.jaydon} alt="" className="size-9 rounded-full object-cover ring-2 ring-text-error-primary" />
+        <Img src={AVATARS.jaydon} alt="" className="size-9 rounded-full object-cover ring-2 ring-text-error-primary" />
         <div className="min-w-0">
           <p className="truncate text-body-2-semibold">jaydon_plays</p>
           <p className="text-caption-2-medium opacity-80">Skyreach · speedrun any%</p>
@@ -379,7 +378,7 @@ export function SquadInvite() {
           return (
             <li key={i} className="flex w-16 flex-col items-center gap-1 text-center">
               {p ? (
-                <img src={p.src} alt="" className={cx("size-14 rounded-2xl object-cover", i === 2 && joined && "ent-hopin")} />
+                <Img src={p.src} alt="" className={cx("size-14 rounded-2xl object-cover", i === 2 && joined && "ent-hopin")} />
               ) : (
                 <span className="ent-wait grid size-14 place-items-center rounded-2xl border-2 border-dashed border-border-button-hover text-foreground-icon-quaternary" style={vars({ "--i": i })}>
                   <RiUserAddLine className="size-5" aria-hidden />

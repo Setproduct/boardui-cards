@@ -3,7 +3,10 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { RiArrowRightUpLine, RiGithubFill, RiMenuLine, RiPushpin2Fill } from "@remixicon/react";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiGithubFill } from "@/components/foundations/icons/remix/RiGithubFill";
+import { RiMenuLine } from "@/components/foundations/icons/remix/RiMenuLine";
+import { RiPushpin2Fill } from "@/components/foundations/icons/remix/RiPushpin2Fill";
 
 import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import { ButtonLink } from "@/components/base/buttons/button";

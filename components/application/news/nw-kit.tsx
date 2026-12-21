@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { RiBookmarkFill, RiBookmarkLine } from "@remixicon/react";
+import { RiBookmarkFill } from "@/components/foundations/icons/remix/RiBookmarkFill";
+import { RiBookmarkLine } from "@/components/foundations/icons/remix/RiBookmarkLine";
 import { cx } from "@/utils/cx";
-import { vars } from "@/components/application/gallery/fx-kit";
+import { ShotImg, vars } from "@/components/application/gallery/fx-kit";
 import { FOCUS } from "@/components/application/finance/fin-kit";
+import { Img } from "@/components/foundations/image/img";
 
 export {
   AVATARS,
@@ -57,7 +59,7 @@ export const img = (slug: string) => `/news/${slug}.webp`;
 /* eslint-disable @next/next/no-img-element */
 /** Full-bleed photo; `push` adds the slow Ken Burns settle on reveal. */
 export function Shot({ slug, className, alt = "", push }: { slug: string; className?: string; alt?: string; push?: boolean }) {
-  return <img src={img(slug)} alt={alt} loading="lazy" decoding="async" className={cx("fx-photo", push && "nw-kenburns", className)} />;
+  return <ShotImg src={img(slug)} alt={alt} className={cx("fx-photo", push && "nw-kenburns", className)} />;
 }
 
 /** A photo block with its own aspect ratio, for cards that stack media over text. */
@@ -120,7 +122,7 @@ export function Meta({ items, className }: { items: ReactNode[]; className?: str
 export function Byline({ src, name, role, light }: { src: string; name: string; role?: string; light?: boolean }) {
   return (
     <span className="flex min-w-0 items-center gap-2">
-      <img src={src} alt="" className="size-7 shrink-0 rounded-full object-cover" />
+      <Img src={src} alt="" className="size-7 shrink-0 rounded-full object-cover" />
       <span className="min-w-0">
         <span className={cx("block truncate text-caption-1-semibold", light ? "text-text-white" : "text-text-primary")}>{name}</span>
         {role ? <span className={cx("block truncate text-caption-2-medium", light ? "text-text-white/70" : "text-text-tertiary")}>{role}</span> : null}

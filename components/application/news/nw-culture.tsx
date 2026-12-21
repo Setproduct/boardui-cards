@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiCloseLine,
-  RiHeadphoneLine,
-  RiHeartLine,
-  RiMailLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiRefreshLine,
-  RiStarFill,
-  RiWifiOffLine,
-} from "@remixicon/react";
+import { RiArrowLeftSLine } from "@/components/foundations/icons/remix/RiArrowLeftSLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiHeadphoneLine } from "@/components/foundations/icons/remix/RiHeadphoneLine";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiMailLine } from "@/components/foundations/icons/remix/RiMailLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiWifiOffLine } from "@/components/foundations/icons/remix/RiWifiOffLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -32,6 +30,7 @@ import {
   usePrefersReducedMotion,
   vars,
 } from "@/components/application/news/nw-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 31 · Red-carpet gallery, 3:2. Cross-fade with a slight settle (slow out);
    the counter and caption swap together so the frame reads as one beat. */
@@ -108,7 +107,7 @@ export function WebStory() {
           <h3 className="mt-1 text-title-1-semibold text-balance">{title}</h3>
         </div>
         <div className="mt-4 flex items-center gap-2">
-          <img src={AVATARS.livia} alt="" className="size-6 rounded-full object-cover" />
+          <Img src={AVATARS.livia} alt="" className="size-6 rounded-full object-cover" />
           <span className="text-caption-1-semibold">Livia Saris · Style</span>
         </div>
       </div>

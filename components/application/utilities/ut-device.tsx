@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiBattery2ChargeLine,
-  RiCheckLine,
-  RiFlashlightFill,
-  RiFlashlightLine,
-  RiKey2Line,
-  RiMapPin2Line,
-  RiSparkling2Line,
-  RiStarFill,
-  RiVolumeUpLine,
-} from "@remixicon/react";
+import { RiBattery2ChargeLine } from "@/components/foundations/icons/remix/RiBattery2ChargeLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiFlashlightFill } from "@/components/foundations/icons/remix/RiFlashlightFill";
+import { RiFlashlightLine } from "@/components/foundations/icons/remix/RiFlashlightLine";
+import { RiKey2Line } from "@/components/foundations/icons/remix/RiKey2Line";
+import { RiMapPin2Line } from "@/components/foundations/icons/remix/RiMapPin2Line";
+import { RiSparkling2Line } from "@/components/foundations/icons/remix/RiSparkling2Line";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiVolumeUpLine } from "@/components/foundations/icons/remix/RiVolumeUpLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Slider } from "@/components/base/slider/slider";
@@ -28,6 +26,7 @@ import {
   tint,
   vars,
 } from "@/components/application/utilities/ut-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 01 · Cleanup hero · 21:9. Staging: one scan beam crosses a still photo;
    when it finishes, the headline and the storage bar change together. */
@@ -254,7 +253,7 @@ export function DuplicatePhotos() {
             })}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/photo/hero-cliff.webp" alt="" className="size-full object-cover" style={{ objectPosition: b.pos, filter: b.f }} />
+            <Img src="/photo/hero-cliff.webp" alt="" className="size-full object-cover" style={{ objectPosition: b.pos, filter: b.f }} />
             {best === i ? <RiStarFill className="absolute end-1.5 top-1.5 size-4 text-chart-8" aria-hidden /> : null}
           </button>
         ))}

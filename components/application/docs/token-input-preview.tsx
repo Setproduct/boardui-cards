@@ -1,6 +1,7 @@
 "use client";
 
-import { RiFileCodeLine, RiSearchEyeLine } from "@remixicon/react";
+import { RiFileCodeLine } from "@/components/foundations/icons/remix/RiFileCodeLine";
+import { RiSearchEyeLine } from "@/components/foundations/icons/remix/RiSearchEyeLine";
 import { cx } from "@/utils/cx";
 
 const FILES = [

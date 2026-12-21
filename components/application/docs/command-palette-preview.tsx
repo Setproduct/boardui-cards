@@ -1,6 +1,12 @@
 "use client";
 
-import { RiArrowDownLine, RiArrowUpLine, RiCornerDownLeftLine, RiFileAddLine, RiHome5Line, RiSearchLine, RiUserAddLine } from "@remixicon/react";
+import { RiArrowDownLine } from "@/components/foundations/icons/remix/RiArrowDownLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiCornerDownLeftLine } from "@/components/foundations/icons/remix/RiCornerDownLeftLine";
+import { RiFileAddLine } from "@/components/foundations/icons/remix/RiFileAddLine";
+import { RiHome5Line } from "@/components/foundations/icons/remix/RiHome5Line";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
 import { Kbd } from "@/components/base/kbd/kbd";
 import { cx } from "@/utils/cx";
 

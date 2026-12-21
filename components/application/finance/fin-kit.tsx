@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { RiArrowDownLine, RiArrowUpLine } from "@remixicon/react";
+import { RiArrowDownLine } from "@/components/foundations/icons/remix/RiArrowDownLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
 import { cx } from "@/utils/cx";
 import { useCountUp } from "@/hooks/use-count-up";
-import { vars } from "@/components/application/gallery/fx-kit";
+import { ShotImg, vars } from "@/components/application/gallery/fx-kit";
 import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
 
 /** SegmentedControl with a plain value/onChange API, so cards stay short. */
@@ -52,12 +53,15 @@ export function HoldButton({
   onDone,
   className,
   fillClassName = "bg-accent-500",
+  ariaLabel,
 }: {
   children: ReactNode;
   done?: ReactNode;
   onDone: () => void;
   className?: string;
   fillClassName?: string;
+  /** Accessible name for icon-only buttons; text buttons use their content. */
+  ariaLabel?: string;
 }) {
   const [holding, setHolding] = useState(false);
   const [complete, setComplete] = useState(false);
@@ -76,6 +80,7 @@ export function HoldButton({
   return (
     <button
       type="button"
+      aria-label={ariaLabel}
       data-holding={holding}
       onPointerDown={() => {
         setHolding(true);
@@ -167,7 +172,7 @@ export const money = (value: number, { cents = false, currency = "USD", compact 
 /* eslint-disable @next/next/no-img-element */
 /** Full-bleed photo that fills its positioned parent. */
 export function Shot({ slug, className, alt = "" }: { slug: string; className?: string; alt?: string }) {
-  return <img src={img(slug)} alt={alt} loading="lazy" decoding="async" className={cx("fx-photo", className)} />;
+  return <ShotImg src={img(slug)} alt={alt} className={cx("fx-photo", className)} />;
 }
 
 /** A photo block with its own aspect ratio, for cards that stack media over text. */

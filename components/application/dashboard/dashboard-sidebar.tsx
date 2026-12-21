@@ -10,22 +10,20 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import {
-  RiAsterisk,
-  RiBankLine,
-  RiCalendarLine,
-  RiChatAiLine,
-  RiCloseLine,
-  RiCustomerServiceLine,
-  RiHomeLine,
-  RiImageAiLine,
-  RiKanbanView2,
-  RiMegaphoneLine,
-  RiSearchLine,
-  RiSettings4Line,
-  RiSideBarFill,
-  RiUserSmileLine,
-} from "@remixicon/react";
+import { RiAsterisk } from "@/components/foundations/icons/remix/RiAsterisk";
+import { RiBankLine } from "@/components/foundations/icons/remix/RiBankLine";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiChatAiLine } from "@/components/foundations/icons/remix/RiChatAiLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiCustomerServiceLine } from "@/components/foundations/icons/remix/RiCustomerServiceLine";
+import { RiHomeLine } from "@/components/foundations/icons/remix/RiHomeLine";
+import { RiImageAiLine } from "@/components/foundations/icons/remix/RiImageAiLine";
+import { RiKanbanView2 } from "@/components/foundations/icons/remix/RiKanbanView2";
+import { RiMegaphoneLine } from "@/components/foundations/icons/remix/RiMegaphoneLine";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
+import { RiSettings4Line } from "@/components/foundations/icons/remix/RiSettings4Line";
+import { RiSideBarFill } from "@/components/foundations/icons/remix/RiSideBarFill";
+import { RiUserSmileLine } from "@/components/foundations/icons/remix/RiUserSmileLine";
 import { SettingsModal } from "@/components/application/settings/settings-modal";
 import { ThemeToggle } from "@/components/application/theme/theme-toggle";
 import { Counter } from "@/components/base/badges/counter";

@@ -2,26 +2,24 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiArrowRightUpLine,
-  RiBarChartBoxLine,
-  RiCalendarLine,
-  RiCloudOffLine,
-  RiDownloadLine,
-  RiDragMove2Line,
-  RiErrorWarningLine,
-  RiFileChartLine,
-  RiLockLine,
-  RiMoonClearLine,
-  RiNotification3Line,
-  RiPlugLine,
-  RiRefreshLine,
-  RiShip2Line,
-  RiSparkling2Line,
-  RiSunLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiBarChartBoxLine } from "@/components/foundations/icons/remix/RiBarChartBoxLine";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiCloudOffLine } from "@/components/foundations/icons/remix/RiCloudOffLine";
+import { RiDownloadLine } from "@/components/foundations/icons/remix/RiDownloadLine";
+import { RiDragMove2Line } from "@/components/foundations/icons/remix/RiDragMove2Line";
+import { RiErrorWarningLine } from "@/components/foundations/icons/remix/RiErrorWarningLine";
+import { RiFileChartLine } from "@/components/foundations/icons/remix/RiFileChartLine";
+import { RiLockLine } from "@/components/foundations/icons/remix/RiLockLine";
+import { RiMoonClearLine } from "@/components/foundations/icons/remix/RiMoonClearLine";
+import { RiNotification3Line } from "@/components/foundations/icons/remix/RiNotification3Line";
+import { RiPlugLine } from "@/components/foundations/icons/remix/RiPlugLine";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiShip2Line } from "@/components/foundations/icons/remix/RiShip2Line";
+import { RiSparkling2Line } from "@/components/foundations/icons/remix/RiSparkling2Line";
+import { RiSunLine } from "@/components/foundations/icons/remix/RiSunLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -46,6 +44,7 @@ import {
   useTick,
   vars,
 } from "@/components/application/dashboard-cards/db-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 91 · Port logistics · 21:9 hero. Slow in / out: the vessel glides along
    its lane and eases into berth; the ETA counter holds still. */
@@ -296,7 +295,7 @@ export function NotifSummary() {
       <ul className="fx-stagger grid gap-1">
         {[[AVATARS.maria, "Maria mentioned you in Q4 plan", "2m"], [AVATARS.john, "John approved the budget", "18m"], [AVATARS.ann, "Ann shared “Churn deep-dive”", "1h"]].map(([a, t, w], i) => (
           <li key={t} className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-background-secondary-default" style={vars({ "--i": i })}>
-            <img src={a} alt="" className="size-7 rounded-full object-cover" />
+            <Img src={a} alt="" className="size-7 rounded-full object-cover" />
             <span className="min-w-0 flex-1 truncate text-body-2-medium text-text-primary">{t}</span>
             <span className="text-caption-2-medium text-text-tertiary">{w}</span>
           </li>

@@ -2,18 +2,16 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
-import {
-  RiAdvertisementLine,
-  RiArrowRightUpLine,
-  RiFlaskLine,
-  RiGiftLine,
-  RiMailOpenLine,
-  RiMegaphoneLine,
-  RiSearchLine,
-  RiShareForwardLine,
-  RiShoppingBag3Line,
-  RiUserAddLine,
-} from "@remixicon/react";
+import { RiAdvertisementLine } from "@/components/foundations/icons/remix/RiAdvertisementLine";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiFlaskLine } from "@/components/foundations/icons/remix/RiFlaskLine";
+import { RiGiftLine } from "@/components/foundations/icons/remix/RiGiftLine";
+import { RiMailOpenLine } from "@/components/foundations/icons/remix/RiMailOpenLine";
+import { RiMegaphoneLine } from "@/components/foundations/icons/remix/RiMegaphoneLine";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
+import { RiShareForwardLine } from "@/components/foundations/icons/remix/RiShareForwardLine";
+import { RiShoppingBag3Line } from "@/components/foundations/icons/remix/RiShoppingBag3Line";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 import {
@@ -37,6 +35,7 @@ import {
   tint,
   vars,
 } from "@/components/application/dashboard-cards/db-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 73 · Campaign hero · 9:16 model. Staging: the creative is the hero; the
    one number that matters (ROAS) sits on glass, nothing else moves. */
@@ -482,7 +481,7 @@ export function Creators() {
       <ul className="fx-stagger grid gap-2">
         {rows.map(([a, h, f, e], i) => (
           <li key={h} className="flex items-center gap-3 rounded-2xl bg-background-secondary-default p-2.5" style={vars({ "--i": i })}>
-            <img src={a} alt="" className="size-10 rounded-full object-cover" />
+            <Img src={a} alt="" className="size-10 rounded-full object-cover" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-body-2-semibold text-text-primary">{h}</p>
               <p className="text-caption-1-medium text-text-tertiary">{num(f)} followers</p>

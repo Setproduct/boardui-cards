@@ -9,14 +9,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  RiDeleteBin6Line,
-  RiDownload2Line,
-  RiEditLine,
-  RiFileCopyLine,
-  RiMore2Fill,
-  RiSearchLine,
-} from "@remixicon/react";
+import { RiDeleteBin6Line } from "@/components/foundations/icons/remix/RiDeleteBin6Line";
+import { RiDownload2Line } from "@/components/foundations/icons/remix/RiDownload2Line";
+import { RiEditLine } from "@/components/foundations/icons/remix/RiEditLine";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiMore2Fill } from "@/components/foundations/icons/remix/RiMore2Fill";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
 import { Focusable } from "react-aria-components";
 import { Chip } from "@/components/base/badges/chip";
 import { IconButton } from "@/components/base/buttons/icon-button";
@@ -35,6 +33,7 @@ import { Select, SelectItem } from "@/components/base/select/select";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
 import { ChevronSortDown } from "@/components/foundations/icons/chevrons";
 import { cx } from "@/utils/cx";
+import { Img } from "@/components/foundations/image/img";
 
 /**
  * Figma sources: Board UI → "Upload file" (node 4105:25269, default),
@@ -115,15 +114,15 @@ function StoredFileIcon({ kind }: { kind: FileKind }) {
     return localize((
       <>
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative registry-packaged SVG */}
-        <img src={light} alt="" className="theme-asset-light size-6 shrink-0 object-contain" />
+        <Img src={light} alt="" className="theme-asset-light size-6 shrink-0 object-contain" />
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative registry-packaged SVG */}
-        <img src={dark} alt="" className="theme-asset-dark size-6 shrink-0 object-contain" />
+        <Img src={dark} alt="" className="theme-asset-dark size-6 shrink-0 object-contain" />
       </>
     ));
   }
 
   // eslint-disable-next-line @next/next/no-img-element -- decorative registry-packaged SVG
-  return localize(<img src={light} alt="" className="size-6 shrink-0 object-contain" />);
+  return localize(<Img src={light} alt="" className="size-6 shrink-0 object-contain" />);
 }
 
 /** mulberry32 — deterministic PRNG so the mock inventory is stable across

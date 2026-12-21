@@ -9,7 +9,7 @@ import {
   TagList as AriaTagList,
 } from "react-aria-components";
 import type { TagGroupProps as AriaTagGroupProps, TagProps as AriaTagProps } from "react-aria-components";
-import { RiCloseLine } from "@remixicon/react";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
 import { CHIP_COLORS } from "@/components/base/badges/chip";
 import type { ChipColor } from "@/components/base/badges/chip";
 import { HintText } from "@/components/base/input/hint-text";

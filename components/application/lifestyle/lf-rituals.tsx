@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiCupLine,
-  RiFlowerLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiQuillPenLine,
-  RiRefreshLine,
-  RiSkipForwardFill,
-  RiSunLine,
-  RiWifiOffLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCupLine } from "@/components/foundations/icons/remix/RiCupLine";
+import { RiFlowerLine } from "@/components/foundations/icons/remix/RiFlowerLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiQuillPenLine } from "@/components/foundations/icons/remix/RiQuillPenLine";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSkipForwardFill } from "@/components/foundations/icons/remix/RiSkipForwardFill";
+import { RiSunLine } from "@/components/foundations/icons/remix/RiSunLine";
+import { RiWifiOffLine } from "@/components/foundations/icons/remix/RiWifiOffLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -32,6 +30,7 @@ import {
   usePrefersReducedMotion,
   vars,
 } from "@/components/application/lifestyle/lf-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 46 · Pour-over · 4:5. A brew timer: drips fall with ease-in (gravity
    accelerates), steam rises, the ring fills in real time while brewing. */
@@ -391,7 +390,7 @@ export function PhotoMemories() {
       <div className="lf-fan relative mx-auto mt-4 h-44 w-full max-w-72">
         {POLAROIDS.map((p, i) => (
           <figure key={p.slug} className="absolute start-1/2 top-2 -ms-14 w-28 rounded-md bg-background-primary-default p-1.5 pb-5 shadow-md ring-1 ring-border-button-default" style={vars({ "--r": p.r, "--i": i })}>
-            <img src={img(p.slug)} alt="" className="aspect-square w-full rounded-sm object-cover" loading="lazy" />
+            <Img src={img(p.slug)} alt="" className="aspect-square w-full rounded-sm object-cover" loading="lazy" />
             <figcaption className="absolute inset-x-0 bottom-0.5 text-center text-caption-2-medium text-text-secondary">{p.c}</figcaption>
           </figure>
         ))}
@@ -456,7 +455,7 @@ export function OfflineSaved() {
           { k: "Kolymbithres beach", i: RiSunLine, s: "beach-towel" },
         ].map((r) => (
           <li key={r.k} className="flex items-center gap-3 py-2.5">
-            <img src={img(r.s)} alt="" className="size-10 rounded-lg object-cover" loading="lazy" />
+            <Img src={img(r.s)} alt="" className="size-10 rounded-lg object-cover" loading="lazy" />
             <span className="flex-1 text-body-medium text-text-primary">{r.k}</span>
             <r.i className="size-4 text-foreground-icon-tertiary" aria-hidden />
           </li>

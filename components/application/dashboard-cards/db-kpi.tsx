@@ -1,21 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiArrowDownLine,
-  RiArrowRightUpLine,
-  RiArrowUpLine,
-  RiFlashlightLine,
-  RiHeartPulseLine,
-  RiLineChartLine,
-  RiMoneyDollarCircleLine,
-  RiPulseLine,
-  RiShoppingCartLine,
-  RiTargetLine,
-  RiTimerLine,
-  RiUserLine,
-  RiUserUnfollowLine,
-} from "@remixicon/react";
+import { RiArrowDownLine } from "@/components/foundations/icons/remix/RiArrowDownLine";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiFlashlightLine } from "@/components/foundations/icons/remix/RiFlashlightLine";
+import { RiHeartPulseLine } from "@/components/foundations/icons/remix/RiHeartPulseLine";
+import { RiLineChartLine } from "@/components/foundations/icons/remix/RiLineChartLine";
+import { RiMoneyDollarCircleLine } from "@/components/foundations/icons/remix/RiMoneyDollarCircleLine";
+import { RiPulseLine } from "@/components/foundations/icons/remix/RiPulseLine";
+import { RiShoppingCartLine } from "@/components/foundations/icons/remix/RiShoppingCartLine";
+import { RiTargetLine } from "@/components/foundations/icons/remix/RiTargetLine";
+import { RiTimerLine } from "@/components/foundations/icons/remix/RiTimerLine";
+import { RiUserLine } from "@/components/foundations/icons/remix/RiUserLine";
+import { RiUserUnfollowLine } from "@/components/foundations/icons/remix/RiUserUnfollowLine";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 import {

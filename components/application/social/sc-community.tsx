@@ -1,22 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiArrowDownSLine,
-  RiArrowUpSLine,
-  RiCalendarEventLine,
-  RiCameraLine,
-  RiChat3Line,
-  RiEyeOffLine,
-  RiFlagLine,
-  RiGroupLine,
-  RiHashtag,
-  RiLockLine,
-  RiMapPin2Line,
-  RiShieldCheckLine,
-  RiUserHeartLine,
-  RiWifiOffLine,
-} from "@remixicon/react";
+import { RiArrowDownSLine } from "@/components/foundations/icons/remix/RiArrowDownSLine";
+import { RiArrowUpSLine } from "@/components/foundations/icons/remix/RiArrowUpSLine";
+import { RiCalendarEventLine } from "@/components/foundations/icons/remix/RiCalendarEventLine";
+import { RiCameraLine } from "@/components/foundations/icons/remix/RiCameraLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiEyeOffLine } from "@/components/foundations/icons/remix/RiEyeOffLine";
+import { RiFlagLine } from "@/components/foundations/icons/remix/RiFlagLine";
+import { RiGroupLine } from "@/components/foundations/icons/remix/RiGroupLine";
+import { RiHashtag } from "@/components/foundations/icons/remix/RiHashtag";
+import { RiLockLine } from "@/components/foundations/icons/remix/RiLockLine";
+import { RiMapPin2Line } from "@/components/foundations/icons/remix/RiMapPin2Line";
+import { RiShieldCheckLine } from "@/components/foundations/icons/remix/RiShieldCheckLine";
+import { RiUserHeartLine } from "@/components/foundations/icons/remix/RiUserHeartLine";
+import { RiWifiOffLine } from "@/components/foundations/icons/remix/RiWifiOffLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Switch } from "@/components/base/switch/switch";

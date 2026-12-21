@@ -2,15 +2,13 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiLeafLine,
-  RiNotification3Line,
-  RiPlantLine,
-  RiStarFill,
-  RiStarLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiLeafLine } from "@/components/foundations/icons/remix/RiLeafLine";
+import { RiNotification3Line } from "@/components/foundations/icons/remix/RiNotification3Line";
+import { RiPlantLine } from "@/components/foundations/icons/remix/RiPlantLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiStarLine } from "@/components/foundations/icons/remix/RiStarLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -34,6 +32,7 @@ import {
   usePrefersReducedMotion,
   vars,
 } from "@/components/application/finance/fin-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 58 — Portfolio hero · 21:9. Value rolls up, the line draws under it. */
 export function PortfolioHero() {
@@ -210,7 +209,7 @@ export function LiveHolding() {
           <p className="text-body-semibold text-text-primary">NVIDIA</p>
           <p className="text-caption-1-regular text-text-tertiary">12 shares · NASDAQ</p>
         </div>
-        <span className="fx-pulse size-2 rounded-full bg-status-lime-text" aria-label="Live" />
+        <span role="img" className="fx-pulse size-2 rounded-full bg-status-lime-text" aria-label="Live" />
       </div>
       <div className="flex items-baseline justify-between">
         <Odometer value={money(p, { cents: true })} className="text-display-4-semibold text-text-primary" />
@@ -544,7 +543,7 @@ export function InvestorClub() {
         <div className="flex items-center gap-3">
           <span className="fx-fan flex">
             {[AVATARS.aspen, AVATARS.jaydon, AVATARS.maria, AVATARS.ann].map((s, i) => (
-              <img key={s} src={s} alt="" className={cx("size-8 rounded-full object-cover ring-2 ring-background-primary-default", i > 0 && "-ms-2.5")} style={vars({ "--i": i, "--arc": [0, 6, 6, 0][i], "--tilt": [-6, -2, 2, 6][i] })} />
+              <Img key={s} src={s} alt="" className={cx("size-8 rounded-full object-cover ring-2 ring-background-primary-default", i > 0 && "-ms-2.5")} style={vars({ "--i": i, "--arc": [0, 6, 6, 0][i], "--tilt": [-6, -2, 2, 6][i] })} />
             ))}
           </span>
           <p className="text-caption-1-medium text-text-tertiary tabular-nums">{joined ? "You + 1,284" : "1,284"} members</p>

@@ -17,7 +17,11 @@ import {
   useFilter,
 } from "react-aria-components";
 import type { Key, MenuItemProps as AriaMenuItemProps } from "react-aria-components";
-import { RiArrowDownLine, RiArrowUpLine, RiCloseCircleFill, RiCornerDownLeftLine, RiSearchLine } from "@remixicon/react";
+import { RiArrowDownLine } from "@/components/foundations/icons/remix/RiArrowDownLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiCloseCircleFill } from "@/components/foundations/icons/remix/RiCloseCircleFill";
+import { RiCornerDownLeftLine } from "@/components/foundations/icons/remix/RiCornerDownLeftLine";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
 import { Kbd } from "@/components/base/kbd/kbd";
 import { useDirection } from "@/components/foundations/direction/direction";
 import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";

@@ -4,19 +4,17 @@ import { useTemplateCopy, useTemplateLanguageSelector } from "@/components/found
 
 import { useDirection } from "@/components/foundations/direction/direction";
 import { useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
-import {
-  RiBankCardLine,
-  RiBankLine,
-  RiBox3Line,
-  RiFolder6Line,
-  RiGroupLine,
-  RiLogoutBoxRLine,
-  RiMessage2Line,
-  RiNotification3Line,
-  RiPaletteLine,
-  RiSchoolLine,
-  RiShieldUserLine,
-} from "@remixicon/react";
+import { RiBankCardLine } from "@/components/foundations/icons/remix/RiBankCardLine";
+import { RiBankLine } from "@/components/foundations/icons/remix/RiBankLine";
+import { RiBox3Line } from "@/components/foundations/icons/remix/RiBox3Line";
+import { RiFolder6Line } from "@/components/foundations/icons/remix/RiFolder6Line";
+import { RiGroupLine } from "@/components/foundations/icons/remix/RiGroupLine";
+import { RiLogoutBoxRLine } from "@/components/foundations/icons/remix/RiLogoutBoxRLine";
+import { RiMessage2Line } from "@/components/foundations/icons/remix/RiMessage2Line";
+import { RiNotification3Line } from "@/components/foundations/icons/remix/RiNotification3Line";
+import { RiPaletteLine } from "@/components/foundations/icons/remix/RiPaletteLine";
+import { RiSchoolLine } from "@/components/foundations/icons/remix/RiSchoolLine";
+import { RiShieldUserLine } from "@/components/foundations/icons/remix/RiShieldUserLine";
 import {
   Button as AriaButton,
   Dialog as AriaDialog,

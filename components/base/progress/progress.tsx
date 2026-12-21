@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ProgressBar as AriaProgressBar } from "react-aria-components";
-import type { ProgressBarProps as AriaProgressBarProps } from "react-aria-components";
+import { ProgressBar as AriaProgressBar } from "react-aria-components/ProgressBar";
+import type { ProgressBarProps as AriaProgressBarProps } from "react-aria-components/ProgressBar";
 import { Label } from "@/components/base/input/label";
 import { SpinnerGlyph } from "@/components/base/spinner/spinner";
 import { useDirection } from "@/components/foundations/direction/direction";

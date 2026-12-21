@@ -1,12 +1,18 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 
-import { Drawer } from "@/components/base/drawer/drawer";
 import { FooterCurtain } from "@/components/application/footers/footer-curtain";
 import { GalleryNav, GalleryTopBar } from "@/components/application/gallery/gallery-nav";
 import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";
 import { cx } from "@/utils/cx";
+
+// The mobile category drawer is the only thing on a gallery page that pulls in
+// the modal/dialog stack; load it the first time the menu is opened.
+const Drawer = dynamic(() => import("@/components/base/drawer/drawer").then((mod) => mod.Drawer), {
+  ssr: false,
+});
 
 /**
  * The gallery's page frame: a sticky top bar, a sticky category rail, the page
@@ -37,6 +43,7 @@ export function GalleryShell({
   actions?: ReactNode;
 }) {
   const [navOpen, setNavOpen] = useState(false);
+  const [drawerMounted, setDrawerMounted] = useState(false);
   const fade = useScrollFade();
   // The page sheet the footer lifts out from under: same ref serves the
   // preview route and every gallery page.
@@ -51,7 +58,13 @@ export function GalleryShell({
         ref={contentRef}
         className="relative z-10 rounded-b-3xl border-b border-border-button-default bg-background-full shadow-sm"
       >
-        <GalleryTopBar onOpenNav={() => setNavOpen(true)} actions={actions} />
+        <GalleryTopBar
+          onOpenNav={() => {
+            setDrawerMounted(true);
+            setNavOpen(true);
+          }}
+          actions={actions}
+        />
 
         <div className="gallery-shell__body">
           <aside className="gallery-rail" aria-label="Secondary">
@@ -71,38 +84,40 @@ export function GalleryShell({
 
         {/* Below lg the rail rides in as a drawer, so the same list serves a
             phone without a second implementation to keep in sync. */}
-        <Drawer
-          isOpen={navOpen}
-          onOpenChange={setNavOpen}
-          placement="start"
-          size="sm"
-          aria-label="Card categories"
-        >
-          {({ close }) => (
-            <div className="flex h-full min-h-0 flex-col gap-4 p-4">
-              <div className="flex items-center justify-between">
-                <p className="m-0 text-body-medium font-semibold text-text-primary">Categories</p>
-                <button
-                  type="button"
-                  onClick={close}
-                  className="cursor-pointer rounded-md px-2 py-1 text-caption-1-medium text-text-secondary outline-none transition-colors duration-150 ease hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-                >
-                  Close
-                </button>
-              </div>
-              <div className="relative min-h-0 flex-1">
-                <div onScroll={fade.onScroll} className="h-full overflow-y-auto">
-                  <GalleryNav
-                    activeFormat={activeFormat}
-                    onNavigate={close}
-                    inline
-                  />
+        {drawerMounted ? (
+          <Drawer
+            isOpen={navOpen}
+            onOpenChange={setNavOpen}
+            placement="start"
+            size="sm"
+            aria-label="Card categories"
+          >
+            {({ close }) => (
+              <div className="flex h-full min-h-0 flex-col gap-4 p-4">
+                <div className="flex items-center justify-between">
+                  <p className="m-0 text-body-medium font-semibold text-text-primary">Categories</p>
+                  <button
+                    type="button"
+                    onClick={close}
+                    className="cursor-pointer rounded-md px-2 py-1 text-caption-1-medium text-text-secondary outline-none transition-colors duration-150 ease hover:text-text-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+                  >
+                    Close
+                  </button>
                 </div>
-                <ScrollFade progress={fade.progress} surfaceClassName="from-background-primary-default" />
+                <div className="relative min-h-0 flex-1">
+                  <div onScroll={fade.onScroll} className="h-full overflow-y-auto">
+                    <GalleryNav
+                      activeFormat={activeFormat}
+                      onNavigate={close}
+                      inline
+                    />
+                  </div>
+                  <ScrollFade progress={fade.progress} surfaceClassName="from-background-primary-default" />
+                </div>
               </div>
-            </div>
-          )}
-        </Drawer>
+            )}
+          </Drawer>
+        ) : null}
       </div>
 
       <FooterCurtain contentRef={contentRef} />

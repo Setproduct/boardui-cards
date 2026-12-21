@@ -1,19 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiArrowRightSLine,
-  RiCalendarLine,
-  RiCheckLine,
-  RiCloseLine,
-  RiFireFill,
-  RiFlagLine,
-  RiHashtag,
-  RiInboxArchiveLine,
-  RiTimeLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiFireFill } from "@/components/foundations/icons/remix/RiFireFill";
+import { RiFlagLine } from "@/components/foundations/icons/remix/RiFlagLine";
+import { RiHashtag } from "@/components/foundations/icons/remix/RiHashtag";
+import { RiInboxArchiveLine } from "@/components/foundations/icons/remix/RiInboxArchiveLine";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -31,6 +29,7 @@ import {
   Tick,
   vars,
 } from "@/components/application/productivity/pr-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 01 · Today hero · 21:9. Slow in / slow out: the desk drifts in over
    twenty-eight seconds, so the morning feels alive without moving at you.
@@ -171,7 +170,7 @@ export function KanbanBoard() {
                 <article key={`${c.id}-${c.n}`} className={cx("pr-nudge-host flex flex-col gap-2 rounded-xl border border-border-button-default bg-background-primary-default p-3 shadow-xs", c.n > 0 && "pr-land")}>
                   <p className={cx("text-body-2-semibold", col === "done" ? "text-text-tertiary line-through" : "text-text-primary")}>{c.t}</p>
                   <div className="flex items-center gap-2">
-                    <img src={c.who} alt="" className="size-5 rounded-full object-cover" />
+                    <Img src={c.who} alt="" className="size-5 rounded-full object-cover" />
                     <span className="text-caption-1-medium text-text-tertiary">{c.tag}</span>
                     <button
                       type="button"

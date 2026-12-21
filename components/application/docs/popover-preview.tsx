@@ -1,6 +1,6 @@
 "use client";
 
-import { RiInformationLine } from "@remixicon/react";
+import { RiInformationLine } from "@/components/foundations/icons/remix/RiInformationLine";
 import { Button } from "@/components/base/buttons/button";
 import { TOOLTIP_CARETS } from "@/components/base/tooltip/tooltip";
 

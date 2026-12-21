@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiAlarmWarningLine,
-  RiArrowUpDownLine,
-  RiCheckLine,
-  RiCompass3Line,
-  RiFireLine,
-  RiFlightTakeoffLine,
-  RiNotification3Line,
-  RiRefreshLine,
-  RiRestaurant2Line,
-  RiRoadMapLine,
-  RiWifiOffLine,
-} from "@remixicon/react";
+import { RiAlarmWarningLine } from "@/components/foundations/icons/remix/RiAlarmWarningLine";
+import { RiArrowUpDownLine } from "@/components/foundations/icons/remix/RiArrowUpDownLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCompass3Line } from "@/components/foundations/icons/remix/RiCompass3Line";
+import { RiFireLine } from "@/components/foundations/icons/remix/RiFireLine";
+import { RiFlightTakeoffLine } from "@/components/foundations/icons/remix/RiFlightTakeoffLine";
+import { RiNotification3Line } from "@/components/foundations/icons/remix/RiNotification3Line";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiRestaurant2Line } from "@/components/foundations/icons/remix/RiRestaurant2Line";
+import { RiRoadMapLine } from "@/components/foundations/icons/remix/RiRoadMapLine";
+import { RiWifiOffLine } from "@/components/foundations/icons/remix/RiWifiOffLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Slider } from "@/components/base/slider/slider";

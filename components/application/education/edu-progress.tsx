@@ -1,25 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiAwardFill,
-  RiBookOpenFill,
-  RiCodeSSlashFill,
-  RiDownload2Line,
-  RiFlashlightFill,
-  RiLinkedinBoxFill,
-  RiMedalFill,
-  RiMoonClearFill,
-  RiPauseFill,
-  RiPlayFill,
-  RiRestartLine,
-  RiRocket2Fill,
-  RiShieldStarFill,
-  RiTrophyFill,
-} from "@remixicon/react";
+import { RiAwardFill } from "@/components/foundations/icons/remix/RiAwardFill";
+import { RiBookOpenFill } from "@/components/foundations/icons/remix/RiBookOpenFill";
+import { RiCodeSSlashFill } from "@/components/foundations/icons/remix/RiCodeSSlashFill";
+import { RiDownload2Line } from "@/components/foundations/icons/remix/RiDownload2Line";
+import { RiFlashlightFill } from "@/components/foundations/icons/remix/RiFlashlightFill";
+import { RiLinkedinBoxFill } from "@/components/foundations/icons/remix/RiLinkedinBoxFill";
+import { RiMedalFill } from "@/components/foundations/icons/remix/RiMedalFill";
+import { RiMoonClearFill } from "@/components/foundations/icons/remix/RiMoonClearFill";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRestartLine } from "@/components/foundations/icons/remix/RiRestartLine";
+import { RiRocket2Fill } from "@/components/foundations/icons/remix/RiRocket2Fill";
+import { RiShieldStarFill } from "@/components/foundations/icons/remix/RiShieldStarFill";
+import { RiTrophyFill } from "@/components/foundations/icons/remix/RiTrophyFill";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, vars } from "@/components/application/gallery/fx-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 17 — Streak, 1:1. A flame that never stands still; the week fills in order. */
 export function StreakFlame() {
@@ -132,7 +131,7 @@ export function LearningPath() {
         </svg>
         <div className="edu-walker pointer-events-none absolute left-0 top-0 z-10" data-moving={moving} style={vars({ "--path": `path("${PATH}")`, "--at": `${NODES[stop].at}%` })}>
           <span>
-            <img src={AVATARS.kianna} alt="" className="size-9 -translate-y-5 rounded-full object-cover ring-4 ring-accent-500" />
+            <Img src={AVATARS.kianna} alt="" className="size-9 -translate-y-5 rounded-full object-cover ring-4 ring-accent-500" />
           </span>
         </div>
         {NODES.map((node, i) => (

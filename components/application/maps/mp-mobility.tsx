@@ -1,21 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiBikeLine,
-  RiChargingPile2Line,
-  RiCheckLine,
-  RiDownloadCloud2Line,
-  RiFlashlightFill,
-  RiGpsLine,
-  RiLockUnlockLine,
-  RiParkingBoxLine,
-  RiRefreshLine,
-  RiSubtractLine,
-  RiTrainLine,
-  RiUserLocationLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiBikeLine } from "@/components/foundations/icons/remix/RiBikeLine";
+import { RiChargingPile2Line } from "@/components/foundations/icons/remix/RiChargingPile2Line";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiDownloadCloud2Line } from "@/components/foundations/icons/remix/RiDownloadCloud2Line";
+import { RiFlashlightFill } from "@/components/foundations/icons/remix/RiFlashlightFill";
+import { RiGpsLine } from "@/components/foundations/icons/remix/RiGpsLine";
+import { RiLockUnlockLine } from "@/components/foundations/icons/remix/RiLockUnlockLine";
+import { RiParkingBoxLine } from "@/components/foundations/icons/remix/RiParkingBoxLine";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSubtractLine } from "@/components/foundations/icons/remix/RiSubtractLine";
+import { RiTrainLine } from "@/components/foundations/icons/remix/RiTrainLine";
+import { RiUserLocationLine } from "@/components/foundations/icons/remix/RiUserLocationLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { cx } from "@/utils/cx";
@@ -34,6 +32,7 @@ import {
   usePrefersReducedMotion,
   vars,
 } from "@/components/application/maps/mp-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 15 · EV charging · 4:3. Timing: the battery fills in steady pulses — a
    charge is slow and even, so the motion is too; the bolt flickers once. */
@@ -209,7 +208,7 @@ export function FriendsLive() {
           <div key={f.name} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${f.x}%`, top: `${f.y}%` }}>
             <span className="mp-ping absolute inset-0 rounded-full bg-accent-500" style={{ animationDelay: f.d }} aria-hidden />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={f.src} alt={f.name} className="relative size-10 rounded-full border-[3px] border-background-primary-default object-cover shadow-md" />
+            <Img src={f.src} alt={f.name} className="relative size-10 rounded-full border-[3px] border-background-primary-default object-cover shadow-md" />
           </div>
         ))}
       </div>

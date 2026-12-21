@@ -1,24 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiAtLine,
-  RiCameraLine,
-  RiChat3Line,
-  RiCheckDoubleLine,
-  RiCheckLine,
-  RiEmotionLine,
-  RiErrorWarningFill,
-  RiHeart3Fill,
-  RiMicLine,
-  RiNotification3Line,
-  RiPhoneLine,
-  RiReplyLine,
-  RiSendPlane2Fill,
-  RiUserFollowLine,
-  RiVideoOnLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiAtLine } from "@/components/foundations/icons/remix/RiAtLine";
+import { RiCameraLine } from "@/components/foundations/icons/remix/RiCameraLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiCheckDoubleLine } from "@/components/foundations/icons/remix/RiCheckDoubleLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiEmotionLine } from "@/components/foundations/icons/remix/RiEmotionLine";
+import { RiErrorWarningFill } from "@/components/foundations/icons/remix/RiErrorWarningFill";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiMicLine } from "@/components/foundations/icons/remix/RiMicLine";
+import { RiNotification3Line } from "@/components/foundations/icons/remix/RiNotification3Line";
+import { RiPhoneLine } from "@/components/foundations/icons/remix/RiPhoneLine";
+import { RiReplyLine } from "@/components/foundations/icons/remix/RiReplyLine";
+import { RiSendPlane2Fill } from "@/components/foundations/icons/remix/RiSendPlane2Fill";
+import { RiUserFollowLine } from "@/components/foundations/icons/remix/RiUserFollowLine";
+import { RiVideoOnLine } from "@/components/foundations/icons/remix/RiVideoOnLine";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import {
@@ -32,6 +30,7 @@ import {
   vars,
   type PersonKey,
 } from "@/components/application/social/sc-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /** A bubble that lands from its own side. `mine` flips side and tone. */
 function Bubble({ mine, children, i = 0, now, className }: { mine?: boolean; children: React.ReactNode; i?: number; now?: boolean; className?: string }) {
@@ -339,7 +338,7 @@ export function GroupChat() {
     <FxCard label="Group chat" className="flex flex-col">
       <div className="flex items-center gap-3 border-b border-separator-border p-4">
         <span className="grid size-11 shrink-0 grid-cols-2 overflow-hidden rounded-2xl">
-          {(["zara", "leo", "kenji", "amara"] as PersonKey[]).map((w) => <img key={w} src={PEOPLE[w].src} alt="" className="size-full object-cover" />)}
+          {(["zara", "leo", "kenji", "amara"] as PersonKey[]).map((w) => <Img key={w} src={PEOPLE[w].src} alt="" className="size-full object-cover" />)}
         </span>
         <div className="min-w-0">
           <p className="truncate text-body-semibold text-text-primary">Rooftop crew 🌇</p>

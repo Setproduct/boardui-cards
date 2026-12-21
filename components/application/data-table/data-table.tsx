@@ -3,16 +3,14 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useMemo, useState } from "react";
-import {
-  RiArchiveLine,
-  RiDeleteBin6Line,
-  RiDownload2Line,
-  RiEditLine,
-  RiFileCopyLine,
-  RiMore2Fill,
-  RiSearchLine,
-  RiUserLine,
-} from "@remixicon/react";
+import { RiArchiveLine } from "@/components/foundations/icons/remix/RiArchiveLine";
+import { RiDeleteBin6Line } from "@/components/foundations/icons/remix/RiDeleteBin6Line";
+import { RiDownload2Line } from "@/components/foundations/icons/remix/RiDownload2Line";
+import { RiEditLine } from "@/components/foundations/icons/remix/RiEditLine";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiMore2Fill } from "@/components/foundations/icons/remix/RiMore2Fill";
+import { RiSearchLine } from "@/components/foundations/icons/remix/RiSearchLine";
+import { RiUserLine } from "@/components/foundations/icons/remix/RiUserLine";
 import { Focusable } from "react-aria-components";
 import {
   flexRender,

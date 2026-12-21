@@ -1,7 +1,7 @@
 "use client";
 
 import type { HTMLAttributes, ReactNode } from "react";
-import { I18nProvider, useLocale } from "react-aria-components";
+import { I18nProvider, useLocale } from "react-aria-components/I18nProvider";
 import { cx } from "@/utils/cx";
 
 export type Direction = "ltr" | "rtl";

@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightSLine,
-  RiCupLine,
-  RiNotificationOffLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiRefreshLine,
-  RiSunLine,
-  RiVideoOnLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCupLine } from "@/components/foundations/icons/remix/RiCupLine";
+import { RiNotificationOffLine } from "@/components/foundations/icons/remix/RiNotificationOffLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSunLine } from "@/components/foundations/icons/remix/RiSunLine";
+import { RiVideoOnLine } from "@/components/foundations/icons/remix/RiVideoOnLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Switch } from "@/components/base/switch/switch";
@@ -29,6 +27,7 @@ import {
   mmss,
   vars,
 } from "@/components/application/productivity/pr-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /** Counts down once a second while `on`; reset returns it to `from`. */
 function useCountdown(from: number, on: boolean) {
@@ -400,7 +399,7 @@ export function TeamClocks() {
                 <circle cx={x} cy={day ? y : 34} r="5" className={day ? "fill-status-orange-text" : "fill-foreground-icon-tertiary"} />
               </svg>
               <div className="flex items-center gap-2">
-                <img src={z.who} alt="" className="size-6 rounded-full object-cover" />
+                <Img src={z.who} alt="" className="size-6 rounded-full object-cover" />
                 <div className="min-w-0">
                   <p className="text-body-2-semibold text-text-primary tabular-nums">{String(Math.floor(h)).padStart(2, "0")}:{h % 1 ? "30" : "00"}</p>
                   <p className="truncate text-caption-2-medium text-text-tertiary">{z.city}</p>

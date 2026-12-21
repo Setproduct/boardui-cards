@@ -1,4 +1,4 @@
-import { RiArrowRightUpLine } from "@remixicon/react";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
 
 import { cx } from "@/utils/cx";
 import type { FooterLink } from "@/components/application/footers/footer-links";

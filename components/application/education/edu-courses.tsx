@@ -1,23 +1,22 @@
 "use client";
 
 import { useEffect, useState, type PointerEvent } from "react";
-import {
-  RiArrowDownSLine,
-  RiArrowRightLine,
-  RiArrowRightUpLine,
-  RiCheckLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiPlayLine,
-  RiStarFill,
-  RiTimeLine,
-} from "@remixicon/react";
+import { RiArrowDownSLine } from "@/components/foundations/icons/remix/RiArrowDownSLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiPlayLine } from "@/components/foundations/icons/remix/RiPlayLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Faces, Photo, vars } from "@/components/application/gallery/fx-kit";
 import { EDU } from "./edu-art";
+import { Img } from "@/components/foundations/image/img";
 
 export function Stars({ value, className }: { value: number; className?: string }) {
   return (
@@ -312,7 +311,7 @@ export function ContinueList() {
         {rows.map((row, i) => (
           <li key={row.title} className="group flex items-center gap-3 py-3" style={vars({ "--i": i })}>
             <div className="relative size-14 shrink-0 overflow-hidden rounded-xl">
-              <img src={row.src} alt="" className="size-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <Img src={row.src} alt="" className="size-full object-cover transition-transform duration-500 group-hover:scale-110" />
               <span className="absolute inset-0 grid place-items-center bg-foreground-full/30 text-text-white opacity-0 transition-opacity group-hover:opacity-100">
                 <RiPlayFill className="size-5" aria-hidden />
               </span>
@@ -355,7 +354,7 @@ export function SubjectMosaic() {
         {tiles.map((tile, i) => (
           <li key={tile.label} className={cx("relative overflow-hidden rounded-2xl", tile.className)} style={vars({ "--i": i })}>
             <a href="#" className="fx-cta group block size-full text-text-white outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus-ring">
-              <img src={tile.src} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <Img src={tile.src} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110" />
               <span className="fx-scrim-b absolute inset-0" />
               <span className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-1">
                 <span>

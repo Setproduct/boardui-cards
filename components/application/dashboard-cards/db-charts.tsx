@@ -1,7 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RiBarChart2Line, RiDonutChartLine, RiFilter3Line, RiGlobalLine, RiPieChart2Line, RiStackLine } from "@remixicon/react";
+import { RiBarChart2Line } from "@/components/foundations/icons/remix/RiBarChart2Line";
+import { RiDonutChartLine } from "@/components/foundations/icons/remix/RiDonutChartLine";
+import { RiFilter3Line } from "@/components/foundations/icons/remix/RiFilter3Line";
+import { RiGlobalLine } from "@/components/foundations/icons/remix/RiGlobalLine";
+import { RiPieChart2Line } from "@/components/foundations/icons/remix/RiPieChart2Line";
+import { RiStackLine } from "@/components/foundations/icons/remix/RiStackLine";
 import { cx } from "@/utils/cx";
 import {
   Code,

@@ -21,7 +21,8 @@ import type {
   ListBoxItemProps as AriaListBoxItemProps,
   ListBoxSectionProps as AriaListBoxSectionProps,
 } from "react-aria-components";
-import { RiCheckLine, RiCloseLine } from "@remixicon/react";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
 import { CHIP_COLORS } from "@/components/base/badges/chip";
 import type { ChipColor } from "@/components/base/badges/chip";
 import { CheckboxGlyph } from "@/components/base/checkbox/checkbox-glyph";

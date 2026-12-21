@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import {
-  RiArrowRightLine,
-  RiCalendarEventLine,
-  RiCheckLine,
-  RiMapPin2Line,
-  RiMicFill,
-  RiQrCodeLine,
-  RiStarLine,
-  RiTicket2Line,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCalendarEventLine } from "@/components/foundations/icons/remix/RiCalendarEventLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiMapPin2Line } from "@/components/foundations/icons/remix/RiMapPin2Line";
+import { RiMicFill } from "@/components/foundations/icons/remix/RiMicFill";
+import { RiQrCodeLine } from "@/components/foundations/icons/remix/RiQrCodeLine";
+import { RiStarLine } from "@/components/foundations/icons/remix/RiStarLine";
+import { RiTicket2Line } from "@/components/foundations/icons/remix/RiTicket2Line";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Faces, Photo, vars } from "@/components/application/gallery/fx-kit";

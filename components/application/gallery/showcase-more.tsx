@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { RiArrowRightLine } from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
 
 import { cx } from "@/utils/cx";
+import { Img } from "@/components/foundations/image/img";
 
 /**
  * The seventh slide of every showcase row: a door into the section, not one
@@ -95,8 +96,8 @@ export function ShowcaseFan({ thumbs }: { thumbs: FanThumb[] }) {
               "group-hover/more:[transform:translateX(calc(var(--x)*1.7))_rotate(calc(var(--r)*1.5))]",
             )}
           >
-            <img src={thumb.light} alt="" loading="lazy" decoding="async" className="size-full object-cover dark:hidden" />
-            <img src={thumb.dark} alt="" loading="lazy" decoding="async" className="hidden size-full object-cover dark:block" />
+            <Img src={thumb.light} alt="" sizes="136px" loading="lazy" decoding="async" className="size-full object-cover dark:hidden" />
+            <Img src={thumb.dark} alt="" sizes="136px" loading="lazy" decoding="async" className="hidden size-full object-cover dark:block" />
           </span>
         );
       })}

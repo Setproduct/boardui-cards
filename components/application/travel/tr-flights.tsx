@@ -1,20 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  RiArrowLeftRightLine,
-  RiArrowRightLine,
-  RiCalendarLine,
-  RiCheckLine,
-  RiCupLine,
-  RiFlightTakeoffLine,
-  RiMapPin2Fill,
-  RiRefreshLine,
-  RiSuitcase3Fill,
-  RiUser3Line,
-  RiWalkLine,
-  RiWifiLine,
-} from "@remixicon/react";
+import { RiArrowLeftRightLine } from "@/components/foundations/icons/remix/RiArrowLeftRightLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCupLine } from "@/components/foundations/icons/remix/RiCupLine";
+import { RiFlightTakeoffLine } from "@/components/foundations/icons/remix/RiFlightTakeoffLine";
+import { RiMapPin2Fill } from "@/components/foundations/icons/remix/RiMapPin2Fill";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSuitcase3Fill } from "@/components/foundations/icons/remix/RiSuitcase3Fill";
+import { RiUser3Line } from "@/components/foundations/icons/remix/RiUser3Line";
+import { RiWalkLine } from "@/components/foundations/icons/remix/RiWalkLine";
+import { RiWifiLine } from "@/components/foundations/icons/remix/RiWifiLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Slider } from "@/components/base/slider/slider";

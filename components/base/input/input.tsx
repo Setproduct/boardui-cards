@@ -7,18 +7,14 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import {
-  FieldError as AriaFieldError,
-  Group as AriaGroup,
-  Input as AriaInput,
-  TextField as AriaTextField,
-  useLocale,
-} from "react-aria-components";
-import type {
-  FieldErrorProps as AriaFieldErrorProps,
-  InputProps as AriaInputProps,
-  TextFieldProps as AriaTextFieldProps,
-} from "react-aria-components";
+import { FieldError as AriaFieldError } from "react-aria-components/FieldError";
+import { Group as AriaGroup } from "react-aria-components/Group";
+import { Input as AriaInput } from "react-aria-components/Input";
+import { TextField as AriaTextField } from "react-aria-components/TextField";
+import { useLocale } from "react-aria-components/I18nProvider";
+import type { FieldErrorProps as AriaFieldErrorProps } from "react-aria-components/FieldError";
+import type { InputProps as AriaInputProps } from "react-aria-components/Input";
+import type { TextFieldProps as AriaTextFieldProps } from "react-aria-components/TextField";
 import { Label } from "./label";
 import { HintText, hintTextClassName } from "./hint-text";
 import { cx, sortCx } from "@/utils/cx";

@@ -2,7 +2,7 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import { RiNotificationLine } from "@remixicon/react";
+import { RiNotificationLine } from "@/components/foundations/icons/remix/RiNotificationLine";
 import { useRef, useState } from "react";
 import { Dialog, Popover } from "react-aria-components";
 

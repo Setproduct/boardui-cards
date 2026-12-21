@@ -1,6 +1,6 @@
 "use client";
 
-import { RiHomeLine } from "@remixicon/react";
+import { RiHomeLine } from "@/components/foundations/icons/remix/RiHomeLine";
 
 import { AppShell } from "@/components/application/app-shell/app-shell";
 import { OrdersChartCard } from "@/components/application/dashboard/orders-chart-card";

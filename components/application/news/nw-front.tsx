@@ -1,13 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiCheckLine,
-  RiDoubleQuotesL,
-  RiTimeLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiDoubleQuotesL } from "@/components/foundations/icons/remix/RiDoubleQuotesL";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -27,6 +25,7 @@ import {
   img,
   vars,
 } from "@/components/application/news/nw-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 01 · Lead story, 21:9. The photo settles from a slow push while the
    headline sets word by word — two speeds, so the eye reads the words. */
@@ -211,7 +210,7 @@ export function Columnist() {
   return (
     <FxCard label="Opinion column" className="flex aspect-square min-h-80 flex-col bg-background-secondary-default p-6">
       <div className="flex items-center gap-3">
-        <img src={img("columnist")} alt="" className="size-12 rounded-full object-cover" />
+        <Img src={img("columnist")} alt="" className="size-12 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-body-semibold text-text-primary">Martin Hale</p>
           <p className="truncate text-caption-1-medium text-text-tertiary">Columnist · Economy</p>

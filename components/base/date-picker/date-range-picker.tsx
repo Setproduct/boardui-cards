@@ -19,7 +19,7 @@ import {
   startOfYear,
   today,
 } from "@internationalized/date";
-import { RiCalendarLine } from "@remixicon/react";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/base/buttons/button";
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";

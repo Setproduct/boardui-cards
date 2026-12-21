@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { RiAddLine, RiSubtractLine } from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiSubtractLine } from "@/components/foundations/icons/remix/RiSubtractLine";
 import { cx } from "@/utils/cx";
 import { vars } from "@/components/application/gallery/fx-kit";
 

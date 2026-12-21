@@ -1,4 +1,6 @@
-import { RiDownloadCloud2Line, RiGitPullRequestLine, RiShieldCheckLine } from "@remixicon/react";
+import { RiDownloadCloud2Line } from "@/components/foundations/icons/remix/RiDownloadCloud2Line";
+import { RiGitPullRequestLine } from "@/components/foundations/icons/remix/RiGitPullRequestLine";
+import { RiShieldCheckLine } from "@/components/foundations/icons/remix/RiShieldCheckLine";
 
 import type { NotificationCenterItem } from "@/components/application/notification-center/notification-center";
 

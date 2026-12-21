@@ -1,16 +1,14 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import {
-  RiAlertLine,
-  RiAwardLine,
-  RiBookOpenLine,
-  RiCheckLine,
-  RiFileCopyLine,
-  RiLightbulbLine,
-  RiReplay5Line,
-  RiRulerLine,
-} from "@remixicon/react";
+import { RiAlertLine } from "@/components/foundations/icons/remix/RiAlertLine";
+import { RiAwardLine } from "@/components/foundations/icons/remix/RiAwardLine";
+import { RiBookOpenLine } from "@/components/foundations/icons/remix/RiBookOpenLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiLightbulbLine } from "@/components/foundations/icons/remix/RiLightbulbLine";
+import { RiReplay5Line } from "@/components/foundations/icons/remix/RiReplay5Line";
+import { RiRulerLine } from "@/components/foundations/icons/remix/RiRulerLine";
 import { GalleryShell } from "@/components/application/gallery/gallery-shell";
 import { useActiveSection } from "@/components/application/gallery/gallery-nav";
 import { Button } from "@/components/base/buttons/button";

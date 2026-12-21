@@ -2,7 +2,7 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import { RiArrowRightLine } from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
 
 import { COMPONENT_SECTIONS, type Entry } from "@/components/application/docs/components-index";
 import {
@@ -19,6 +19,7 @@ import {
 import { PREVIEW_IMAGE_SLUGS } from "@/components/application/docs/preview-images";
 import { ShowcaseCard } from "@/components/application/docs/showcase-card";
 import { cx } from "@/utils/cx";
+import { Img } from "@/components/foundations/image/img";
 
 const SITE = "https://www.boardui.com";
 
@@ -171,9 +172,9 @@ function PreviewCard({ entry }: { entry: Entry }) {
           {/* Plain img on purpose: small fixed-size WebPs served by boardui.com;
               next/image would make every clone configure a remote pattern. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${SITE}/previews/${slug}.webp`} alt="" loading="lazy" className="size-full object-cover object-top dark:hidden" />
+          <Img src={`${SITE}/previews/${slug}.webp`} alt="" loading="lazy" className="size-full object-cover object-top dark:hidden" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${SITE}/previews/${slug}-dark.webp`} alt="" loading="lazy" className="hidden size-full object-cover object-top dark:block" />
+          <Img src={`${SITE}/previews/${slug}-dark.webp`} alt="" loading="lazy" className="hidden size-full object-cover object-top dark:block" />
         </>
       )}
     </ShowcaseCard>

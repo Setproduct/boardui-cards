@@ -5,6 +5,7 @@ import { Chip } from "@/components/base/badges/chip";
 import { Counter } from "@/components/base/badges/counter";
 import { Button } from "@/components/base/buttons/button";
 import { DrawerFooter, DrawerHeader } from "@/components/base/drawer/drawer";
+import { Img } from "@/components/foundations/image/img";
 
 /**
  * The gallery tile: the docs hero's contributor panel docked at the end edge
@@ -29,7 +30,7 @@ export function DrawerPreviewCard() {
           <div className="relative -mx-2 mb-6">
             <div className="h-[72px] overflow-hidden rounded-2xl bg-background-tertiary-default">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/photo/aurora.webp" alt="" className="size-full object-cover object-[50%_45%]" />
+              <Img src="/photo/aurora.webp" alt="" className="size-full object-cover object-[50%_45%]" />
             </div>
             <Avatar
               initials="M"

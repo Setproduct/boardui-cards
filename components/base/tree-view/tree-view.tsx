@@ -3,7 +3,10 @@
 import { useContext, useState } from "react";
 import type { ComponentProps, ComponentType, ContextType, KeyboardEventHandler, ReactNode, Ref } from "react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
-import { RiArrowRightSLine, RiFileLine, RiFolder3Line, RiFolderOpenLine } from "@remixicon/react";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiFileLine } from "@/components/foundations/icons/remix/RiFileLine";
+import { RiFolder3Line } from "@/components/foundations/icons/remix/RiFolder3Line";
+import { RiFolderOpenLine } from "@/components/foundations/icons/remix/RiFolderOpenLine";
 import {
   Button as AriaButton,
   CollectionRendererContext,

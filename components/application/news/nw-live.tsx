@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiArrowUpLine,
-  RiFlashlightFill,
-  RiFootballLine,
-  RiNotification3Line,
-  RiPauseFill,
-  RiPlayFill,
-  RiRocket2Fill,
-  RiThunderstormsLine,
-  RiWindyLine,
-} from "@remixicon/react";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiFlashlightFill } from "@/components/foundations/icons/remix/RiFlashlightFill";
+import { RiFootballLine } from "@/components/foundations/icons/remix/RiFootballLine";
+import { RiNotification3Line } from "@/components/foundations/icons/remix/RiNotification3Line";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRocket2Fill } from "@/components/foundations/icons/remix/RiRocket2Fill";
+import { RiThunderstormsLine } from "@/components/foundations/icons/remix/RiThunderstormsLine";
+import { RiWindyLine } from "@/components/foundations/icons/remix/RiWindyLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -31,6 +29,7 @@ import {
   usePrefersReducedMotion,
   vars,
 } from "@/components/application/news/nw-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 11 · Live blog. New entries arrive on a timer and drop in with a squash;
    the "new posts" pill appears instead of shoving the reader's place when
@@ -519,7 +518,7 @@ export function FieldDispatch() {
           <span className="text-caption-1-medium text-text-tertiary tabular-nums">0:48</span>
         </div>
         <div className="mt-3 flex items-center gap-2">
-          <img src={AVATARS.ann} alt="" className="size-5 rounded-full object-cover" />
+          <Img src={AVATARS.ann} alt="" className="size-5 rounded-full object-cover" />
           <Meta items={["Ann Press", "Vale do Rio", "12 min ago"]} />
         </div>
       </div>

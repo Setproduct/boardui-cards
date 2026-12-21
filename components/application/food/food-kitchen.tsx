@@ -1,23 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiArrowLeftLine,
-  RiArrowRightLine,
-  RiBookmarkFill,
-  RiBookmarkLine,
-  RiCheckLine,
-  RiFireLine,
-  RiPauseFill,
-  RiPlayFill,
-  RiRestartLine,
-  RiTimerLine,
-  RiUserLine,
-} from "@remixicon/react";
+import { RiArrowLeftLine } from "@/components/foundations/icons/remix/RiArrowLeftLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBookmarkFill } from "@/components/foundations/icons/remix/RiBookmarkFill";
+import { RiBookmarkLine } from "@/components/foundations/icons/remix/RiBookmarkLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiFireLine } from "@/components/foundations/icons/remix/RiFireLine";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRestartLine } from "@/components/foundations/icons/remix/RiRestartLine";
+import { RiTimerLine } from "@/components/foundations/icons/remix/RiTimerLine";
+import { RiUserLine } from "@/components/foundations/icons/remix/RiUserLine";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Photo, vars } from "@/components/application/gallery/fx-kit";
 import { FOCUS, FOOD, Steam, Stepper, at, mmss, money, useCount } from "./food-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 42 — Recipe hero, 16:9. Staging: the ingredient flat-lay is the stage, and the copy
    sits in the calm half; "Save" bookmarks with a squash and a ribbon drop. */
@@ -185,7 +184,7 @@ export function MealPlan() {
       <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1" role="radiogroup" aria-label="Recipe to place">
         {MEALS.map((m, k) => (
           <button key={m.k} type="button" role="radio" aria-checked={k === pick} onClick={() => setPick(k)} className={cx("fd-press flex shrink-0 items-center gap-1.5 rounded-full border py-1 pe-2.5 ps-1 text-caption-1-semibold", FOCUS, k === pick ? "border-text-primary text-text-primary" : "border-border-button-default text-text-secondary")}>
-            <img src={m.img} alt="" className="size-5 rounded-full object-cover" />{m.k}
+            <Img src={m.img} alt="" className="size-5 rounded-full object-cover" />{m.k}
           </button>
         ))}
       </div>
@@ -197,7 +196,7 @@ export function MealPlan() {
               <button type="button" onClick={() => set(k)} aria-label={`${d}: ${m ? m.k : "empty"}. Place ${MEALS[pick].k}`} className={cx("flex w-full flex-col items-center gap-1 rounded-xl p-1", FOCUS)}>
                 <span className="text-caption-2-semibold text-text-tertiary">{d}</span>
                 <span className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-dashed border-separator-border bg-background-secondary-default">
-                  {m ? <img key={`${k}${plan[k]}`} src={m.img} alt="" className="fd-arc absolute inset-0 size-full object-cover" /> : null}
+                  {m ? <Img key={`${k}${plan[k]}`} src={m.img} alt="" className="fd-arc absolute inset-0 size-full object-cover" /> : null}
                 </span>
               </button>
             </li>
@@ -303,7 +302,7 @@ export function ChefProfile() {
           <div className="fx-fan-host flex">
             <span className="fx-fan flex">
               {[FOOD.steak, FOOD.salad, FOOD.cake, FOOD.toast].map((src, i) => (
-                <img key={src} src={src} alt="" className={cx("size-9 rounded-xl object-cover ring-2 ring-background-primary-default", i > 0 && "-ms-3")} style={vars({ "--i": i, "--arc": [0, 5, 5, 0][i], "--tilt": [-8, -3, 3, 8][i] })} />
+                <Img key={src} src={src} alt="" className={cx("size-9 rounded-xl object-cover ring-2 ring-background-primary-default", i > 0 && "-ms-3")} style={vars({ "--i": i, "--arc": [0, 5, 5, 0][i], "--tilt": [-8, -3, 3, 8][i] })} />
               ))}
             </span>
           </div>
@@ -449,7 +448,7 @@ function StatsBody({ play }: { play: boolean }) {
   return (
     <>
       <div className="flex items-center gap-4">
-        <img src={FOOD.donuts} alt="" className="size-20 rounded-2xl object-cover" />
+        <Img src={FOOD.donuts} alt="" className="size-20 rounded-2xl object-cover" />
         <div>
           <p className="text-caption-1-semibold uppercase tracking-wider text-text-tertiary">Donuts sold · this week</p>
           <p className={cx("text-display-3-bold leading-none text-text-primary tabular-nums", play && "ent-pop")}>{total}</p>
@@ -491,7 +490,7 @@ export function SupperClub() {
           <div className="fx-fan-host flex items-center gap-2">
             <span className="fx-fan flex">
               {[AVATARS.maria, AVATARS.michael, AVATARS.ann, AVATARS.kianna].map((src, i) => (
-                <img key={src} src={src} alt="" className={cx("size-8 rounded-full object-cover ring-2 ring-background-primary-default", i > 0 && "-ms-2.5")} style={vars({ "--i": i, "--arc": [0, 6, 6, 0][i], "--tilt": [-8, -3, 3, 8][i] })} />
+                <Img key={src} src={src} alt="" className={cx("size-8 rounded-full object-cover ring-2 ring-background-primary-default", i > 0 && "-ms-2.5")} style={vars({ "--i": i, "--arc": [0, 6, 6, 0][i], "--tilt": [-8, -3, 3, 8][i] })} />
               ))}
             </span>
             <p className="text-caption-1-medium text-text-secondary"><span key={seats} className="fd-drop font-semibold text-text-primary tabular-nums">{seats}</span> seats left</p>

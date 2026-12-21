@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RiLayoutGridLine } from "@remixicon/react";
+import { RiLayoutGridLine } from "@/components/foundations/icons/remix/RiLayoutGridLine";
 
 import {
   AppShell,

@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { RiArrowDownLine, RiArrowUpLine, RiTrophyLine } from "@remixicon/react";
+import { RiArrowDownLine } from "@/components/foundations/icons/remix/RiArrowDownLine";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiTrophyLine } from "@/components/foundations/icons/remix/RiTrophyLine";
 import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
 import { useCountUp } from "@/hooks/use-count-up";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, usd, vars } from "@/components/application/gallery/fx-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 13 — Revenue KPI, wide 2:1. Number counts up, sparkline draws in. */
 const SERIES = {
@@ -119,7 +122,7 @@ export function Leaderboard() {
       <div className="mt-4 grid grid-cols-3 items-end gap-2">
         {podium.map((rep, index) => (
           <div key={rep.name} className="flex flex-col items-center gap-1.5">
-            <img src={rep.src} alt="" className={cx("rounded-full object-cover ring-2", index === 1 ? "size-14 ring-chart-4" : "size-11 ring-border-button-default")} />
+            <Img src={rep.src} alt="" className={cx("rounded-full object-cover ring-2", index === 1 ? "size-14 ring-chart-4" : "size-11 ring-border-button-default")} />
             <p className="text-body-2-semibold text-text-primary">{rep.name}</p>
             <p className="text-caption-1-regular text-text-tertiary tabular-nums">${rep.value}k</p>
             <div className={cx("fx-bar-y flex w-full items-start justify-center rounded-t-xl pt-1.5 text-title-3-bold", heights[index], index === 1 ? "bg-chart-4 text-text-white" : "bg-background-tertiary-default text-text-secondary")} style={vars({ "--i": [1, 0, 2][index] })}>
@@ -132,7 +135,7 @@ export function Leaderboard() {
         {REPS.slice(3).map((rep, index) => (
           <li key={rep.name} className="flex items-center gap-2.5 py-2" style={vars({ "--i": index + 4 })}>
             <span className="w-4 text-caption-1-semibold text-text-tertiary">{index + 4}</span>
-            <img src={rep.src} alt="" className="size-6 rounded-full object-cover" />
+            <Img src={rep.src} alt="" className="size-6 rounded-full object-cover" />
             <span className="text-body-medium text-text-primary">{rep.name}</span>
             <span className="ms-auto text-body-2-medium text-text-secondary tabular-nums">${rep.value}k</span>
           </li>

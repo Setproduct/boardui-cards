@@ -1,12 +1,9 @@
 "use client";
 
 import type { ComponentProps, ReactNode } from "react";
-import {
-  OverlayArrow as AriaOverlayArrow,
-  Tooltip as AriaTooltip,
-  TooltipTrigger as AriaTooltipTrigger,
-} from "react-aria-components";
-import type { TooltipProps as AriaTooltipProps } from "react-aria-components";
+import { OverlayArrow as AriaOverlayArrow } from "react-aria-components/Popover";
+import { Tooltip as AriaTooltip, TooltipTrigger as AriaTooltipTrigger } from "react-aria-components/Tooltip";
+import type { TooltipProps as AriaTooltipProps } from "react-aria-components/Tooltip";
 import { cx, sortCx } from "@/utils/cx";
 import { useDirection } from "@/components/foundations/direction/direction";
 

@@ -1,23 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiArrowRightLine,
-  RiBuilding2Line,
-  RiCalendarCheckLine,
-  RiCheckboxCircleFill,
-  RiGlobalLine,
-  RiGroupLine,
-  RiMoneyDollarCircleLine,
-  RiQuillPenLine,
-  RiRefreshLine,
-  RiTimeLine,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBuilding2Line } from "@/components/foundations/icons/remix/RiBuilding2Line";
+import { RiCalendarCheckLine } from "@/components/foundations/icons/remix/RiCalendarCheckLine";
+import { RiCheckboxCircleFill } from "@/components/foundations/icons/remix/RiCheckboxCircleFill";
+import { RiGlobalLine } from "@/components/foundations/icons/remix/RiGlobalLine";
+import { RiGroupLine } from "@/components/foundations/icons/remix/RiGroupLine";
+import { RiMoneyDollarCircleLine } from "@/components/foundations/icons/remix/RiMoneyDollarCircleLine";
+import { RiQuillPenLine } from "@/components/foundations/icons/remix/RiQuillPenLine";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip, type ChipColor } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Faces, Photo, usd, vars } from "@/components/application/gallery/fx-kit";
 import { ART } from "./crm-art";
+import { Img } from "@/components/foundations/image/img";
 
 /* 06 — Deal hero, 16:9. A cinematic photo, the value and one CTA. */
 export function DealHero() {
@@ -211,7 +210,7 @@ export function KanbanColumn() {
             </div>
             <p className="mt-2 text-body-medium text-text-primary">{deal.name}</p>
             <div className="mt-2 flex items-center gap-2">
-              <img src={deal.avatar} alt="" className="size-5 rounded-full object-cover" />
+              <Img src={deal.avatar} alt="" className="size-5 rounded-full object-cover" />
               <span className="truncate text-caption-1-regular text-text-secondary">{deal.company}</span>
               <span className="ms-auto text-body-2-semibold text-text-primary tabular-nums">{usd(deal.value, true)}</span>
             </div>

@@ -1,22 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiArrowRightUpLine,
-  RiCalendarCheckLine,
-  RiChat3Line,
-  RiHeart3Fill,
-  RiMapPin2Line,
-  RiSendPlane2Fill,
-  RiSparkling2Fill,
-  RiStarFill,
-  RiUserAddLine,
-} from "@remixicon/react";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
+import { RiCalendarCheckLine } from "@/components/foundations/icons/remix/RiCalendarCheckLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiMapPin2Line } from "@/components/foundations/icons/remix/RiMapPin2Line";
+import { RiSendPlane2Fill } from "@/components/foundations/icons/remix/RiSendPlane2Fill";
+import { RiSparkling2Fill } from "@/components/foundations/icons/remix/RiSparkling2Fill";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Faces, Photo, usePrefersReducedMotion, vars } from "@/components/application/gallery/fx-kit";
 import { EDU } from "./edu-art";
+import { Img } from "@/components/foundations/image/img";
 
 /* 25 — Live class, 9:16 vertical. Hearts float up on arcs — the secondary action. */
 export function LiveClass() {
@@ -57,7 +56,7 @@ export function LiveClass() {
             { name: "livia", text: "#12 round I think!" },
           ].map((m, i) => (
             <li key={m.text} className="flex items-center gap-2" style={vars({ "--i": i + 2 })}>
-              <img src={AVATARS[m.name as keyof typeof AVATARS]} alt="" className="size-6 rounded-full object-cover" />
+              <Img src={AVATARS[m.name as keyof typeof AVATARS]} alt="" className="size-6 rounded-full object-cover" />
               <span><span className="text-body-2-semibold">{m.name}</span> <span className="opacity-90">{m.text}</span></span>
             </li>
           ))}
@@ -151,15 +150,15 @@ export function StudyGroup() {
       </div>
       <div className="mt-4 flex flex-col gap-2.5 rounded-2xl bg-background-secondary-default p-3">
         <div className="flex items-end gap-2">
-          <img src={AVATARS.maria} alt="" className="size-6 rounded-full object-cover" />
+          <Img src={AVATARS.maria} alt="" className="size-6 rounded-full object-cover" />
           <p className="max-w-[80%] rounded-2xl rounded-es-md bg-background-primary-default px-3 py-2 text-body-2-regular text-text-primary">Anyone get #7? The SN2 one 😩</p>
         </div>
         <div className="flex flex-row-reverse items-end gap-2">
-          <img src={AVATARS.john} alt="" className="size-6 rounded-full object-cover" />
+          <Img src={AVATARS.john} alt="" className="size-6 rounded-full object-cover" />
           <p className="max-w-[80%] rounded-2xl rounded-ee-md bg-accent-500 px-3 py-2 text-body-2-regular text-text-white">Backside attack → inversion. Drawing it now</p>
         </div>
         <div className="flex items-end gap-2">
-          <img src={AVATARS.aspen} alt="" className="size-6 rounded-full object-cover" />
+          <Img src={AVATARS.aspen} alt="" className="size-6 rounded-full object-cover" />
           <p className="edu-typing flex gap-1 rounded-2xl rounded-es-md bg-background-primary-default px-3 py-3" aria-label="Aspen is typing">
             {[0, 1, 2].map((i) => <span key={i} className="size-1.5 rounded-full bg-foreground-icon-tertiary" style={vars({ "--i": i })} />)}
           </p>

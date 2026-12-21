@@ -1,21 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiCalendarLine,
-  RiCloudFill,
-  RiHeartFill,
-  RiHeartLine,
-  RiMapPin2Fill,
-  RiPlaneLine,
-  RiRestaurantLine,
-  RiStarFill,
-  RiSubtractLine,
-  RiSunFill,
-  RiUserAddLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiCloudFill } from "@/components/foundations/icons/remix/RiCloudFill";
+import { RiHeartFill } from "@/components/foundations/icons/remix/RiHeartFill";
+import { RiHeartLine } from "@/components/foundations/icons/remix/RiHeartLine";
+import { RiMapPin2Fill } from "@/components/foundations/icons/remix/RiMapPin2Fill";
+import { RiPlaneLine } from "@/components/foundations/icons/remix/RiPlaneLine";
+import { RiRestaurantLine } from "@/components/foundations/icons/remix/RiRestaurantLine";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiSubtractLine } from "@/components/foundations/icons/remix/RiSubtractLine";
+import { RiSunFill } from "@/components/foundations/icons/remix/RiSunFill";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
 import { Button } from "@/components/base/buttons/button";
 import { Mover, PlaneGlyph } from "@/components/application/travel/tr-kit";
 import { IconButton } from "@/components/base/buttons/icon-button";
@@ -34,6 +32,7 @@ import {
   usePrefersReducedMotion,
   vars,
 } from "@/components/application/lifestyle/lf-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 16 · Villa · 21:9. Staging: one photo, one price, one date range — the
    panel lifts on a glass card so the sea stays the hero. */
@@ -395,7 +394,7 @@ export function CityWalk() {
       <div className="lf-veil-b absolute inset-0" />
       <div className="relative flex h-full flex-col justify-between p-5">
         <div className="flex items-center gap-2">
-          <img src={AVATARS.livia} alt="" className="size-8 rounded-full object-cover ring-2 ring-background-primary-default" />
+          <Img src={AVATARS.livia} alt="" className="size-8 rounded-full object-cover ring-2 ring-background-primary-default" />
           <div>
             <p className="text-body-2-semibold text-text-primary">Livia Saris</p>
             <p className="text-caption-1-medium text-text-tertiary">Local guide · 2h ago</p>

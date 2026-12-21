@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { cx } from "@/utils/cx";
+import { ShotImg } from "@/components/application/gallery/fx-kit";
 
 export {
   AVATARS,
@@ -25,7 +26,7 @@ export const img = (slug: string) => `/lifestyle/${slug}.webp`;
 /* eslint-disable @next/next/no-img-element */
 /** Full-bleed photo that fills its positioned parent. */
 export function Shot({ slug, className, alt = "" }: { slug: string; className?: string; alt?: string }) {
-  return <img src={img(slug)} alt={alt} loading="lazy" decoding="async" className={cx("fx-photo", className)} />;
+  return <ShotImg src={img(slug)} alt={alt} className={cx("fx-photo", className)} />;
 }
 
 /** A photo block with its own aspect ratio, for cards that stack media over text. */

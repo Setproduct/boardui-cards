@@ -1,8 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components";
-import type { DialogRenderProps, ModalOverlayProps } from "react-aria-components";
+import { Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components/Modal";
+import type { DialogRenderProps } from "react-aria-components/Dialog";
+import type { ModalOverlayProps } from "react-aria-components/Modal";
 import {
   ModalBody,
   ModalDialog,

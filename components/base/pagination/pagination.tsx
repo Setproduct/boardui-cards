@@ -3,7 +3,8 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useEffect, useRef, useState } from "react";
-import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react";
+import { RiArrowLeftLine } from "@/components/foundations/icons/remix/RiArrowLeftLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 

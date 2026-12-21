@@ -4,7 +4,10 @@ import { useTemplateCopy } from "@/components/foundations/template-copy/template
 
 import { useRef, useState, type ComponentProps } from "react";
 import { CalendarDate } from "@internationalized/date";
-import { RiCalendarLine, RiExternalLinkLine, RiLogoutCircleLine, RiMailLine } from "@remixicon/react";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiExternalLinkLine } from "@/components/foundations/icons/remix/RiExternalLinkLine";
+import { RiLogoutCircleLine } from "@/components/foundations/icons/remix/RiLogoutCircleLine";
+import { RiMailLine } from "@/components/foundations/icons/remix/RiMailLine";
 import { Button } from "@/components/base/buttons/button";
 import { DatePicker } from "@/components/base/date-picker/date-picker";
 import { Input } from "@/components/base/input/input";

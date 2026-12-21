@@ -1,6 +1,6 @@
 "use client";
 
-import { RiErrorWarningLine } from "@remixicon/react";
+import { RiErrorWarningLine } from "@/components/foundations/icons/remix/RiErrorWarningLine";
 import { Button } from "@/components/base/buttons/button";
 import { ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 

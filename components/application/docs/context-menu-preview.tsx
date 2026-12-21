@@ -1,6 +1,11 @@
 "use client";
 
-import { RiArrowRightSLine, RiCursorFill, RiDeleteBinLine, RiFileCopyLine, RiFilePdf2Line, RiFolderTransferLine } from "@remixicon/react";
+import { RiArrowRightSLine } from "@/components/foundations/icons/remix/RiArrowRightSLine";
+import { RiCursorFill } from "@/components/foundations/icons/remix/RiCursorFill";
+import { RiDeleteBinLine } from "@/components/foundations/icons/remix/RiDeleteBinLine";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiFilePdf2Line } from "@/components/foundations/icons/remix/RiFilePdf2Line";
+import { RiFolderTransferLine } from "@/components/foundations/icons/remix/RiFolderTransferLine";
 import { cx } from "@/utils/cx";
 
 const ROWS = [

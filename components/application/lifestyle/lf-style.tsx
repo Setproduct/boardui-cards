@@ -1,18 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiArrowRightLine,
-  RiCalendarLine,
-  RiCheckLine,
-  RiGiftLine,
-  RiMoonLine,
-  RiShoppingBag3Line,
-  RiSparkling2Fill,
-  RiStarFill,
-  RiSunLine,
-  RiUserFollowLine,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiGiftLine } from "@/components/foundations/icons/remix/RiGiftLine";
+import { RiMoonLine } from "@/components/foundations/icons/remix/RiMoonLine";
+import { RiShoppingBag3Line } from "@/components/foundations/icons/remix/RiShoppingBag3Line";
+import { RiSparkling2Fill } from "@/components/foundations/icons/remix/RiSparkling2Fill";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiSunLine } from "@/components/foundations/icons/remix/RiSunLine";
+import { RiUserFollowLine } from "@/components/foundations/icons/remix/RiUserFollowLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { cx } from "@/utils/cx";
@@ -30,6 +28,7 @@ import {
   tint,
   vars,
 } from "@/components/application/lifestyle/lf-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 31 · Capsule wardrobe · 3:4. Thirty outfits out of twelve pieces — the
    number counts up on reveal (slow out), the pieces tick in a grid. */
@@ -81,8 +80,8 @@ export function SneakerDrop() {
     <FxCard label="Court sneaker in chalk" className="flex flex-col">
       <div className="relative isolate aspect-square overflow-hidden bg-status-orange-background">
         {/* The photo's own peach, blown up and blurred, so the stage stays light in both themes. */}
-        <img src={img("sneaker-white")} alt="" className="absolute inset-0 size-full scale-150 object-cover blur-2xl" loading="lazy" aria-hidden />
-        <img src={img("sneaker-white")} alt="" className="lf-float absolute inset-[8%] size-[84%] object-contain mix-blend-multiply" loading="lazy" />
+        <Img src={img("sneaker-white")} alt="" className="absolute inset-0 size-full scale-150 object-cover blur-2xl" loading="lazy" aria-hidden />
+        <Img src={img("sneaker-white")} alt="" className="lf-float absolute inset-[8%] size-[84%] object-contain mix-blend-multiply" loading="lazy" />
         <span className="lf-shadow absolute bottom-[9%] start-1/2 -ms-[22%] h-3 w-[44%] rounded-[50%] bg-text-primary/20 blur-sm" aria-hidden />
         <div className="absolute start-4 top-4"><Chip color="orange" variant="caption">Drop · Fri 10:00</Chip></div>
       </div>
@@ -235,7 +234,7 @@ export function GiftBox() {
           <div className="relative h-28 w-36">
             <div className="lf-gift absolute inset-x-6 bottom-12 flex justify-center">
               <div className="size-16 overflow-hidden rounded-full border-4 border-background-primary-default shadow-md">
-                <img src={img("jewelry")} alt="" className="size-full object-cover" loading="lazy" />
+                <Img src={img("jewelry")} alt="" className="size-full object-cover" loading="lazy" />
               </div>
             </div>
             <div className="absolute inset-x-0 bottom-0 h-20 rounded-lg bg-chart-3 shadow-sm" />
@@ -311,7 +310,7 @@ export function SalonBooking() {
       </div>
       <div className="flex flex-col gap-3 p-5">
         <div className="flex items-center gap-3">
-          <img src={AVATARS.maria} alt="" className="size-10 rounded-full object-cover" />
+          <Img src={AVATARS.maria} alt="" className="size-10 rounded-full object-cover" />
           <div>
             <p className="text-body-semibold text-text-primary">Cut &amp; gloss with Maria</p>
             <p className="text-caption-1-medium text-text-tertiary">75 min · $85 · Thu, Jun 4</p>
@@ -397,7 +396,7 @@ export function RatingSummary() {
       <figure className="mt-4 rounded-2xl bg-background-secondary-default p-4">
         <blockquote className="text-body-regular text-text-primary">“Softer after every wash. I bought a second set for the guest room.”</blockquote>
         <figcaption className="mt-2 flex items-center gap-2">
-          <img src={AVATARS.aspen} alt="" className="size-6 rounded-full object-cover" />
+          <Img src={AVATARS.aspen} alt="" className="size-6 rounded-full object-cover" />
           <span className="text-caption-1-medium text-text-secondary">Aspen L. · verified buyer</span>
         </figcaption>
       </figure>

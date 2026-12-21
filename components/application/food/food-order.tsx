@@ -1,26 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  RiArrowRightLine,
-  RiBikeLine,
-  RiCalendarLine,
-  RiCheckLine,
-  RiCloseLine,
-  RiCoupon3Line,
-  RiDeleteBinLine,
-  RiGroupLine,
-  RiMapPin2Fill,
-  RiRestaurantLine,
-  RiShoppingBag3Line,
-  RiStarFill,
-  RiStore2Line,
-  RiTimeLine,
-} from "@remixicon/react";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiBikeLine } from "@/components/foundations/icons/remix/RiBikeLine";
+import { RiCalendarLine } from "@/components/foundations/icons/remix/RiCalendarLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiCoupon3Line } from "@/components/foundations/icons/remix/RiCoupon3Line";
+import { RiDeleteBinLine } from "@/components/foundations/icons/remix/RiDeleteBinLine";
+import { RiGroupLine } from "@/components/foundations/icons/remix/RiGroupLine";
+import { RiMapPin2Fill } from "@/components/foundations/icons/remix/RiMapPin2Fill";
+import { RiRestaurantLine } from "@/components/foundations/icons/remix/RiRestaurantLine";
+import { RiShoppingBag3Line } from "@/components/foundations/icons/remix/RiShoppingBag3Line";
+import { RiStarFill } from "@/components/foundations/icons/remix/RiStarFill";
+import { RiStore2Line } from "@/components/foundations/icons/remix/RiStore2Line";
+import { RiTimeLine } from "@/components/foundations/icons/remix/RiTimeLine";
 import { Button } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
 import { AVATARS, FxCard, Photo, vars } from "@/components/application/gallery/fx-kit";
 import { FOCUS, FOOD, Stepper, at, money } from "./food-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 29 — Courier on the way, 16:9. Arcs + timing: the rider travels a curved street path
    on an ease-in-out; the ETA ticks down; the status rail fills step by step. */
@@ -70,7 +69,7 @@ function CourierBody({ play }: { play: boolean }) {
           <RiBikeLine className="size-5" aria-hidden />
         </span>
         <span className="absolute -translate-x-1/2 -translate-y-full text-text-error-primary" style={{ left: "85%", top: "18%" }}><RiMapPin2Fill className="fd-bob size-7" aria-hidden /></span>
-        <img src={FOOD.courier} alt="" className="absolute bottom-3 start-3 size-11 rounded-full object-cover ring-2 ring-background-primary-default" />
+        <Img src={FOOD.courier} alt="" className="absolute bottom-3 start-3 size-11 rounded-full object-cover ring-2 ring-background-primary-default" />
       </div>
       <div className="flex flex-col p-5">
         <p className="text-caption-1-semibold uppercase tracking-wider text-text-tertiary">Order #4821 · Poke Lab</p>
@@ -118,7 +117,7 @@ export function CartLines() {
         {lines.map((l) => (
           <li key={l.id} data-leaving={leaving === l.id} className="fd-line grid">
             <div className="flex items-center gap-3 overflow-hidden border-b border-separator-border py-3">
-              <img src={l.img} alt="" className="size-12 shrink-0 rounded-xl object-cover" />
+              <Img src={l.img} alt="" className="size-12 shrink-0 rounded-xl object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-body-2-semibold text-text-primary">{l.name}</p>
                 <p className="text-caption-1-medium text-text-tertiary tabular-nums">{money(l.price)}</p>
@@ -218,7 +217,7 @@ export function RateOrder() {
   return (
     <FxCard label="Rate your order" className="flex flex-col p-5">
       <div className="flex items-center gap-3">
-        <img src={AVATARS.jaydon} alt="" className="size-11 rounded-full object-cover" />
+        <Img src={AVATARS.jaydon} alt="" className="size-11 rounded-full object-cover" />
         <div>
           <p className="text-headline-semibold text-text-primary">How was dinner?</p>
           <p className="text-caption-1-medium text-text-tertiary">Delivered by Jaydon · 18 min</p>
@@ -227,7 +226,7 @@ export function RateOrder() {
       <ul className="mt-4 grid gap-2">
         {dishes.map((d) => (
           <li key={d.id} className="flex items-center gap-3 rounded-2xl bg-background-secondary-default p-2 pe-3">
-            <img src={d.img} alt="" className="size-10 rounded-xl object-cover" />
+            <Img src={d.img} alt="" className="size-10 rounded-xl object-cover" />
             <span className="flex-1 text-body-2-semibold text-text-primary">{d.name}</span>
             {(["up", "down"] as const).map((v) => (
               <button key={v} type="button" aria-pressed={rates[d.id] === v} aria-label={`${d.name}: ${v === "up" ? "liked" : "disliked"}`} onClick={() => setRates((r) => ({ ...r, [d.id]: v }))} className={cx("fd-press grid size-9 place-items-center rounded-full text-title-3-regular", FOCUS, rates[d.id] === v ? "fd-boing bg-background-primary-default shadow-xs" : "opacity-50 grayscale")}>
@@ -288,7 +287,7 @@ function GroupBody({ play }: { play: boolean }) {
       <ul className="mt-4 grid gap-2" aria-live="polite">
         {PEOPLE.map((p, i) => (
           <li key={p.name} className={cx("flex items-center gap-3", i < joined ? "fd-hopin" : "opacity-40")}>
-            <img src={p.src} alt="" className="size-8 rounded-full object-cover" />
+            <Img src={p.src} alt="" className="size-8 rounded-full object-cover" />
             <span className="text-body-2-semibold text-text-primary">{p.name}</span>
             <span className="truncate text-body-2-regular text-text-secondary">{i < joined ? p.item : "choosing…"}</span>
             <span className="ms-auto text-body-2-medium text-text-primary tabular-nums">{i < joined ? money(p.price) : ""}</span>
@@ -430,7 +429,7 @@ export function ReorderRail() {
             button drops to its own line at 320px and the name gets the width. */}
         {PAST.map((p, i) => (
           <li key={p.id} style={at(i)} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-border-button-default p-2 pe-3">
-            <img src={p.img} alt="" className="size-12 rounded-xl object-cover" />
+            <Img src={p.img} alt="" className="size-12 rounded-xl object-cover" />
             <div className="min-w-0 flex-1 basis-32">
               <p className="truncate text-body-2-semibold text-text-primary">{p.name} <span className="text-caption-1-medium text-text-tertiary">· {p.when}</span></p>
               <p className="truncate text-caption-1-medium text-text-tertiary">{p.items} · {money(p.price)}</p>

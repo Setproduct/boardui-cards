@@ -3,12 +3,10 @@
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  RiFileExcel2Line,
-  RiFileImageLine,
-  RiFileTextLine,
-  RiUploadCloud2Line,
-} from "@remixicon/react";
+import { RiFileExcel2Line } from "@/components/foundations/icons/remix/RiFileExcel2Line";
+import { RiFileImageLine } from "@/components/foundations/icons/remix/RiFileImageLine";
+import { RiFileTextLine } from "@/components/foundations/icons/remix/RiFileTextLine";
+import { RiUploadCloud2Line } from "@/components/foundations/icons/remix/RiUploadCloud2Line";
 import { cx } from "@/utils/cx";
 
 /**

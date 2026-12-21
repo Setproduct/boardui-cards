@@ -2,7 +2,10 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import { RiCheckLine, RiFileCopyLine, RiVolumeMuteLine, RiVolumeUpLine } from "@remixicon/react";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiFileCopyLine } from "@/components/foundations/icons/remix/RiFileCopyLine";
+import { RiVolumeMuteLine } from "@/components/foundations/icons/remix/RiVolumeMuteLine";
+import { RiVolumeUpLine } from "@/components/foundations/icons/remix/RiVolumeUpLine";
 import { motion, useReducedMotion } from "motion/react";
 import { memo, useEffect, useMemo, useState, type ReactNode } from "react";
 

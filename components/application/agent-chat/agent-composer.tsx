@@ -2,13 +2,11 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import {
-  RiArrowUpLine,
-  RiAttachment2,
-  RiInfinityLine,
-  RiSparklingLine,
-  RiStopFill,
-} from "@remixicon/react";
+import { RiArrowUpLine } from "@/components/foundations/icons/remix/RiArrowUpLine";
+import { RiAttachment2 } from "@/components/foundations/icons/remix/RiAttachment2";
+import { RiInfinityLine } from "@/components/foundations/icons/remix/RiInfinityLine";
+import { RiSparklingLine } from "@/components/foundations/icons/remix/RiSparklingLine";
+import { RiStopFill } from "@/components/foundations/icons/remix/RiStopFill";
 import { useRef, type FormEvent, type KeyboardEvent } from "react";
 
 import { ComposerLoader } from "@/components/application/composer-loader/composer-loader";

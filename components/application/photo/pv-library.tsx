@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAlertLine,
-  RiCameraLine,
-  RiCloudLine,
-  RiImageAddLine,
-  RiPlayFill,
-  RiRefreshLine,
-  RiSdCardLine,
-  RiUploadCloud2Line,
-  RiWifiLine,
-} from "@remixicon/react";
+import { RiAlertLine } from "@/components/foundations/icons/remix/RiAlertLine";
+import { RiCameraLine } from "@/components/foundations/icons/remix/RiCameraLine";
+import { RiCloudLine } from "@/components/foundations/icons/remix/RiCloudLine";
+import { RiImageAddLine } from "@/components/foundations/icons/remix/RiImageAddLine";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSdCardLine } from "@/components/foundations/icons/remix/RiSdCardLine";
+import { RiUploadCloud2Line } from "@/components/foundations/icons/remix/RiUploadCloud2Line";
+import { RiWifiLine } from "@/components/foundations/icons/remix/RiWifiLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Skeleton } from "@/components/base/skeleton/skeleton";
@@ -28,6 +26,7 @@ import {
   img,
   vars,
 } from "@/components/application/photo/pv-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 31 · Memories · 4:5. Slow in / slow out: three photos crossfade with a
    settling zoom, a calm "this day, years ago" rhythm. */
@@ -46,7 +45,7 @@ export function Memories() {
   return (
     <FxCard label="Memories: on this day" className="relative aspect-[4/5] pv-dark">
       {MEMORIES.map((x, k) => (
-        <img key={x.s} src={img(x.s)} alt="" className="fx-look fx-photo" data-active={k === i} />
+        <Img key={x.s} src={img(x.s)} alt="" className="fx-look fx-photo" data-active={k === i} />
       ))}
       <div className="fx-scrim-b absolute inset-0" />
       <div className="absolute inset-x-0 top-0 flex gap-1 p-4" aria-hidden>
@@ -82,7 +81,7 @@ export function AlbumStrip() {
       <div className="pv-masonry flex h-56 gap-1.5 px-5 pb-5 sm:h-72 xl:h-[22rem]">
         {cols.map((s) => (
           <button key={s} type="button" aria-label={`Open ${s.replace("-", " ")}`} className={cx("relative min-w-0 basis-0 cursor-pointer overflow-hidden rounded-xl focus-visible:grow-[2.4]", FOCUS)}>
-            <img src={img(s)} alt="" className="absolute inset-0 size-full object-cover" />
+            <Img src={img(s)} alt="" className="absolute inset-0 size-full object-cover" />
           </button>
         ))}
       </div>
@@ -106,7 +105,7 @@ export function CameraProduct() {
       <div className="relative flex-1">
         <div className="absolute inset-x-[18%] top-[6%] bottom-[16%]">
           <div className="pv-float relative size-full">
-            <img src={img("camera-body")} alt="Lumen X-2 camera" className="size-full rounded-3xl object-cover [mask-image:radial-gradient(closest-side,#000_70%,transparent)]" />
+            <Img src={img("camera-body")} alt="Lumen X-2 camera" className="size-full rounded-3xl object-cover [mask-image:radial-gradient(closest-side,#000_70%,transparent)]" />
           </div>
         </div>
         <span className="pv-shadow absolute bottom-[8%] left-1/2 h-3 w-1/2 -translate-x-1/2 rounded-[50%] pv-ink-40 blur-md" aria-hidden />
@@ -146,7 +145,7 @@ export function CardImport() {
           const ready = shown / total > i / 12;
           return (
             <span key={s} className="relative aspect-square overflow-hidden rounded-md bg-background-secondary-default">
-              <img src={img(s)} alt="" className={cx("size-full object-cover transition-[opacity,transform] duration-500 [transition-timing-function:var(--fx-spring)]", ready ? "scale-100 opacity-100" : "scale-75 opacity-0")} />
+              <Img src={img(s)} alt="" className={cx("size-full object-cover transition-[opacity,transform] duration-500 [transition-timing-function:var(--fx-spring)]", ready ? "scale-100 opacity-100" : "scale-75 opacity-0")} />
             </span>
           );
         })}
@@ -222,7 +221,7 @@ export function ContactSheet() {
         <div className="pv-reel flex w-max gap-2 py-2">
           {frames.map((s, i) => (
             <figure key={i} className="relative w-40 shrink-0">
-              <img src={img(s)} alt="" className="aspect-[3/2] w-full rounded-sm object-cover" />
+              <Img src={img(s)} alt="" className="aspect-[3/2] w-full rounded-sm object-cover" />
               <figcaption className="absolute bottom-1 left-1.5 text-caption-2-bold text-chart-8 tabular-nums">{String((i % ROLL.length) + 1).padStart(2, "0")}A</figcaption>
             </figure>
           ))}
@@ -272,7 +271,7 @@ export function UploadFailed() {
     <FxCard label="Upload status" className="flex flex-col gap-4 p-5">
       <div key={shake} className={cx("flex items-center gap-3", state === "failed" && "pv-no")} data-replay={state === "failed" ? "" : undefined}>
         <span className="relative size-14 shrink-0 overflow-hidden rounded-xl">
-          <img src={img("aurora")} alt="" className={cx("size-full object-cover", state !== "done" && "grayscale")} />
+          <Img src={img("aurora")} alt="" className={cx("size-full object-cover", state !== "done" && "grayscale")} />
           <span className={cx("absolute inset-0 grid place-items-center", state === "failed" ? "pv-ink-50" : "bg-transparent")}>
             {state === "failed" ? <RiAlertLine className="size-6 text-text-white" aria-hidden /> : null}
           </span>
@@ -331,7 +330,7 @@ export function GallerySkeleton() {
       <div className="grid grid-cols-3 gap-1.5 xl:grid-cols-6">
         {(["neon-street", "tokyo-story", "city-dusk", "still-life", "studio-portrait", "lone-beach"] as const).map((s) => (
           <Skeleton key={s} isLoaded={loaded} className="aspect-square overflow-hidden rounded-lg">
-            <img src={img(s)} alt="" className="aspect-square w-full rounded-lg object-cover" />
+            <Img src={img(s)} alt="" className="aspect-square w-full rounded-lg object-cover" />
           </Skeleton>
         ))}
       </div>

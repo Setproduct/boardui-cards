@@ -2,7 +2,11 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import { RiAddLine, RiAsterisk, RiDropLine, RiMenLine, RiStethoscopeLine } from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiAsterisk } from "@/components/foundations/icons/remix/RiAsterisk";
+import { RiDropLine } from "@/components/foundations/icons/remix/RiDropLine";
+import { RiMenLine } from "@/components/foundations/icons/remix/RiMenLine";
+import { RiStethoscopeLine } from "@/components/foundations/icons/remix/RiStethoscopeLine";
 import type { ComponentType } from "react";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { Button } from "@/components/base/buttons/button";

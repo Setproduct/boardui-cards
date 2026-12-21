@@ -1,30 +1,28 @@
 import type { ComponentType } from "react";
 import { CHAPTERS, GUIDE_NAV } from "@/components/application/guide/guide-content";
-import {
-  RiBankCardLine,
-  RiBarChartBoxLine,
-  RiCalendarEventLine,
-  RiCameraLensLine,
-  RiChatAiLine,
-  RiChat3Line,
-  RiClapperboardLine,
-  RiFileList2Line,
-  RiFilmLine,
-  RiGraduationCapLine,
-  RiLayoutGridLine,
-  RiMap2Line,
-  RiMegaphoneLine,
-  RiHeartPulseLine,
-  RiMusic2Line,
-  RiNewspaperLine,
-  RiPlantLine,
-  RiNotification3Line,
-  RiToolsLine,
-  RiRestaurantLine,
-  RiPlaneLine,
-  RiShoppingBagLine,
-  RiTeamLine,
-} from "@remixicon/react";
+import { RiBankCardLine } from "@/components/foundations/icons/remix/RiBankCardLine";
+import { RiBarChartBoxLine } from "@/components/foundations/icons/remix/RiBarChartBoxLine";
+import { RiCalendarEventLine } from "@/components/foundations/icons/remix/RiCalendarEventLine";
+import { RiCameraLensLine } from "@/components/foundations/icons/remix/RiCameraLensLine";
+import { RiChatAiLine } from "@/components/foundations/icons/remix/RiChatAiLine";
+import { RiChat3Line } from "@/components/foundations/icons/remix/RiChat3Line";
+import { RiClapperboardLine } from "@/components/foundations/icons/remix/RiClapperboardLine";
+import { RiFileList2Line } from "@/components/foundations/icons/remix/RiFileList2Line";
+import { RiFilmLine } from "@/components/foundations/icons/remix/RiFilmLine";
+import { RiGraduationCapLine } from "@/components/foundations/icons/remix/RiGraduationCapLine";
+import { RiLayoutGridLine } from "@/components/foundations/icons/remix/RiLayoutGridLine";
+import { RiMap2Line } from "@/components/foundations/icons/remix/RiMap2Line";
+import { RiMegaphoneLine } from "@/components/foundations/icons/remix/RiMegaphoneLine";
+import { RiHeartPulseLine } from "@/components/foundations/icons/remix/RiHeartPulseLine";
+import { RiMusic2Line } from "@/components/foundations/icons/remix/RiMusic2Line";
+import { RiNewspaperLine } from "@/components/foundations/icons/remix/RiNewspaperLine";
+import { RiPlantLine } from "@/components/foundations/icons/remix/RiPlantLine";
+import { RiNotification3Line } from "@/components/foundations/icons/remix/RiNotification3Line";
+import { RiToolsLine } from "@/components/foundations/icons/remix/RiToolsLine";
+import { RiRestaurantLine } from "@/components/foundations/icons/remix/RiRestaurantLine";
+import { RiPlaneLine } from "@/components/foundations/icons/remix/RiPlaneLine";
+import { RiShoppingBagLine } from "@/components/foundations/icons/remix/RiShoppingBagLine";
+import { RiTeamLine } from "@/components/foundations/icons/remix/RiTeamLine";
 
 export type GalleryStatus = "shipped" | "in-progress" | "planned";
 

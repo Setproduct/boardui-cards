@@ -1,23 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  RiAddLine,
-  RiBatteryChargeLine,
-  RiCheckLine,
-  RiHeadphoneLine,
-  RiHeart3Fill,
-  RiHeart3Line,
-  RiMusic2Line,
-  RiPauseFill,
-  RiPlayFill,
-  RiRefreshLine,
-  RiSkipBackFill,
-  RiSkipForwardFill,
-  RiVolumeDownLine,
-  RiVolumeUpLine,
-  RiWifiOffLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiBatteryChargeLine } from "@/components/foundations/icons/remix/RiBatteryChargeLine";
+import { RiCheckLine } from "@/components/foundations/icons/remix/RiCheckLine";
+import { RiHeadphoneLine } from "@/components/foundations/icons/remix/RiHeadphoneLine";
+import { RiHeart3Fill } from "@/components/foundations/icons/remix/RiHeart3Fill";
+import { RiHeart3Line } from "@/components/foundations/icons/remix/RiHeart3Line";
+import { RiMusic2Line } from "@/components/foundations/icons/remix/RiMusic2Line";
+import { RiPauseFill } from "@/components/foundations/icons/remix/RiPauseFill";
+import { RiPlayFill } from "@/components/foundations/icons/remix/RiPlayFill";
+import { RiRefreshLine } from "@/components/foundations/icons/remix/RiRefreshLine";
+import { RiSkipBackFill } from "@/components/foundations/icons/remix/RiSkipBackFill";
+import { RiSkipForwardFill } from "@/components/foundations/icons/remix/RiSkipForwardFill";
+import { RiVolumeDownLine } from "@/components/foundations/icons/remix/RiVolumeDownLine";
+import { RiVolumeUpLine } from "@/components/foundations/icons/remix/RiVolumeUpLine";
+import { RiWifiOffLine } from "@/components/foundations/icons/remix/RiWifiOffLine";
 import { Button } from "@/components/base/buttons/button";
 import { IconButton } from "@/components/base/buttons/icon-button";
 import { Chip } from "@/components/base/badges/chip";
@@ -40,6 +38,7 @@ import {
   useTicker,
   vars,
 } from "@/components/application/music/mu-kit";
+import { Img } from "@/components/foundations/image/img";
 
 /* 25 · Headphones · 1:1. Staging: noise cancelling is shown, not told — the
    outside rings stop at the cup when ANC is on and pass through when off. */
@@ -214,7 +213,7 @@ export function CrateDigging() {
       <div className="absolute inset-x-0 top-[12%] flex h-[42%] justify-center" aria-hidden>
         <div className="lf-fan relative h-full w-[46%]">
           {SLEEVES.map((s, i) => (
-            <img key={s.slug} src={`/music/${s.slug}.webp`} alt="" className={cx("absolute inset-0 size-full rounded-lg object-cover shadow-xl ring-2 transition-[outline-color] duration-200", i === pick ? "ring-background-primary-default" : "ring-transparent")} style={vars({ "--r": s.r, "--i": i })} />
+            <Img key={s.slug} src={`/music/${s.slug}.webp`} alt="" className={cx("absolute inset-0 size-full rounded-lg object-cover shadow-xl ring-2 transition-[outline-color] duration-200", i === pick ? "ring-background-primary-default" : "ring-transparent")} style={vars({ "--r": s.r, "--i": i })} />
           ))}
         </div>
       </div>

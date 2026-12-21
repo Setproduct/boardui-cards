@@ -1,10 +1,50 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { categoryForPath } from "@/components/application/gallery/site-config";
+import { Img } from "@/components/foundations/image/img";
+import { CARD_SIZES } from "@/utils/image";
 import { cx } from "@/utils/cx";
+
+/**
+ * True inside the first tile of a category page. That card is the mobile LCP,
+ * so it renders visible from SSR and its photo loads eager at high priority.
+ */
+export const FxPriority = createContext(false);
+
+export function usePriorityImage() {
+  return useContext(FxPriority)
+    ? ({ loading: "eager", fetchPriority: "high" } as const)
+    : ({ loading: "lazy" } as const);
+}
+
+/** Full-bleed card photo shared by every category kit. */
+export function ShotImg({
+  src,
+  alt = "",
+  className,
+  style,
+}: {
+  src: string;
+  alt?: string;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const priority = usePriorityImage();
+  return (
+    <Img
+      src={src}
+      alt={alt}
+      sizes={CARD_SIZES}
+      decoding="async"
+      className={cx("fx-photo", className)}
+      style={style}
+      {...priority}
+    />
+  );
+}
 
 /** Must match slugify() in scripts/shoot-cards.mjs, which names the family pages. */
 const familySlug = (title: string) =>
@@ -31,13 +71,13 @@ export const usd = (value: number, compact = false) =>
  * stops observing. Every reveal in the family keys off this one moment, so a
  * card never animates off-screen where nobody sees it.
  */
-export function useReveal<T extends HTMLElement>() {
+export function useReveal<T extends HTMLElement>(instant = false) {
   const ref = useRef<T>(null);
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(instant);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || instant) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -49,7 +89,7 @@ export function useReveal<T extends HTMLElement>() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [instant]);
 
   return [ref, play] as const;
 }
@@ -77,12 +117,14 @@ export function FxCard({
   lift?: boolean;
   label: string;
 }) {
-  const [ref, play] = useReveal<HTMLElement>();
+  const priority = useContext(FxPriority);
+  const [ref, play] = useReveal<HTMLElement>(priority);
   return (
     <article
       ref={ref}
       aria-label={label}
       data-play={play ? "" : undefined}
+      data-instant={priority ? "" : undefined}
       className={cx("fx-card", lift && "fx-card--lift", !play && "opacity-0", className)}
     >
       {typeof children === "function" ? children(play) : children}
@@ -90,9 +132,9 @@ export function FxCard({
   );
 }
 
-/* eslint-disable @next/next/no-img-element */
 export function Photo({ src, alt = "", className }: { src: string; alt?: string; className?: string }) {
-  return <img src={src} alt={alt} loading="lazy" decoding="async" className={cx("fx-photo", className)} />;
+  const priority = usePriorityImage();
+  return <Img src={src} alt={alt} sizes={CARD_SIZES} decoding="async" className={cx("fx-photo", className)} {...priority} />;
 }
 
 /** Overlapping avatar stack; the parent decides whether it fans out. */
@@ -110,7 +152,7 @@ export function Faces({
   return (
     <span className="fx-fan flex">
       {people.map((src, index) => (
-        <img
+        <Img
           key={src}
           src={src}
           alt=""
@@ -140,9 +182,15 @@ export const AVATARS = {
  * wrapper itself rises in.
  */
 export function FxReveal({ children, className }: { children: ReactNode; className?: string }) {
-  const [ref, play] = useReveal<HTMLDivElement>();
+  const priority = useContext(FxPriority);
+  const [ref, play] = useReveal<HTMLDivElement>(priority);
   return (
-    <div ref={ref} data-play={play ? "" : undefined} className={cx("fx-reveal flex min-w-0 [&>*]:w-full", className)}>
+    <div
+      ref={ref}
+      data-play={play ? "" : undefined}
+      data-instant={priority ? "" : undefined}
+      className={cx("fx-reveal flex min-w-0 [&>*]:w-full", className)}
+    >
       {children}
     </div>
   );
@@ -170,7 +218,7 @@ export function FxTile({
 }) {
   return (
     <figure className={cx("flex min-w-0 flex-col", className)}>
-      {children}
+      {n === 1 ? <FxPriority.Provider value={true}>{children}</FxPriority.Provider> : children}
       <figcaption className="mt-2.5 flex items-center gap-2 px-1 text-caption-1-medium text-text-tertiary">
         <span className="tabular-nums text-text-secondary">{String(n).padStart(2, "0")}</span>
         <span className="truncate">{name}</span>

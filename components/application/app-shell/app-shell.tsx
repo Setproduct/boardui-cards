@@ -2,17 +2,15 @@
 
 import { useTemplateCopy } from "@/components/foundations/template-copy/template-copy";
 
-import {
-  RiAddFill,
-  RiChatAiLine,
-  RiCloseLine,
-  RiDashboardLine,
-  RiFilter3Fill,
-  RiLayoutGridLine,
-  RiLoginBoxLine,
-  RiMenuLine,
-  RiUserAddLine,
-} from "@remixicon/react";
+import { RiAddFill } from "@/components/foundations/icons/remix/RiAddFill";
+import { RiChatAiLine } from "@/components/foundations/icons/remix/RiChatAiLine";
+import { RiCloseLine } from "@/components/foundations/icons/remix/RiCloseLine";
+import { RiDashboardLine } from "@/components/foundations/icons/remix/RiDashboardLine";
+import { RiFilter3Fill } from "@/components/foundations/icons/remix/RiFilter3Fill";
+import { RiLayoutGridLine } from "@/components/foundations/icons/remix/RiLayoutGridLine";
+import { RiLoginBoxLine } from "@/components/foundations/icons/remix/RiLoginBoxLine";
+import { RiMenuLine } from "@/components/foundations/icons/remix/RiMenuLine";
+import { RiUserAddLine } from "@/components/foundations/icons/remix/RiUserAddLine";
 import type { ComponentType } from "react";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";

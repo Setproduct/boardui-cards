@@ -176,10 +176,12 @@
 
   /* Text */
   --color-text-primary:         var(--color-neutral-950);
-  --color-text-secondary:       var(--color-neutral-500);
-  /* neutral-400 on white is 2.58:1, below AA for 12–14px meta text. Meta copy in
-   * cards reads from this token, so it moves to neutral-500 (4.74:1). */
-  --color-text-tertiary:        var(--color-neutral-500);
+  /* neutral-500 on the neutral-100 secondary surface is 4.42:1 and on the
+   * neutral-200 tertiary surface 3.97:1 — below AA for 12–14px meta copy.
+   * Both steps move to neutral-600 (7.18:1 / 6.47:1), keeping the hierarchy:
+   * primary 950, secondary 600, tertiary 600. */
+  --color-text-secondary:       var(--color-neutral-600);
+  --color-text-tertiary:        var(--color-neutral-600);
   --color-text-disabled:        var(--color-neutral-300);
   --color-text-disabled-danger: var(--color-red-300);
   --color-text-placeholder:     var(--color-neutral-400);

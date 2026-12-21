@@ -10,17 +10,13 @@ import {
   useState,
 } from "react";
 import type { ComponentType, ReactElement, ReactNode } from "react";
-import {
-  Dialog as AriaDialog,
-  DialogTrigger as AriaDialogTrigger,
-  Heading as AriaHeading,
-  Modal as AriaModal,
-  ModalOverlay as AriaModalOverlay,
-  OverlayTriggerStateContext,
-  Pressable,
-} from "react-aria-components";
-import type { DialogRenderProps, DialogTriggerProps, ModalOverlayProps } from "react-aria-components";
-import { RiErrorWarningLine } from "@remixicon/react";
+import { Dialog as AriaDialog, DialogTrigger as AriaDialogTrigger, OverlayTriggerStateContext } from "react-aria-components/Dialog";
+import { Heading as AriaHeading } from "react-aria-components/Heading";
+import { Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components/Modal";
+import { Pressable } from "react-aria-components/Pressable";
+import type { DialogRenderProps, DialogTriggerProps } from "react-aria-components/Dialog";
+import type { ModalOverlayProps } from "react-aria-components/Modal";
+import { RiErrorWarningLine } from "@/components/foundations/icons/remix/RiErrorWarningLine";
 import { Button } from "@/components/base/buttons/button";
 import { CloseButton } from "@/components/base/buttons/close-button";
 import { SpinnerGlyph } from "@/components/base/spinner/spinner";

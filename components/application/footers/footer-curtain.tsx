@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
-import { RiArrowRightUpLine } from "@remixicon/react";
+import { RiArrowRightUpLine } from "@/components/foundations/icons/remix/RiArrowRightUpLine";
 
 import {
   CARD_UI_LINKS,
@@ -18,31 +17,72 @@ import { cx } from "@/utils/cx";
 
 const EASE_OUT = "ease-[cubic-bezier(0.23,1,0.32,1)]";
 
+/** Rows fan open by depth: the first trails least, the last most. */
+const ROW_DEPTH = [-50, -75, -100, -125];
+
 /**
- * 0 → 1 as the content's bottom edge lifts off the footer.
- *
- * Measured from `contentRef` (the curtain), not the footer: a sticky footer's
- * own rect never moves while it is stuck, so it cannot report its own reveal.
+ * Positions one layer for the current reveal: it trails the curtain by `depth`
+ * (% of its own height) across `range` and fades in over the first 70% of it.
  */
-function useCurtainProgress(
-  contentRef: RefObject<HTMLElement | null>,
-  footerRef: RefObject<HTMLElement | null>,
-) {
-  const progress = useMotionValue(0);
+function applyLayer(el: HTMLElement, reveal: number, depth: number, start: number, end: number) {
+  const span = end - start;
+  const y = Math.min(1, Math.max(0, (reveal - start) / span));
+  const fade = Math.min(1, Math.max(0, (reveal - start) / (span * 0.7)));
+  el.style.transform = `translateY(${(depth * (1 - y)).toFixed(2)}%)`;
+  el.style.opacity = fade.toFixed(3);
+}
+
+/**
+ * The footer: a curtain, and an index of one thing — setproduct.com.
+ *
+ * The page above lifts away (`sticky bottom-0` footer at `z-0` under a `z-10`
+ * content block, CSS only) and four rows open in layers, each trailing the
+ * curtain at its own depth. The reveal is driven by one rAF-throttled scroll
+ * listener writing inline styles, so the shared pages ship no animation
+ * library for it.
+ *
+ * Below md the footer is a normal block — a phone's short viewport cannot hold
+ * a sticky footer, so the reveal is desktop-only and the content is not.
+ */
+export function FooterCurtain({ contentRef }: { contentRef: RefObject<HTMLElement | null> }) {
+  const footerRef = useRef<HTMLElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
+  const rowRefs = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
+    const content = contentRef.current;
+    const footer = footerRef.current;
+    if (!content || !footer) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+
+    const clear = (el: HTMLElement | null) => {
+      if (!el) return;
+      el.style.transform = "";
+      el.style.opacity = "";
+    };
+
     const measure = () => {
       frame = 0;
-      const content = contentRef.current;
-      const footer = footerRef.current;
-      if (!content || !footer) return;
+      if (reduce.matches) {
+        clear(headRef.current);
+        rowRefs.current.forEach(clear);
+        return;
+      }
+      // Measured from `contentRef` (the curtain), not the footer: a sticky
+      // footer's own rect never moves while it is stuck.
       const revealed = window.innerHeight - content.getBoundingClientRect().bottom;
-      progress.set(Math.min(1, Math.max(0, revealed / footer.offsetHeight)));
+      const reveal = Math.min(1, Math.max(0, revealed / footer.offsetHeight));
+      if (headRef.current) applyLayer(headRef.current, reveal, -12, 0, 0.7);
+      rowRefs.current.forEach((row, i) => {
+        if (row) applyLayer(row, reveal, ROW_DEPTH[i] ?? -125, 0.05 + i * 0.06, 1);
+      });
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(measure);
     };
+
     measure();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -51,41 +91,7 @@ function useCurtainProgress(
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [contentRef, footerRef, progress]);
-
-  return progress;
-}
-
-/** A layer that trails the curtain by `from` (% of its own height), fading in. */
-function useLayer(progress: MotionValue<number>, from: number, range: [number, number] = [0, 1]) {
-  const reduce = useReducedMotion();
-  const y = useTransform(progress, range, reduce ? ["0%", "0%"] : [`${from}%`, "0%"]);
-  const opacity = useTransform(
-    progress,
-    [range[0], range[0] + (range[1] - range[0]) * 0.7],
-    reduce ? [1, 1] : [0, 1],
-  );
-  return { y, opacity };
-}
-
-/** Rows fan open by depth: the first trails least, the last most. */
-const ROW_DEPTH = [-50, -75, -100, -125];
-
-/**
- * The footer: a curtain, and an index of one thing — setproduct.com.
- *
- * The page above lifts away (`sticky bottom-0` footer at `z-0` under a `z-10`
- * content block, CSS only) and four rows open in layers, each trailing the
- * curtain at its own depth. No descriptions, no article list, no second
- * paragraph: a footer gets skimmed, so it carries labels and one sentence.
- *
- * Below md the footer is a normal block — a phone's short viewport cannot hold
- * a sticky footer, so the reveal is desktop-only and the content is not.
- */
-export function FooterCurtain({ contentRef }: { contentRef: RefObject<HTMLElement | null> }) {
-  const footerRef = useRef<HTMLElement>(null);
-  const progress = useCurtainProgress(contentRef, footerRef);
-  const head = useLayer(progress, -12, [0, 0.7]);
+  }, [contentRef]);
 
   return (
     <footer
@@ -93,7 +99,7 @@ export function FooterCurtain({ contentRef }: { contentRef: RefObject<HTMLElemen
       className="relative z-0 overflow-hidden bg-background-secondary-default md:sticky md:bottom-0"
     >
       <div className="mx-auto flex max-w-[88rem] flex-col gap-8 px-4 pt-12 pb-8 sm:px-6 md:pt-14">
-        <motion.div style={head} className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div ref={headRef} className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="flex flex-col gap-3">
             <SetproductLogo />
             <p className="max-w-[38ch] text-body-regular text-pretty text-text-secondary">
@@ -118,11 +124,18 @@ export function FooterCurtain({ contentRef }: { contentRef: RefObject<HTMLElemen
               )}
             />
           </a>
-        </motion.div>
+        </div>
 
         <ul role="list" className="flex flex-col border-t border-separator-border">
           {SETPRODUCT_SECTIONS.map((section, i) => (
-            <IndexRow key={section.href} index={i} progress={progress} link={section} />
+            <IndexRow
+              key={section.href}
+              index={i}
+              link={section}
+              rowRef={(el) => {
+                rowRefs.current[i] = el;
+              }}
+            />
           ))}
         </ul>
       </div>
@@ -148,17 +161,15 @@ export function FooterCurtain({ contentRef }: { contentRef: RefObject<HTMLElemen
 
 function IndexRow({
   index,
-  progress,
   link,
+  rowRef,
 }: {
   index: number;
-  progress: MotionValue<number>;
   link: FooterLink;
+  rowRef: (el: HTMLLIElement | null) => void;
 }) {
-  const layer = useLayer(progress, ROW_DEPTH[index] ?? -125, [0.05 + index * 0.06, 1]);
-
   return (
-    <motion.li style={layer} className="border-b border-separator-border last:border-b-0">
+    <li ref={rowRef} className="border-b border-separator-border last:border-b-0">
       <a
         href={link.href}
         target="_blank"
@@ -186,6 +197,6 @@ function IndexRow({
           <RiArrowRightUpLine aria-hidden className="size-4" />
         </span>
       </a>
-    </motion.li>
+    </li>
   );
 }

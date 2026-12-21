@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import {
-  RiAddLine,
-  RiArrowRightLine,
-  RiCupLine,
-  RiRestaurantLine,
-  RiShoppingCartLine,
-  RiTaxiLine,
-} from "@remixicon/react";
+import { RiAddLine } from "@/components/foundations/icons/remix/RiAddLine";
+import { RiArrowRightLine } from "@/components/foundations/icons/remix/RiArrowRightLine";
+import { RiCupLine } from "@/components/foundations/icons/remix/RiCupLine";
+import { RiRestaurantLine } from "@/components/foundations/icons/remix/RiRestaurantLine";
+import { RiShoppingCartLine } from "@/components/foundations/icons/remix/RiShoppingCartLine";
+import { RiTaxiLine } from "@/components/foundations/icons/remix/RiTaxiLine";
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
 import { Slider } from "@/components/base/slider/slider";
