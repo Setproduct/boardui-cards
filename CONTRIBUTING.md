@@ -10,3 +10,5 @@ Before you open one:
 4. If you add a card family, add its row to [CARDS.md](CARDS.md) and update its `count` in `components/application/gallery/site-config.ts`.
 
 Bugs in the base components (`components/base`, `components/foundations`) come from BoardUI. Report those upstream at [BoardUI/boardui](https://github.com/BoardUI/boardui).
+
+If you add or rename cards, regenerate the snapshots and share images: see [docs/maintainers.md](docs/maintainers.md).

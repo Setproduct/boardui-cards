@@ -1,0 +1,73 @@
+/* ---------------------------------------------------------------------------
+ * Hero scene: isometric card anatomy (components/application/gallery/hero-scene.tsx)
+ *
+ * Only transform and opacity move. The styles outside the keyframes are the
+ * resting picture, which is also what reduced motion shows.
+ * --------------------------------------------------------------------------- */
+
+.hs-frame { container-type: inline-size; }
+
+.hs {
+  --hs-ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+/* --- Material ------------------------------------------------------------ */
+
+.hs-face { fill: var(--color-background-primary-default); stroke: var(--color-border-button-default); }
+.hs-face--media { fill: var(--color-accent-100); stroke: var(--color-accent-200); }
+.hs-face--status { fill: var(--color-status-lime-background); }
+.hs-side { fill: color-mix(in oklab, var(--color-border-button-default) 86%, var(--color-text-primary)); }
+.hs-slot { fill: var(--color-background-secondary-default); stroke: var(--color-border-button-default); stroke-dasharray: 3 3; }
+.hs-shadow { fill: rgb(0 0 0 / 0.14); filter: blur(10px); }
+
+.hs-sun { fill: var(--color-text-white); }
+.hs-hill { fill: var(--color-accent-500); }
+.hs-hill-back { fill: var(--color-accent-300); }
+.hs-primary { fill: var(--color-accent-500); }
+.hs-secondary { fill: var(--color-background-primary-default); stroke: var(--color-border-button-default); }
+.hs-ink-3 { fill: var(--color-text-tertiary); }
+.hs-ink-4 { fill: var(--color-foreground-icon-quaternary); }
+
+/* --- Type (SVG user units, so it scales with the drawing) ---------------- */
+
+.hs-print { fill: var(--color-text-primary); font-weight: 600; }
+.hs-print--title { font-size: 14px; letter-spacing: -0.01em; }
+.hs-print--value { font-size: 17px; letter-spacing: -0.02em; }
+.hs-print--status { fill: var(--color-status-lime-text); font-size: 10px; }
+.hs-print--action { font-size: 10px; }
+.hs-print--on-accent { fill: var(--color-text-white); font-size: 10px; }
+
+.hs-label { fill: var(--color-text-primary); font-size: 14px; font-weight: 500; }
+.hs-label__n { fill: var(--color-accent-500); font-variant-numeric: tabular-nums; }
+.hs-leader { stroke: var(--color-border-button-hover); }
+
+/* Too small to read: keep the drawing, drop the words. */
+@container (max-width: 25rem) {
+  .hs-label, .hs-leader { display: none; }
+}
+
+/* --- Motion -------------------------------------------------------------- */
+
+.hs-zone { transform: translateY(calc(var(--lift) * -1px)); }
+
+@keyframes hs-lift {
+  0%, 6% { transform: translateY(0); }
+  28%, 78% { transform: translateY(calc(var(--lift) * -1px)); }
+  96%, 100% { transform: translateY(0); }
+}
+@keyframes hs-callout {
+  0%, 22% { opacity: 0; }
+  30%, 76% { opacity: 1; }
+  82%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hs-zone { animation: hs-lift 11s var(--hs-ease) calc(var(--i) * 70ms) infinite both; }
+  .hs-callout { animation: hs-callout 11s ease calc(var(--i) * 70ms) infinite both; }
+}

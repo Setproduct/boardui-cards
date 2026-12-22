@@ -12,6 +12,7 @@ next-env.d.ts
 
 # Local screenshots from visual checks — reproducible, not source.
 verification/
+.shots/
 
 # Internal working material, kept local and never published.
 plans/

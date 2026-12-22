@@ -1,8 +1,12 @@
 // Builds 1200×630 social cards from the card shots: a title on the start side,
-// three real cards fanned on the end side. One per category, one per family.
+// three real cards fanned on the end side. One per card family.
 //   node scripts/generate-og.mjs
-// Reads components/application/gallery/families.ts, writes public/og/<key>.png.
-import { readFile, mkdir, rm } from "node:fs/promises";
+// Reads components/application/gallery/families.ts, writes public/og/<id>-<slug>.png.
+//
+// The category images (public/og/<id>.png) are not drawn here: they are
+// screenshots of the live section pages, so scripts/shoot-og-pages.mjs owns
+// them. This script only clears its own hyphenated family files.
+import { readFile, readdir, mkdir, rm } from "node:fs/promises";
 import sharp from "sharp";
 
 const W = 1200;
@@ -70,22 +74,12 @@ async function render(key, { eyebrow, title, count, shots }) {
     .toFile(`public/og/${key}.png`);
 }
 
-await rm("public/og", { recursive: true, force: true });
 await mkdir("public/og", { recursive: true });
+await Promise.all((await readdir("public/og")).filter((f) => f.includes("-") && f.endsWith(".png")).map((f) => rm(`public/og/${f}`)));
 
 let made = 0;
 for (const [id, families] of Object.entries(FAMILIES)) {
   const label = LABELS[id] ?? id;
-  const all = families.flatMap((f) => f.cards);
-  // Category card: one card from each of the first three families.
-  const spread = families.slice(0, 3).map((f) => f.cards[0]).filter(Boolean);
-  await render(id, {
-    eyebrow: "Card design examples",
-    title: `${label} card UI design`,
-    count: `${all.length} cards in ${families.length} families · light and dark`,
-    shots: spread.map((c) => `public/shots/${id}/${c.n}-light.webp`),
-  });
-  made++;
   for (const f of families) {
     await render(`${id}-${f.slug}`, {
       eyebrow: `${label} card designs`,

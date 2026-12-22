@@ -6,6 +6,7 @@ import { RiPushpin2Fill } from "@/components/foundations/icons/remix/RiPushpin2F
 
 import { ButtonLink } from "@/components/base/buttons/button";
 import { GalleryShell } from "@/components/application/gallery/gallery-shell";
+import { HeroScene } from "@/components/application/gallery/hero-scene";
 import { ShowcaseSlider } from "@/components/application/gallery/showcase-slider";
 import { SHOWCASE, shotSrc } from "@/components/application/gallery/showcase";
 import {
@@ -24,6 +25,7 @@ import { Img } from "@/components/foundations/image/img";
 import { cx } from "@/utils/cx";
 import { JsonLd } from "@/components/foundations/seo/json-ld";
 import { HOME_DESCRIPTION, SITE_NAME, SITE_URL } from "@/utils/site";
+import "@/styles/hero-scene.css";
 
 /**
  * The gallery's front page — the "showcase".
@@ -83,31 +85,39 @@ export default function IndexPage() {
     <GalleryShell>
       <JsonLd data={WEBSITE_LD} />
       <section className="border-b border-border-button-default">
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-6 px-4 py-12 sm:px-6 md:py-16">
-          <div className="flex flex-col gap-3">
-            <p className="text-caption-1-semibold text-text-tertiary uppercase">Card design inspiration</p>
-            <h1 className="max-w-[20ch] text-large-title-semibold text-balance text-text-primary">
-              {SHIPPED_FORMATS} UI card examples across {CARD_SETS.length} kinds of app.
-            </h1>
-            <p className="max-w-[60ch] text-body-regular text-pretty text-text-secondary">
-              Browse card UI design for ecommerce, dashboards, finance, fitness, travel and more. Every card is a
-              real React component on semantic tokens: open a set, take the card, ship it in dark mode without a
-              single override.
-            </p>
+        <div className="mx-auto flex max-w-[88rem] items-center gap-8 px-4 py-12 sm:px-6 md:py-16">
+          <div className="flex flex-col gap-6 xl:w-[42rem] xl:shrink-0">
+            <div className="flex flex-col gap-3">
+              <p className="text-caption-1-semibold text-text-tertiary uppercase">Card design inspiration</p>
+              <h1 className="max-w-[20ch] text-large-title-semibold text-balance text-text-primary">
+                {SHIPPED_FORMATS} UI card examples across {CARD_SETS.length} kinds of app.
+              </h1>
+              <p className="max-w-[60ch] text-body-regular text-pretty text-text-secondary">
+                Browse card UI design for ecommerce, dashboards, finance, fitness, travel and more. Every card is a
+                real React component on semantic tokens: open a set, take the card, ship it in dark mode without a
+                single override.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <ButtonLink href={PINNED_CATEGORIES[0]?.href ?? CARD_SETS[0].href} trailingIcon={RiArrowRightLine}>
+                Start with the fundamentals
+              </ButtonLink>
+              <ButtonLink
+                href={BOARDUI_PRO_URL}
+                variant="secondary"
+                target="_blank"
+                rel="noreferrer"
+                trailingIcon={RiArrowRightUpLine}
+              >
+                Get BoardUI Pro
+              </ButtonLink>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            <ButtonLink href={PINNED_CATEGORIES[0]?.href ?? CARD_SETS[0].href} trailingIcon={RiArrowRightLine}>
-              Start with the fundamentals
-            </ButtonLink>
-            <ButtonLink
-              href={BOARDUI_PRO_URL}
-              variant="secondary"
-              target="_blank"
-              rel="noreferrer"
-              trailingIcon={RiArrowRightUpLine}
-            >
-              Get BoardUI Pro
-            </ButtonLink>
+          {/* The negative margin lets the scene use the hero's own padding, so the hero does not grow. */}
+          <div className="hs-frame -my-10 hidden min-w-0 flex-1 xl:block">
+            <div className="mx-auto max-w-[34rem]">
+              <HeroScene />
+            </div>
           </div>
         </div>
       </section>
